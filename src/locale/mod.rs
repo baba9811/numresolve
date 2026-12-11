@@ -100,6 +100,7 @@ pub(crate) struct Profile {
     pub group: char,
     pub primary: usize,
     pub secondary: usize,
+    pub alternate_money_grouping: Option<(usize, usize)>,
 }
 
 impl Profile {
@@ -118,7 +119,18 @@ impl Profile {
             group,
             primary,
             secondary,
+            alternate_money_grouping: None,
         }
+    }
+
+    const fn with_money_grouping(mut self, primary: usize, secondary: usize) -> Self {
+        self.alternate_money_grouping = Some((primary, secondary));
+        self
+    }
+
+    pub(crate) fn without_money_grouping(mut self) -> Self {
+        self.alternate_money_grouping = None;
+        self
     }
 
     pub(crate) fn supports(self, digits: Digits) -> bool {

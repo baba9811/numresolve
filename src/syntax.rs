@@ -1,3 +1,5 @@
+pub(crate) mod directional;
+
 use crate::{error::ParseError, limits, locale::Digits};
 
 pub(crate) fn trim(input: &str) -> &str {
@@ -57,11 +59,6 @@ pub(crate) fn normalize(input: &str) -> Result<(String, Digits), ParseError> {
 }
 
 pub(crate) fn take_sign(input: &str) -> (Option<bool>, &str) {
-    // CLDR includes an Arabic Letter Mark immediately before a sign.
-    let input = input
-        .strip_prefix('\u{061c}')
-        .filter(|rest| rest.starts_with(['+', '-']))
-        .unwrap_or(input);
     let (sign, rest) = if let Some(rest) = input.strip_prefix('-') {
         (Some(true), rest)
     } else if let Some(rest) = input.strip_prefix('+') {

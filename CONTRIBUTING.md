@@ -26,4 +26,13 @@ python3 tools/generate_locale_data.py "$data_dir/node_modules"
 cargo fmt --all
 ```
 
+## Conformance fixtures
+
+The committed reference corpus uses the ICU-backed JavaScript formatter with independently known exact quarter-unit values. It covers locale, currency, percentage, sign and accounting formats. Regenerate intentionally using the Node, ICU and CLDR versions in the fixture header, then inspect the diff:
+
+```sh
+node tools/generate_conformance.mjs > tests/fixtures/intl-conformance.tsv
+cargo test --locked --test conformance
+```
+
 Use descriptive branches such as `feature/locale-name` or `fix/grouping` and Conventional Commits. Open a pull request with the rationale, tests, and compatibility implications.

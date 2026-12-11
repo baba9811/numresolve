@@ -2,6 +2,7 @@
 """Generate Rust tables from pinned Unicode CLDR JSON packages."""
 import argparse
 import json
+import re
 from pathlib import Path
 
 VERSION = "49.0.0"
@@ -31,6 +32,16 @@ def rust_char(value):
     assert len(value) == 1
     return "'" + value.replace("\\", "\\\\").replace("'", "\\'") + "'"
 
+def grouping(pattern):
+    integer = re.search(r"[#,0]+", pattern.split(";")[0])
+    if integer is None:
+        raise ValueError(f"Missing number pattern: {pattern}")
+    groups = integer.group().split(",")
+    primary = len(groups[-1])
+    secondary = len(groups[-2]) if len(groups) > 2 else primary
+    return primary, secondary
+
+
 def generate(packages, root):
     core = packages / "cldr-core"
     numbers = packages / "cldr-numbers-full"
@@ -55,13 +66,19 @@ def generate(packages, root):
                 continue
             symbols = data.get(f"symbols-numberSystem-{system}", data["symbols-numberSystem-latn"])
             formats = data.get(f"decimalFormats-numberSystem-{system}", data["decimalFormats-numberSystem-latn"])
-            groups = formats["standard"].split(".")[0].split(",")
-            primary = len(groups[-1])
-            secondary = len(groups[-2]) if len(groups) > 2 else primary
-            profiles.append(
+            primary, secondary = grouping(formats["standard"])
+            currency_formats = data.get(f"currencyFormats-numberSystem-{system}", data["currencyFormats-numberSystem-latn"])
+            alternative = {grouping(currency_formats[key]) for key in ("standard", "accounting")} - {(primary, secondary)}
+            if len(alternative) > 1:
+                raise ValueError(f"Multiple alternate currency patterns: {locale}/{system}")
+            profile = (
                 f"    Profile::new(Locale::{variant}, Digits::{SYSTEMS[system]}, "
-                f"{rust_char(symbols['decimal'])}, {rust_char(symbols['group'])}, {primary}, {secondary}),"
+                f"{rust_char(symbols['decimal'])}, {rust_char(symbols['group'])}, {primary}, {secondary})"
             )
+            if alternative:
+                money_primary, money_secondary = alternative.pop()
+                profile += f".with_money_grouping({money_primary}, {money_secondary})"
+            profiles.append(profile + ",")
         currencies = load(folder / "currencies.json")["main"][locale]["numbers"]["currencies"]
         for code, info in currencies.items():
             if code not in codes:
