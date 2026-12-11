@@ -1,0 +1,30 @@
+[package]
+name = "numresolve-python"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+description = "Python adapter for NumResolve."
+repository = "https://github.com/baba9811/numresolve"
+license = "(MIT OR Apache-2.0) AND Unicode-3.0"
+
+[lib]
+name = "_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+numresolve = { path = "../..", version = "0.1.0" }
+pyo3 = { version = "0.30.1", features = ["abi3-py311"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[workspace]
+members = ["."]
+
+# Older Rust toolchains can misalign stripped Mach-O libraries (rust-lang/rust#157750).
+[profile.release]
+strip = "none"
+
+[profile.release.build-override]
+strip = "none"

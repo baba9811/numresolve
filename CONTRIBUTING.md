@@ -36,3 +36,15 @@ cargo test --locked --test conformance
 ```
 
 Use descriptive branches such as `feature/locale-name` or `fix/grouping` and Conventional Commits. Open a pull request with the rationale, tests, and compatibility implications.
+
+
+## Python adapter
+
+Use CPython 3.11 or newer and install the package into an isolated environment. Run tests against the installed extension, not the source tree.
+
+```sh
+python -m pip install .
+python -m unittest discover -s bindings/python/tests
+```
+
+For adapter changes, also run Rust formatting and Clippy against the binding manifest, Ruff and mypy against the Python package, and the dependency policy for both Cargo manifests. CI builds native wheels, tests multiple CPython versions and rebuilds the source distribution. Keep the Python adapter free of numeric interpretation logic.

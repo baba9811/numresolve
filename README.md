@@ -4,7 +4,7 @@ Exact, locale-aware parsing of human-written numbers, with explicit ambiguity in
 
 NumResolve is a Rust library for validating numeric input in applications, imports, and data pipelines. It is deterministic, uses exact decimals, and requires no network access at runtime.
 
-> Pre-release: the Rust API is under development. The crate is not yet published.
+> Pre-release: the Rust and Python packages are not yet published.
 
 ## Quick start
 
@@ -21,6 +21,26 @@ assert_eq!(value.kind(), NumberKind::Money("KRW".parse().unwrap()));
 ```
 
 Use `parse_unique` when exactly one interpretation is required; ambiguity is a typed error containing every candidate. Use `parse` to inspect the candidate set directly. Without a locale, `1,234` can mean `1234` or `1.234`. A currency symbol such as `$` can also produce multiple currencies. Specify a locale and an expected currency when known; a currency preference does not turn an unmarked number into money.
+
+## Python
+
+The Python adapter uses the same Rust core, returns standard-library `Decimal` values, and has no runtime Python dependencies. It targets GIL-enabled CPython 3.11 and newer using the stable ABI.
+
+Install from a source checkout with `pip install .` (a Rust toolchain is required).
+
+```python
+from decimal import Decimal
+from numresolve import parse, parse_unique
+
+value = parse_unique("1억 2,500만 원", locale="ko-KR")
+assert value.value == Decimal("125000000")
+assert value.currency == "KRW"
+
+outcome = parse("1,234")
+assert outcome.is_ambiguous
+```
+
+`parse_unique` raises `AmbiguousError` with every candidate if resolution is not unique. `ParseError.code` identifies parsing and option errors.
 
 ## Supported input
 

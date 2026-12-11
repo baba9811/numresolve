@@ -3,3 +3,10 @@
 /fuzz/artifacts/
 /fuzz/corpus/
 .DS_Store
+/bindings/python/target/
+/dist/
+/.venv/
+__pycache__/
+*.py[cod]
+/.mypy_cache/
+/.ruff_cache/

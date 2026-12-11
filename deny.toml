@@ -9,6 +9,9 @@ allow = [
     "Unicode-3.0",
 ]
 
+# PyO3 uses target-lexicon to configure build targets.
+exceptions = [{ crate = "target-lexicon@0.13.6", allow = ["Apache-2.0 WITH LLVM-exception"] }]
+
 [bans]
 multiple-versions = "warn"
 wildcards = "deny"
