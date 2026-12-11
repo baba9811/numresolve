@@ -4,12 +4,12 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
 description = "Exact, locale-aware numeric parsing with explicit ambiguity."
-license = "MIT OR Apache-2.0"
+license = "(MIT OR Apache-2.0) AND Unicode-3.0"
 repository = "https://github.com/baba9811/numresolve"
 readme = "README.md"
 keywords = ["decimal", "locale", "parsing", "currency", "i18n"]
 categories = ["internationalization", "parsing", "value-formatting"]
-exclude = ["/.github/", "/docs/", "/fuzz/", "/tools/"]
+include = ["/src/", "/tests/", "/benches/", "/Cargo.toml", "/README.md", "/LICENSE-*"]
 
 [dependencies]
 bigdecimal = { version = "0.4.11", default-features = false, features = ["std"] }
@@ -19,3 +19,7 @@ proptest = "1.9"
 
 [lints.rust]
 unsafe_code = "forbid"
+
+[[bench]]
+name = "parse"
+harness = false

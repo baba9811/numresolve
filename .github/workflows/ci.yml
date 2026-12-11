@@ -1,0 +1,118 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 4 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }}, ${{ matrix.toolchain }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        toolchain: [stable]
+        include:
+          - os: ubuntu-latest
+            toolchain: "1.85.0"
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install ${{ matrix.toolchain }} --profile minimal
+      - run: cargo +${{ matrix.toolchain }} test --locked --all-features
+
+  quality:
+    name: Lint, docs and package
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
+      - run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+      - run: cargo +stable fmt --all -- --check
+      - run: cargo +stable clippy --locked --all-targets --all-features -- -D warnings
+      - run: cargo +stable doc --locked --no-deps --all-features
+        env:
+          RUSTDOCFLAGS: "-D warnings"
+      - run: cargo +stable package --locked
+      - run: cargo +stable fmt --manifest-path fuzz/Cargo.toml -- --check
+      - run: cargo +stable check --locked --manifest-path fuzz/Cargo.toml
+
+  wasm:
+    name: WebAssembly core
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup target add --toolchain stable wasm32-unknown-unknown
+      - run: cargo +stable check --locked --lib --target wasm32-unknown-unknown
+
+  dependencies:
+    name: Dependency policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: cargo install cargo-deny --version 0.20.2 --locked
+      - run: cargo deny check
+
+  coverage:
+    name: Line coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup component add --toolchain stable llvm-tools-preview
+      - run: cargo install cargo-llvm-cov --version 0.9.4 --locked
+      - run: cargo llvm-cov --locked --all-features --fail-under-lines 90
+
+  data:
+    name: Reproducible locale data
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          data_dir=$(mktemp -d)
+          trap 'rm -rf "$data_dir"' EXIT
+          npm install --prefix "$data_dir" --ignore-scripts --no-audit --no-fund --no-save --package-lock=false cldr-core@49.0.0 cldr-numbers-full@49.0.0
+          python3 tools/generate_locale_data.py "$data_dir/node_modules"
+          cargo +stable fmt --all
+          git diff --exit-code
+
+  gate:
+    name: Quality gate
+    if: always()
+    needs: [test, quality, wasm, dependencies, coverage, data]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require successful checks
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: |
+          python3 -c 'import json, os, sys; sys.exit(0 if all(r == "success" for r in json.loads(os.environ["RESULTS"])) else 1)'

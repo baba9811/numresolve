@@ -1,19 +1,20 @@
 # Roadmap
 
-The goal is safe, exact numeric interpretation across languages, not a general natural-language extraction or arithmetic library.
+NumResolve aims to provide safe, exact numeric interpretation across languages, not general natural-language extraction or arithmetic.
 
 ## Core
 
-- [ ] Exact decimal parsing with explicit ambiguity and structured errors.
-- [ ] Locale-aware grouping, supported digit systems, currencies, percentages, and compact magnitudes.
-- [ ] Reproducible locale data, regression fixtures, property tests, fuzzing, and benchmarks.
-- [ ] Cross-platform CI, packaging checks, and documented supported syntax.
+- [x] Exact decimals, explicit ambiguity, and structured errors.
+- [x] Locale-aware grouping, digit systems, currencies, percentages, and compact magnitudes.
+- [x] Reproducible locale data, regression tests, property tests, and benchmarks.
+- [ ] Complete cross-platform CI and run a sustained fuzzing campaign.
+- [ ] Expand the independently reviewed conformance corpus and qualify the first crate release.
 
 ## Next
 
 - Python bindings and wheels.
 - JavaScript/TypeScript bindings and browser WebAssembly.
 - Broader locale and currency coverage driven by real use cases.
-- Diagnostics and performance improvements backed by tests and measurements.
+- Richer diagnostics and measured performance improvements.
 
-Release dates are not promised. Compatibility and correctness take priority over adding formats.
+Compatibility and correctness take priority over adding formats.

@@ -1,0 +1,53 @@
+# NumResolve
+
+Exact, locale-aware parsing of human-written numbers, with explicit ambiguity instead of silent guesses.
+
+NumResolve is a Rust library for validating numeric input in applications, imports, and data pipelines. It is deterministic, uses exact decimals, and requires no network access at runtime.
+
+> Pre-release: the Rust API is under development. The crate is not yet published.
+
+## Quick start
+
+```rust
+use numresolve::{Locale, NumberKind, ParseOutcome, Parser};
+
+let result = Parser::new()
+    .with_locale(Locale::KoKr)
+    .parse("1억 2,500만 원")
+    .unwrap();
+
+let ParseOutcome::Resolved(value) = result else {
+    panic!("ambiguous input");
+};
+assert_eq!(value.value().as_str(), "125000000");
+assert_eq!(value.kind(), NumberKind::Money("KRW".parse().unwrap()));
+```
+
+Without a locale, `1,234` returns two interpretations: `1234` and `1.234`. A currency symbol such as `$` can also produce multiple currency candidates. Specify a locale and an expected currency when that context is known.
+
+## Supported input
+
+| Input | Locale | Exact value |
+| --- | --- | --- |
+| `1.234,56` | de-DE | 1234.56 |
+| `12,34,567.89` | en-IN | 1234567.89 |
+| `١٬٢٣٤٫٥٦` | ar-EG | 1234.56 |
+| `3.5만 원` | ko-KR | 35000 KRW |
+| `2.5万円` | ja-JP | 25000 JPY |
+| `3.2亿` | zh-CN | 320000000 |
+| `₹1.2 lakh` | en-IN | 120000 INR |
+| `12.5%` | en-US | 0.125 (ratio) |
+
+The initial locale set is en-US, en-GB, de-DE, fr-FR, ko-KR, ja-JP, zh-CN, zh-TW, en-IN, hi-IN, ar-EG, and pt-BR. Numeric profiles and currency data are derived from Unicode CLDR 49.0.0. Supported digit systems include Latin, fullwidth Latin, Arabic-Indic, and Devanagari in their applicable profiles.
+
+Parsing consumes the whole input. Unsupported syntax, mixed digit systems, conflicting currencies, and malformed grouping return errors. Magnitude aliases are curated, not exhaustive. East Asian additive expressions require explicit coefficients and descending units; scientific notation is separate from magnitude suffixes. Currency codes use the pinned tender-currency table, while symbol coverage is intentionally limited. Locale alone does not choose a currency. Exact output removes insignificant trailing zeros and normalizes negative zero.
+
+Limits: 4,096 input bytes, 256 input digits, absolute scientific exponent 256, 512 output digits, and 128 distinct interpretations. The parser does not extract numbers from prose, convert currencies, or evaluate arithmetic expressions.
+
+## Development
+
+Run `cargo test --locked` and `cargo doc --no-deps`. See [contributing](https://github.com/baba9811/numresolve/blob/main/CONTRIBUTING.md) and the [roadmap](https://github.com/baba9811/numresolve/blob/main/ROADMAP.md).
+
+## License
+
+The original code is licensed under MIT or Apache-2.0, at your option. Derived CLDR data is distributed under Unicode-3.0; see the bundled Unicode license.
