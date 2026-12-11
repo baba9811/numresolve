@@ -4,6 +4,14 @@ on:
   schedule:
     - cron: '23 3 * * 1'
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'fuzz/**'
+      - 'tests/fixtures/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - '.github/workflows/fuzz.yml'
 
 permissions:
   contents: read
@@ -12,11 +20,29 @@ jobs:
   parse:
     name: Fuzz parser
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - run: rustup toolchain install nightly --profile minimal
       - run: cargo install cargo-fuzz --version 0.13.2 --locked
-      - run: cargo +nightly fuzz run parse -- -max_total_time=120 -max_len=4096
+      - name: Seed corpus from independent formatter fixtures
+        run: |
+          python3 - <<'PYTHON'
+          import hashlib
+          from pathlib import Path
+          corpus = Path("fuzz/corpus/parse")
+          corpus.mkdir(parents=True, exist_ok=True)
+          for line in Path("tests/fixtures/intl-conformance.tsv").read_text(encoding="utf-8").splitlines():
+              if not line.startswith("#"):
+                  value = line.split("\t", 3)[3].encode("utf-8")
+                  (corpus / hashlib.sha256(value).hexdigest()).write_bytes(value)
+          PYTHON
+      - name: Run parser fuzz campaign
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          seconds=120
+          if [ "$EVENT_NAME" = schedule ]; then seconds=600; fi
+          cargo +nightly fuzz run parse -- -max_total_time="$seconds" -max_len=4096

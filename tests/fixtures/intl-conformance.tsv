@@ -1,0 +1,2581 @@
+# Generated with Node 26.0.0, ICU 78.3, CLDR 48.0
+# locale	format	expected canonical decimal	input
+en-US	number	0	+0
+en-US	number	0.25	+0.25
+en-US	number	-0.25	-0.25
+en-US	number	0.5	+0.5
+en-US	number	-0.5	-0.5
+en-US	number	0.75	+0.75
+en-US	number	-0.75	-0.75
+en-US	number	1	+1
+en-US	number	-1	-1
+en-US	number	1.75	+1.75
+en-US	number	-1.75	-1.75
+en-US	number	10	+10
+en-US	number	-10	-10
+en-US	number	24.75	+24.75
+en-US	number	-24.75	-24.75
+en-US	number	99.75	+99.75
+en-US	number	-99.75	-99.75
+en-US	number	100	+100
+en-US	number	-100	-100
+en-US	number	249.75	+249.75
+en-US	number	-249.75	-249.75
+en-US	number	999.75	+999.75
+en-US	number	-999.75	-999.75
+en-US	number	1000	+1,000
+en-US	number	-1000	-1,000
+en-US	number	1000.25	+1,000.25
+en-US	number	-1000.25	-1,000.25
+en-US	number	1234.5	+1,234.5
+en-US	number	-1234.5	-1,234.5
+en-US	number	9999.75	+9,999.75
+en-US	number	-9999.75	-9,999.75
+en-US	number	10000	+10,000
+en-US	number	-10000	-10,000
+en-US	number	99999.75	+99,999.75
+en-US	number	-99999.75	-99,999.75
+en-US	number	100000	+100,000
+en-US	number	-100000	-100,000
+en-US	number	100000.25	+100,000.25
+en-US	number	-100000.25	-100,000.25
+en-US	number	1234567.75	+1,234,567.75
+en-US	number	-1234567.75	-1,234,567.75
+en-US	number	999999.75	+999,999.75
+en-US	number	-999999.75	-999,999.75
+en-US	number	1000000	+1,000,000
+en-US	number	-1000000	-1,000,000
+en-US	number	9999999.75	+9,999,999.75
+en-US	number	-9999999.75	-9,999,999.75
+en-US	number	10000000	+10,000,000
+en-US	number	-10000000	-10,000,000
+en-US	number	1234567901.25	+1,234,567,901.25
+en-US	number	-1234567901.25	-1,234,567,901.25
+en-US	percent	0	0%
+en-US	percent	0.25	25%
+en-US	percent	-0.25	-25%
+en-US	percent	0.5	50%
+en-US	percent	-0.5	-50%
+en-US	percent	0.75	75%
+en-US	percent	-0.75	-75%
+en-US	percent	1	100%
+en-US	percent	-1	-100%
+en-US	percent	1.75	175%
+en-US	percent	-1.75	-175%
+en-US	percent	10	1,000%
+en-US	percent	-10	-1,000%
+en-US	percent	24.75	2,475%
+en-US	percent	-24.75	-2,475%
+en-US	percent	99.75	9,975%
+en-US	percent	-99.75	-9,975%
+en-US	percent	100	10,000%
+en-US	percent	-100	-10,000%
+en-US	percent	249.75	24,975%
+en-US	percent	-249.75	-24,975%
+en-US	percent	999.75	99,975%
+en-US	percent	-999.75	-99,975%
+en-US	percent	1000	100,000%
+en-US	percent	-1000	-100,000%
+en-US	percent	1000.25	100,025%
+en-US	percent	-1000.25	-100,025%
+en-US	percent	1234.5	123,450%
+en-US	percent	-1234.5	-123,450%
+en-US	percent	9999.75	999,975%
+en-US	percent	-9999.75	-999,975%
+en-US	percent	10000	1,000,000%
+en-US	percent	-10000	-1,000,000%
+en-US	percent	99999.75	9,999,975%
+en-US	percent	-99999.75	-9,999,975%
+en-US	percent	100000	10,000,000%
+en-US	percent	-100000	-10,000,000%
+en-US	percent	100000.25	10,000,025%
+en-US	percent	-100000.25	-10,000,025%
+en-US	percent	1234567.75	123,456,775%
+en-US	percent	-1234567.75	-123,456,775%
+en-US	percent	999999.75	99,999,975%
+en-US	percent	-999999.75	-99,999,975%
+en-US	percent	1000000	100,000,000%
+en-US	percent	-1000000	-100,000,000%
+en-US	percent	9999999.75	999,999,975%
+en-US	percent	-9999999.75	-999,999,975%
+en-US	percent	10000000	1,000,000,000%
+en-US	percent	-10000000	-1,000,000,000%
+en-US	percent	1234567901.25	123,456,790,125%
+en-US	percent	-1234567901.25	-123,456,790,125%
+en-US	USD	0	USD 0.00
+en-US	USD	0.25	USD 0.25
+en-US	USD	-0.25	-USD 0.25
+en-US	USD	0.5	USD 0.50
+en-US	USD	-0.5	-USD 0.50
+en-US	USD	0.75	USD 0.75
+en-US	USD	-0.75	-USD 0.75
+en-US	USD	1	USD 1.00
+en-US	USD	-1	-USD 1.00
+en-US	USD	1.75	USD 1.75
+en-US	USD	-1.75	-USD 1.75
+en-US	USD	10	USD 10.00
+en-US	USD	-10	-USD 10.00
+en-US	USD	24.75	USD 24.75
+en-US	USD	-24.75	-USD 24.75
+en-US	USD	99.75	USD 99.75
+en-US	USD	-99.75	-USD 99.75
+en-US	USD	100	USD 100.00
+en-US	USD	-100	-USD 100.00
+en-US	USD	249.75	USD 249.75
+en-US	USD	-249.75	-USD 249.75
+en-US	USD	999.75	USD 999.75
+en-US	USD	-999.75	-USD 999.75
+en-US	USD	1000	USD 1,000.00
+en-US	USD	-1000	-USD 1,000.00
+en-US	USD	1000.25	USD 1,000.25
+en-US	USD	-1000.25	-USD 1,000.25
+en-US	USD	1234.5	USD 1,234.50
+en-US	USD	-1234.5	-USD 1,234.50
+en-US	USD	9999.75	USD 9,999.75
+en-US	USD	-9999.75	-USD 9,999.75
+en-US	USD	10000	USD 10,000.00
+en-US	USD	-10000	-USD 10,000.00
+en-US	USD	99999.75	USD 99,999.75
+en-US	USD	-99999.75	-USD 99,999.75
+en-US	USD	100000	USD 100,000.00
+en-US	USD	-100000	-USD 100,000.00
+en-US	USD	100000.25	USD 100,000.25
+en-US	USD	-100000.25	-USD 100,000.25
+en-US	USD	1234567.75	USD 1,234,567.75
+en-US	USD	-1234567.75	-USD 1,234,567.75
+en-US	USD	999999.75	USD 999,999.75
+en-US	USD	-999999.75	-USD 999,999.75
+en-US	USD	1000000	USD 1,000,000.00
+en-US	USD	-1000000	-USD 1,000,000.00
+en-US	USD	9999999.75	USD 9,999,999.75
+en-US	USD	-9999999.75	-USD 9,999,999.75
+en-US	USD	10000000	USD 10,000,000.00
+en-US	USD	-10000000	-USD 10,000,000.00
+en-US	USD	1234567901.25	USD 1,234,567,901.25
+en-US	USD	-1234567901.25	-USD 1,234,567,901.25
+en-US	USD	-0.25	(USD 0.25)
+en-US	USD	-0.5	(USD 0.50)
+en-US	USD	-0.75	(USD 0.75)
+en-US	USD	-1	(USD 1.00)
+en-US	USD	-1.75	(USD 1.75)
+en-US	USD	-10	(USD 10.00)
+en-US	USD	-24.75	(USD 24.75)
+en-US	USD	-99.75	(USD 99.75)
+en-US	USD	-100	(USD 100.00)
+en-US	USD	-249.75	(USD 249.75)
+en-US	USD	-999.75	(USD 999.75)
+en-US	USD	-1000	(USD 1,000.00)
+en-US	USD	-1000.25	(USD 1,000.25)
+en-US	USD	-1234.5	(USD 1,234.50)
+en-US	USD	-9999.75	(USD 9,999.75)
+en-US	USD	-10000	(USD 10,000.00)
+en-US	USD	-99999.75	(USD 99,999.75)
+en-US	USD	-100000	(USD 100,000.00)
+en-US	USD	-100000.25	(USD 100,000.25)
+en-US	USD	-1234567.75	(USD 1,234,567.75)
+en-US	USD	-999999.75	(USD 999,999.75)
+en-US	USD	-1000000	(USD 1,000,000.00)
+en-US	USD	-9999999.75	(USD 9,999,999.75)
+en-US	USD	-10000000	(USD 10,000,000.00)
+en-US	USD	-1234567901.25	(USD 1,234,567,901.25)
+en-GB	number	0	+0
+en-GB	number	0.25	+0.25
+en-GB	number	-0.25	-0.25
+en-GB	number	0.5	+0.5
+en-GB	number	-0.5	-0.5
+en-GB	number	0.75	+0.75
+en-GB	number	-0.75	-0.75
+en-GB	number	1	+1
+en-GB	number	-1	-1
+en-GB	number	1.75	+1.75
+en-GB	number	-1.75	-1.75
+en-GB	number	10	+10
+en-GB	number	-10	-10
+en-GB	number	24.75	+24.75
+en-GB	number	-24.75	-24.75
+en-GB	number	99.75	+99.75
+en-GB	number	-99.75	-99.75
+en-GB	number	100	+100
+en-GB	number	-100	-100
+en-GB	number	249.75	+249.75
+en-GB	number	-249.75	-249.75
+en-GB	number	999.75	+999.75
+en-GB	number	-999.75	-999.75
+en-GB	number	1000	+1,000
+en-GB	number	-1000	-1,000
+en-GB	number	1000.25	+1,000.25
+en-GB	number	-1000.25	-1,000.25
+en-GB	number	1234.5	+1,234.5
+en-GB	number	-1234.5	-1,234.5
+en-GB	number	9999.75	+9,999.75
+en-GB	number	-9999.75	-9,999.75
+en-GB	number	10000	+10,000
+en-GB	number	-10000	-10,000
+en-GB	number	99999.75	+99,999.75
+en-GB	number	-99999.75	-99,999.75
+en-GB	number	100000	+100,000
+en-GB	number	-100000	-100,000
+en-GB	number	100000.25	+100,000.25
+en-GB	number	-100000.25	-100,000.25
+en-GB	number	1234567.75	+1,234,567.75
+en-GB	number	-1234567.75	-1,234,567.75
+en-GB	number	999999.75	+999,999.75
+en-GB	number	-999999.75	-999,999.75
+en-GB	number	1000000	+1,000,000
+en-GB	number	-1000000	-1,000,000
+en-GB	number	9999999.75	+9,999,999.75
+en-GB	number	-9999999.75	-9,999,999.75
+en-GB	number	10000000	+10,000,000
+en-GB	number	-10000000	-10,000,000
+en-GB	number	1234567901.25	+1,234,567,901.25
+en-GB	number	-1234567901.25	-1,234,567,901.25
+en-GB	percent	0	0%
+en-GB	percent	0.25	25%
+en-GB	percent	-0.25	-25%
+en-GB	percent	0.5	50%
+en-GB	percent	-0.5	-50%
+en-GB	percent	0.75	75%
+en-GB	percent	-0.75	-75%
+en-GB	percent	1	100%
+en-GB	percent	-1	-100%
+en-GB	percent	1.75	175%
+en-GB	percent	-1.75	-175%
+en-GB	percent	10	1,000%
+en-GB	percent	-10	-1,000%
+en-GB	percent	24.75	2,475%
+en-GB	percent	-24.75	-2,475%
+en-GB	percent	99.75	9,975%
+en-GB	percent	-99.75	-9,975%
+en-GB	percent	100	10,000%
+en-GB	percent	-100	-10,000%
+en-GB	percent	249.75	24,975%
+en-GB	percent	-249.75	-24,975%
+en-GB	percent	999.75	99,975%
+en-GB	percent	-999.75	-99,975%
+en-GB	percent	1000	100,000%
+en-GB	percent	-1000	-100,000%
+en-GB	percent	1000.25	100,025%
+en-GB	percent	-1000.25	-100,025%
+en-GB	percent	1234.5	123,450%
+en-GB	percent	-1234.5	-123,450%
+en-GB	percent	9999.75	999,975%
+en-GB	percent	-9999.75	-999,975%
+en-GB	percent	10000	1,000,000%
+en-GB	percent	-10000	-1,000,000%
+en-GB	percent	99999.75	9,999,975%
+en-GB	percent	-99999.75	-9,999,975%
+en-GB	percent	100000	10,000,000%
+en-GB	percent	-100000	-10,000,000%
+en-GB	percent	100000.25	10,000,025%
+en-GB	percent	-100000.25	-10,000,025%
+en-GB	percent	1234567.75	123,456,775%
+en-GB	percent	-1234567.75	-123,456,775%
+en-GB	percent	999999.75	99,999,975%
+en-GB	percent	-999999.75	-99,999,975%
+en-GB	percent	1000000	100,000,000%
+en-GB	percent	-1000000	-100,000,000%
+en-GB	percent	9999999.75	999,999,975%
+en-GB	percent	-9999999.75	-999,999,975%
+en-GB	percent	10000000	1,000,000,000%
+en-GB	percent	-10000000	-1,000,000,000%
+en-GB	percent	1234567901.25	123,456,790,125%
+en-GB	percent	-1234567901.25	-123,456,790,125%
+en-GB	USD	0	USD 0.00
+en-GB	USD	0.25	USD 0.25
+en-GB	USD	-0.25	-USD 0.25
+en-GB	USD	0.5	USD 0.50
+en-GB	USD	-0.5	-USD 0.50
+en-GB	USD	0.75	USD 0.75
+en-GB	USD	-0.75	-USD 0.75
+en-GB	USD	1	USD 1.00
+en-GB	USD	-1	-USD 1.00
+en-GB	USD	1.75	USD 1.75
+en-GB	USD	-1.75	-USD 1.75
+en-GB	USD	10	USD 10.00
+en-GB	USD	-10	-USD 10.00
+en-GB	USD	24.75	USD 24.75
+en-GB	USD	-24.75	-USD 24.75
+en-GB	USD	99.75	USD 99.75
+en-GB	USD	-99.75	-USD 99.75
+en-GB	USD	100	USD 100.00
+en-GB	USD	-100	-USD 100.00
+en-GB	USD	249.75	USD 249.75
+en-GB	USD	-249.75	-USD 249.75
+en-GB	USD	999.75	USD 999.75
+en-GB	USD	-999.75	-USD 999.75
+en-GB	USD	1000	USD 1,000.00
+en-GB	USD	-1000	-USD 1,000.00
+en-GB	USD	1000.25	USD 1,000.25
+en-GB	USD	-1000.25	-USD 1,000.25
+en-GB	USD	1234.5	USD 1,234.50
+en-GB	USD	-1234.5	-USD 1,234.50
+en-GB	USD	9999.75	USD 9,999.75
+en-GB	USD	-9999.75	-USD 9,999.75
+en-GB	USD	10000	USD 10,000.00
+en-GB	USD	-10000	-USD 10,000.00
+en-GB	USD	99999.75	USD 99,999.75
+en-GB	USD	-99999.75	-USD 99,999.75
+en-GB	USD	100000	USD 100,000.00
+en-GB	USD	-100000	-USD 100,000.00
+en-GB	USD	100000.25	USD 100,000.25
+en-GB	USD	-100000.25	-USD 100,000.25
+en-GB	USD	1234567.75	USD 1,234,567.75
+en-GB	USD	-1234567.75	-USD 1,234,567.75
+en-GB	USD	999999.75	USD 999,999.75
+en-GB	USD	-999999.75	-USD 999,999.75
+en-GB	USD	1000000	USD 1,000,000.00
+en-GB	USD	-1000000	-USD 1,000,000.00
+en-GB	USD	9999999.75	USD 9,999,999.75
+en-GB	USD	-9999999.75	-USD 9,999,999.75
+en-GB	USD	10000000	USD 10,000,000.00
+en-GB	USD	-10000000	-USD 10,000,000.00
+en-GB	USD	1234567901.25	USD 1,234,567,901.25
+en-GB	USD	-1234567901.25	-USD 1,234,567,901.25
+en-GB	USD	-0.25	(USD 0.25)
+en-GB	USD	-0.5	(USD 0.50)
+en-GB	USD	-0.75	(USD 0.75)
+en-GB	USD	-1	(USD 1.00)
+en-GB	USD	-1.75	(USD 1.75)
+en-GB	USD	-10	(USD 10.00)
+en-GB	USD	-24.75	(USD 24.75)
+en-GB	USD	-99.75	(USD 99.75)
+en-GB	USD	-100	(USD 100.00)
+en-GB	USD	-249.75	(USD 249.75)
+en-GB	USD	-999.75	(USD 999.75)
+en-GB	USD	-1000	(USD 1,000.00)
+en-GB	USD	-1000.25	(USD 1,000.25)
+en-GB	USD	-1234.5	(USD 1,234.50)
+en-GB	USD	-9999.75	(USD 9,999.75)
+en-GB	USD	-10000	(USD 10,000.00)
+en-GB	USD	-99999.75	(USD 99,999.75)
+en-GB	USD	-100000	(USD 100,000.00)
+en-GB	USD	-100000.25	(USD 100,000.25)
+en-GB	USD	-1234567.75	(USD 1,234,567.75)
+en-GB	USD	-999999.75	(USD 999,999.75)
+en-GB	USD	-1000000	(USD 1,000,000.00)
+en-GB	USD	-9999999.75	(USD 9,999,999.75)
+en-GB	USD	-10000000	(USD 10,000,000.00)
+en-GB	USD	-1234567901.25	(USD 1,234,567,901.25)
+de-DE	number	0	+0
+de-DE	number	0.25	+0,25
+de-DE	number	-0.25	-0,25
+de-DE	number	0.5	+0,5
+de-DE	number	-0.5	-0,5
+de-DE	number	0.75	+0,75
+de-DE	number	-0.75	-0,75
+de-DE	number	1	+1
+de-DE	number	-1	-1
+de-DE	number	1.75	+1,75
+de-DE	number	-1.75	-1,75
+de-DE	number	10	+10
+de-DE	number	-10	-10
+de-DE	number	24.75	+24,75
+de-DE	number	-24.75	-24,75
+de-DE	number	99.75	+99,75
+de-DE	number	-99.75	-99,75
+de-DE	number	100	+100
+de-DE	number	-100	-100
+de-DE	number	249.75	+249,75
+de-DE	number	-249.75	-249,75
+de-DE	number	999.75	+999,75
+de-DE	number	-999.75	-999,75
+de-DE	number	1000	+1.000
+de-DE	number	-1000	-1.000
+de-DE	number	1000.25	+1.000,25
+de-DE	number	-1000.25	-1.000,25
+de-DE	number	1234.5	+1.234,5
+de-DE	number	-1234.5	-1.234,5
+de-DE	number	9999.75	+9.999,75
+de-DE	number	-9999.75	-9.999,75
+de-DE	number	10000	+10.000
+de-DE	number	-10000	-10.000
+de-DE	number	99999.75	+99.999,75
+de-DE	number	-99999.75	-99.999,75
+de-DE	number	100000	+100.000
+de-DE	number	-100000	-100.000
+de-DE	number	100000.25	+100.000,25
+de-DE	number	-100000.25	-100.000,25
+de-DE	number	1234567.75	+1.234.567,75
+de-DE	number	-1234567.75	-1.234.567,75
+de-DE	number	999999.75	+999.999,75
+de-DE	number	-999999.75	-999.999,75
+de-DE	number	1000000	+1.000.000
+de-DE	number	-1000000	-1.000.000
+de-DE	number	9999999.75	+9.999.999,75
+de-DE	number	-9999999.75	-9.999.999,75
+de-DE	number	10000000	+10.000.000
+de-DE	number	-10000000	-10.000.000
+de-DE	number	1234567901.25	+1.234.567.901,25
+de-DE	number	-1234567901.25	-1.234.567.901,25
+de-DE	percent	0	0 %
+de-DE	percent	0.25	25 %
+de-DE	percent	-0.25	-25 %
+de-DE	percent	0.5	50 %
+de-DE	percent	-0.5	-50 %
+de-DE	percent	0.75	75 %
+de-DE	percent	-0.75	-75 %
+de-DE	percent	1	100 %
+de-DE	percent	-1	-100 %
+de-DE	percent	1.75	175 %
+de-DE	percent	-1.75	-175 %
+de-DE	percent	10	1.000 %
+de-DE	percent	-10	-1.000 %
+de-DE	percent	24.75	2.475 %
+de-DE	percent	-24.75	-2.475 %
+de-DE	percent	99.75	9.975 %
+de-DE	percent	-99.75	-9.975 %
+de-DE	percent	100	10.000 %
+de-DE	percent	-100	-10.000 %
+de-DE	percent	249.75	24.975 %
+de-DE	percent	-249.75	-24.975 %
+de-DE	percent	999.75	99.975 %
+de-DE	percent	-999.75	-99.975 %
+de-DE	percent	1000	100.000 %
+de-DE	percent	-1000	-100.000 %
+de-DE	percent	1000.25	100.025 %
+de-DE	percent	-1000.25	-100.025 %
+de-DE	percent	1234.5	123.450 %
+de-DE	percent	-1234.5	-123.450 %
+de-DE	percent	9999.75	999.975 %
+de-DE	percent	-9999.75	-999.975 %
+de-DE	percent	10000	1.000.000 %
+de-DE	percent	-10000	-1.000.000 %
+de-DE	percent	99999.75	9.999.975 %
+de-DE	percent	-99999.75	-9.999.975 %
+de-DE	percent	100000	10.000.000 %
+de-DE	percent	-100000	-10.000.000 %
+de-DE	percent	100000.25	10.000.025 %
+de-DE	percent	-100000.25	-10.000.025 %
+de-DE	percent	1234567.75	123.456.775 %
+de-DE	percent	-1234567.75	-123.456.775 %
+de-DE	percent	999999.75	99.999.975 %
+de-DE	percent	-999999.75	-99.999.975 %
+de-DE	percent	1000000	100.000.000 %
+de-DE	percent	-1000000	-100.000.000 %
+de-DE	percent	9999999.75	999.999.975 %
+de-DE	percent	-9999999.75	-999.999.975 %
+de-DE	percent	10000000	1.000.000.000 %
+de-DE	percent	-10000000	-1.000.000.000 %
+de-DE	percent	1234567901.25	123.456.790.125 %
+de-DE	percent	-1234567901.25	-123.456.790.125 %
+de-DE	USD	0	0,00 USD
+de-DE	USD	0.25	0,25 USD
+de-DE	USD	-0.25	-0,25 USD
+de-DE	USD	0.5	0,50 USD
+de-DE	USD	-0.5	-0,50 USD
+de-DE	USD	0.75	0,75 USD
+de-DE	USD	-0.75	-0,75 USD
+de-DE	USD	1	1,00 USD
+de-DE	USD	-1	-1,00 USD
+de-DE	USD	1.75	1,75 USD
+de-DE	USD	-1.75	-1,75 USD
+de-DE	USD	10	10,00 USD
+de-DE	USD	-10	-10,00 USD
+de-DE	USD	24.75	24,75 USD
+de-DE	USD	-24.75	-24,75 USD
+de-DE	USD	99.75	99,75 USD
+de-DE	USD	-99.75	-99,75 USD
+de-DE	USD	100	100,00 USD
+de-DE	USD	-100	-100,00 USD
+de-DE	USD	249.75	249,75 USD
+de-DE	USD	-249.75	-249,75 USD
+de-DE	USD	999.75	999,75 USD
+de-DE	USD	-999.75	-999,75 USD
+de-DE	USD	1000	1.000,00 USD
+de-DE	USD	-1000	-1.000,00 USD
+de-DE	USD	1000.25	1.000,25 USD
+de-DE	USD	-1000.25	-1.000,25 USD
+de-DE	USD	1234.5	1.234,50 USD
+de-DE	USD	-1234.5	-1.234,50 USD
+de-DE	USD	9999.75	9.999,75 USD
+de-DE	USD	-9999.75	-9.999,75 USD
+de-DE	USD	10000	10.000,00 USD
+de-DE	USD	-10000	-10.000,00 USD
+de-DE	USD	99999.75	99.999,75 USD
+de-DE	USD	-99999.75	-99.999,75 USD
+de-DE	USD	100000	100.000,00 USD
+de-DE	USD	-100000	-100.000,00 USD
+de-DE	USD	100000.25	100.000,25 USD
+de-DE	USD	-100000.25	-100.000,25 USD
+de-DE	USD	1234567.75	1.234.567,75 USD
+de-DE	USD	-1234567.75	-1.234.567,75 USD
+de-DE	USD	999999.75	999.999,75 USD
+de-DE	USD	-999999.75	-999.999,75 USD
+de-DE	USD	1000000	1.000.000,00 USD
+de-DE	USD	-1000000	-1.000.000,00 USD
+de-DE	USD	9999999.75	9.999.999,75 USD
+de-DE	USD	-9999999.75	-9.999.999,75 USD
+de-DE	USD	10000000	10.000.000,00 USD
+de-DE	USD	-10000000	-10.000.000,00 USD
+de-DE	USD	1234567901.25	1.234.567.901,25 USD
+de-DE	USD	-1234567901.25	-1.234.567.901,25 USD
+fr-FR	number	0	+0
+fr-FR	number	0.25	+0,25
+fr-FR	number	-0.25	-0,25
+fr-FR	number	0.5	+0,5
+fr-FR	number	-0.5	-0,5
+fr-FR	number	0.75	+0,75
+fr-FR	number	-0.75	-0,75
+fr-FR	number	1	+1
+fr-FR	number	-1	-1
+fr-FR	number	1.75	+1,75
+fr-FR	number	-1.75	-1,75
+fr-FR	number	10	+10
+fr-FR	number	-10	-10
+fr-FR	number	24.75	+24,75
+fr-FR	number	-24.75	-24,75
+fr-FR	number	99.75	+99,75
+fr-FR	number	-99.75	-99,75
+fr-FR	number	100	+100
+fr-FR	number	-100	-100
+fr-FR	number	249.75	+249,75
+fr-FR	number	-249.75	-249,75
+fr-FR	number	999.75	+999,75
+fr-FR	number	-999.75	-999,75
+fr-FR	number	1000	+1 000
+fr-FR	number	-1000	-1 000
+fr-FR	number	1000.25	+1 000,25
+fr-FR	number	-1000.25	-1 000,25
+fr-FR	number	1234.5	+1 234,5
+fr-FR	number	-1234.5	-1 234,5
+fr-FR	number	9999.75	+9 999,75
+fr-FR	number	-9999.75	-9 999,75
+fr-FR	number	10000	+10 000
+fr-FR	number	-10000	-10 000
+fr-FR	number	99999.75	+99 999,75
+fr-FR	number	-99999.75	-99 999,75
+fr-FR	number	100000	+100 000
+fr-FR	number	-100000	-100 000
+fr-FR	number	100000.25	+100 000,25
+fr-FR	number	-100000.25	-100 000,25
+fr-FR	number	1234567.75	+1 234 567,75
+fr-FR	number	-1234567.75	-1 234 567,75
+fr-FR	number	999999.75	+999 999,75
+fr-FR	number	-999999.75	-999 999,75
+fr-FR	number	1000000	+1 000 000
+fr-FR	number	-1000000	-1 000 000
+fr-FR	number	9999999.75	+9 999 999,75
+fr-FR	number	-9999999.75	-9 999 999,75
+fr-FR	number	10000000	+10 000 000
+fr-FR	number	-10000000	-10 000 000
+fr-FR	number	1234567901.25	+1 234 567 901,25
+fr-FR	number	-1234567901.25	-1 234 567 901,25
+fr-FR	percent	0	0 %
+fr-FR	percent	0.25	25 %
+fr-FR	percent	-0.25	-25 %
+fr-FR	percent	0.5	50 %
+fr-FR	percent	-0.5	-50 %
+fr-FR	percent	0.75	75 %
+fr-FR	percent	-0.75	-75 %
+fr-FR	percent	1	100 %
+fr-FR	percent	-1	-100 %
+fr-FR	percent	1.75	175 %
+fr-FR	percent	-1.75	-175 %
+fr-FR	percent	10	1 000 %
+fr-FR	percent	-10	-1 000 %
+fr-FR	percent	24.75	2 475 %
+fr-FR	percent	-24.75	-2 475 %
+fr-FR	percent	99.75	9 975 %
+fr-FR	percent	-99.75	-9 975 %
+fr-FR	percent	100	10 000 %
+fr-FR	percent	-100	-10 000 %
+fr-FR	percent	249.75	24 975 %
+fr-FR	percent	-249.75	-24 975 %
+fr-FR	percent	999.75	99 975 %
+fr-FR	percent	-999.75	-99 975 %
+fr-FR	percent	1000	100 000 %
+fr-FR	percent	-1000	-100 000 %
+fr-FR	percent	1000.25	100 025 %
+fr-FR	percent	-1000.25	-100 025 %
+fr-FR	percent	1234.5	123 450 %
+fr-FR	percent	-1234.5	-123 450 %
+fr-FR	percent	9999.75	999 975 %
+fr-FR	percent	-9999.75	-999 975 %
+fr-FR	percent	10000	1 000 000 %
+fr-FR	percent	-10000	-1 000 000 %
+fr-FR	percent	99999.75	9 999 975 %
+fr-FR	percent	-99999.75	-9 999 975 %
+fr-FR	percent	100000	10 000 000 %
+fr-FR	percent	-100000	-10 000 000 %
+fr-FR	percent	100000.25	10 000 025 %
+fr-FR	percent	-100000.25	-10 000 025 %
+fr-FR	percent	1234567.75	123 456 775 %
+fr-FR	percent	-1234567.75	-123 456 775 %
+fr-FR	percent	999999.75	99 999 975 %
+fr-FR	percent	-999999.75	-99 999 975 %
+fr-FR	percent	1000000	100 000 000 %
+fr-FR	percent	-1000000	-100 000 000 %
+fr-FR	percent	9999999.75	999 999 975 %
+fr-FR	percent	-9999999.75	-999 999 975 %
+fr-FR	percent	10000000	1 000 000 000 %
+fr-FR	percent	-10000000	-1 000 000 000 %
+fr-FR	percent	1234567901.25	123 456 790 125 %
+fr-FR	percent	-1234567901.25	-123 456 790 125 %
+fr-FR	USD	0	0,00 USD
+fr-FR	USD	0.25	0,25 USD
+fr-FR	USD	-0.25	-0,25 USD
+fr-FR	USD	0.5	0,50 USD
+fr-FR	USD	-0.5	-0,50 USD
+fr-FR	USD	0.75	0,75 USD
+fr-FR	USD	-0.75	-0,75 USD
+fr-FR	USD	1	1,00 USD
+fr-FR	USD	-1	-1,00 USD
+fr-FR	USD	1.75	1,75 USD
+fr-FR	USD	-1.75	-1,75 USD
+fr-FR	USD	10	10,00 USD
+fr-FR	USD	-10	-10,00 USD
+fr-FR	USD	24.75	24,75 USD
+fr-FR	USD	-24.75	-24,75 USD
+fr-FR	USD	99.75	99,75 USD
+fr-FR	USD	-99.75	-99,75 USD
+fr-FR	USD	100	100,00 USD
+fr-FR	USD	-100	-100,00 USD
+fr-FR	USD	249.75	249,75 USD
+fr-FR	USD	-249.75	-249,75 USD
+fr-FR	USD	999.75	999,75 USD
+fr-FR	USD	-999.75	-999,75 USD
+fr-FR	USD	1000	1 000,00 USD
+fr-FR	USD	-1000	-1 000,00 USD
+fr-FR	USD	1000.25	1 000,25 USD
+fr-FR	USD	-1000.25	-1 000,25 USD
+fr-FR	USD	1234.5	1 234,50 USD
+fr-FR	USD	-1234.5	-1 234,50 USD
+fr-FR	USD	9999.75	9 999,75 USD
+fr-FR	USD	-9999.75	-9 999,75 USD
+fr-FR	USD	10000	10 000,00 USD
+fr-FR	USD	-10000	-10 000,00 USD
+fr-FR	USD	99999.75	99 999,75 USD
+fr-FR	USD	-99999.75	-99 999,75 USD
+fr-FR	USD	100000	100 000,00 USD
+fr-FR	USD	-100000	-100 000,00 USD
+fr-FR	USD	100000.25	100 000,25 USD
+fr-FR	USD	-100000.25	-100 000,25 USD
+fr-FR	USD	1234567.75	1 234 567,75 USD
+fr-FR	USD	-1234567.75	-1 234 567,75 USD
+fr-FR	USD	999999.75	999 999,75 USD
+fr-FR	USD	-999999.75	-999 999,75 USD
+fr-FR	USD	1000000	1 000 000,00 USD
+fr-FR	USD	-1000000	-1 000 000,00 USD
+fr-FR	USD	9999999.75	9 999 999,75 USD
+fr-FR	USD	-9999999.75	-9 999 999,75 USD
+fr-FR	USD	10000000	10 000 000,00 USD
+fr-FR	USD	-10000000	-10 000 000,00 USD
+fr-FR	USD	1234567901.25	1 234 567 901,25 USD
+fr-FR	USD	-1234567901.25	-1 234 567 901,25 USD
+fr-FR	USD	-0.25	(0,25 USD)
+fr-FR	USD	-0.5	(0,50 USD)
+fr-FR	USD	-0.75	(0,75 USD)
+fr-FR	USD	-1	(1,00 USD)
+fr-FR	USD	-1.75	(1,75 USD)
+fr-FR	USD	-10	(10,00 USD)
+fr-FR	USD	-24.75	(24,75 USD)
+fr-FR	USD	-99.75	(99,75 USD)
+fr-FR	USD	-100	(100,00 USD)
+fr-FR	USD	-249.75	(249,75 USD)
+fr-FR	USD	-999.75	(999,75 USD)
+fr-FR	USD	-1000	(1 000,00 USD)
+fr-FR	USD	-1000.25	(1 000,25 USD)
+fr-FR	USD	-1234.5	(1 234,50 USD)
+fr-FR	USD	-9999.75	(9 999,75 USD)
+fr-FR	USD	-10000	(10 000,00 USD)
+fr-FR	USD	-99999.75	(99 999,75 USD)
+fr-FR	USD	-100000	(100 000,00 USD)
+fr-FR	USD	-100000.25	(100 000,25 USD)
+fr-FR	USD	-1234567.75	(1 234 567,75 USD)
+fr-FR	USD	-999999.75	(999 999,75 USD)
+fr-FR	USD	-1000000	(1 000 000,00 USD)
+fr-FR	USD	-9999999.75	(9 999 999,75 USD)
+fr-FR	USD	-10000000	(10 000 000,00 USD)
+fr-FR	USD	-1234567901.25	(1 234 567 901,25 USD)
+ko-KR	number	0	+0
+ko-KR	number	0.25	+0.25
+ko-KR	number	-0.25	-0.25
+ko-KR	number	0.5	+0.5
+ko-KR	number	-0.5	-0.5
+ko-KR	number	0.75	+0.75
+ko-KR	number	-0.75	-0.75
+ko-KR	number	1	+1
+ko-KR	number	-1	-1
+ko-KR	number	1.75	+1.75
+ko-KR	number	-1.75	-1.75
+ko-KR	number	10	+10
+ko-KR	number	-10	-10
+ko-KR	number	24.75	+24.75
+ko-KR	number	-24.75	-24.75
+ko-KR	number	99.75	+99.75
+ko-KR	number	-99.75	-99.75
+ko-KR	number	100	+100
+ko-KR	number	-100	-100
+ko-KR	number	249.75	+249.75
+ko-KR	number	-249.75	-249.75
+ko-KR	number	999.75	+999.75
+ko-KR	number	-999.75	-999.75
+ko-KR	number	1000	+1,000
+ko-KR	number	-1000	-1,000
+ko-KR	number	1000.25	+1,000.25
+ko-KR	number	-1000.25	-1,000.25
+ko-KR	number	1234.5	+1,234.5
+ko-KR	number	-1234.5	-1,234.5
+ko-KR	number	9999.75	+9,999.75
+ko-KR	number	-9999.75	-9,999.75
+ko-KR	number	10000	+10,000
+ko-KR	number	-10000	-10,000
+ko-KR	number	99999.75	+99,999.75
+ko-KR	number	-99999.75	-99,999.75
+ko-KR	number	100000	+100,000
+ko-KR	number	-100000	-100,000
+ko-KR	number	100000.25	+100,000.25
+ko-KR	number	-100000.25	-100,000.25
+ko-KR	number	1234567.75	+1,234,567.75
+ko-KR	number	-1234567.75	-1,234,567.75
+ko-KR	number	999999.75	+999,999.75
+ko-KR	number	-999999.75	-999,999.75
+ko-KR	number	1000000	+1,000,000
+ko-KR	number	-1000000	-1,000,000
+ko-KR	number	9999999.75	+9,999,999.75
+ko-KR	number	-9999999.75	-9,999,999.75
+ko-KR	number	10000000	+10,000,000
+ko-KR	number	-10000000	-10,000,000
+ko-KR	number	1234567901.25	+1,234,567,901.25
+ko-KR	number	-1234567901.25	-1,234,567,901.25
+ko-KR	percent	0	0%
+ko-KR	percent	0.25	25%
+ko-KR	percent	-0.25	-25%
+ko-KR	percent	0.5	50%
+ko-KR	percent	-0.5	-50%
+ko-KR	percent	0.75	75%
+ko-KR	percent	-0.75	-75%
+ko-KR	percent	1	100%
+ko-KR	percent	-1	-100%
+ko-KR	percent	1.75	175%
+ko-KR	percent	-1.75	-175%
+ko-KR	percent	10	1,000%
+ko-KR	percent	-10	-1,000%
+ko-KR	percent	24.75	2,475%
+ko-KR	percent	-24.75	-2,475%
+ko-KR	percent	99.75	9,975%
+ko-KR	percent	-99.75	-9,975%
+ko-KR	percent	100	10,000%
+ko-KR	percent	-100	-10,000%
+ko-KR	percent	249.75	24,975%
+ko-KR	percent	-249.75	-24,975%
+ko-KR	percent	999.75	99,975%
+ko-KR	percent	-999.75	-99,975%
+ko-KR	percent	1000	100,000%
+ko-KR	percent	-1000	-100,000%
+ko-KR	percent	1000.25	100,025%
+ko-KR	percent	-1000.25	-100,025%
+ko-KR	percent	1234.5	123,450%
+ko-KR	percent	-1234.5	-123,450%
+ko-KR	percent	9999.75	999,975%
+ko-KR	percent	-9999.75	-999,975%
+ko-KR	percent	10000	1,000,000%
+ko-KR	percent	-10000	-1,000,000%
+ko-KR	percent	99999.75	9,999,975%
+ko-KR	percent	-99999.75	-9,999,975%
+ko-KR	percent	100000	10,000,000%
+ko-KR	percent	-100000	-10,000,000%
+ko-KR	percent	100000.25	10,000,025%
+ko-KR	percent	-100000.25	-10,000,025%
+ko-KR	percent	1234567.75	123,456,775%
+ko-KR	percent	-1234567.75	-123,456,775%
+ko-KR	percent	999999.75	99,999,975%
+ko-KR	percent	-999999.75	-99,999,975%
+ko-KR	percent	1000000	100,000,000%
+ko-KR	percent	-1000000	-100,000,000%
+ko-KR	percent	9999999.75	999,999,975%
+ko-KR	percent	-9999999.75	-999,999,975%
+ko-KR	percent	10000000	1,000,000,000%
+ko-KR	percent	-10000000	-1,000,000,000%
+ko-KR	percent	1234567901.25	123,456,790,125%
+ko-KR	percent	-1234567901.25	-123,456,790,125%
+ko-KR	USD	0	USD 0.00
+ko-KR	USD	0.25	USD 0.25
+ko-KR	USD	-0.25	-USD 0.25
+ko-KR	USD	0.5	USD 0.50
+ko-KR	USD	-0.5	-USD 0.50
+ko-KR	USD	0.75	USD 0.75
+ko-KR	USD	-0.75	-USD 0.75
+ko-KR	USD	1	USD 1.00
+ko-KR	USD	-1	-USD 1.00
+ko-KR	USD	1.75	USD 1.75
+ko-KR	USD	-1.75	-USD 1.75
+ko-KR	USD	10	USD 10.00
+ko-KR	USD	-10	-USD 10.00
+ko-KR	USD	24.75	USD 24.75
+ko-KR	USD	-24.75	-USD 24.75
+ko-KR	USD	99.75	USD 99.75
+ko-KR	USD	-99.75	-USD 99.75
+ko-KR	USD	100	USD 100.00
+ko-KR	USD	-100	-USD 100.00
+ko-KR	USD	249.75	USD 249.75
+ko-KR	USD	-249.75	-USD 249.75
+ko-KR	USD	999.75	USD 999.75
+ko-KR	USD	-999.75	-USD 999.75
+ko-KR	USD	1000	USD 1,000.00
+ko-KR	USD	-1000	-USD 1,000.00
+ko-KR	USD	1000.25	USD 1,000.25
+ko-KR	USD	-1000.25	-USD 1,000.25
+ko-KR	USD	1234.5	USD 1,234.50
+ko-KR	USD	-1234.5	-USD 1,234.50
+ko-KR	USD	9999.75	USD 9,999.75
+ko-KR	USD	-9999.75	-USD 9,999.75
+ko-KR	USD	10000	USD 10,000.00
+ko-KR	USD	-10000	-USD 10,000.00
+ko-KR	USD	99999.75	USD 99,999.75
+ko-KR	USD	-99999.75	-USD 99,999.75
+ko-KR	USD	100000	USD 100,000.00
+ko-KR	USD	-100000	-USD 100,000.00
+ko-KR	USD	100000.25	USD 100,000.25
+ko-KR	USD	-100000.25	-USD 100,000.25
+ko-KR	USD	1234567.75	USD 1,234,567.75
+ko-KR	USD	-1234567.75	-USD 1,234,567.75
+ko-KR	USD	999999.75	USD 999,999.75
+ko-KR	USD	-999999.75	-USD 999,999.75
+ko-KR	USD	1000000	USD 1,000,000.00
+ko-KR	USD	-1000000	-USD 1,000,000.00
+ko-KR	USD	9999999.75	USD 9,999,999.75
+ko-KR	USD	-9999999.75	-USD 9,999,999.75
+ko-KR	USD	10000000	USD 10,000,000.00
+ko-KR	USD	-10000000	-USD 10,000,000.00
+ko-KR	USD	1234567901.25	USD 1,234,567,901.25
+ko-KR	USD	-1234567901.25	-USD 1,234,567,901.25
+ko-KR	USD	-0.25	(USD 0.25)
+ko-KR	USD	-0.5	(USD 0.50)
+ko-KR	USD	-0.75	(USD 0.75)
+ko-KR	USD	-1	(USD 1.00)
+ko-KR	USD	-1.75	(USD 1.75)
+ko-KR	USD	-10	(USD 10.00)
+ko-KR	USD	-24.75	(USD 24.75)
+ko-KR	USD	-99.75	(USD 99.75)
+ko-KR	USD	-100	(USD 100.00)
+ko-KR	USD	-249.75	(USD 249.75)
+ko-KR	USD	-999.75	(USD 999.75)
+ko-KR	USD	-1000	(USD 1,000.00)
+ko-KR	USD	-1000.25	(USD 1,000.25)
+ko-KR	USD	-1234.5	(USD 1,234.50)
+ko-KR	USD	-9999.75	(USD 9,999.75)
+ko-KR	USD	-10000	(USD 10,000.00)
+ko-KR	USD	-99999.75	(USD 99,999.75)
+ko-KR	USD	-100000	(USD 100,000.00)
+ko-KR	USD	-100000.25	(USD 100,000.25)
+ko-KR	USD	-1234567.75	(USD 1,234,567.75)
+ko-KR	USD	-999999.75	(USD 999,999.75)
+ko-KR	USD	-1000000	(USD 1,000,000.00)
+ko-KR	USD	-9999999.75	(USD 9,999,999.75)
+ko-KR	USD	-10000000	(USD 10,000,000.00)
+ko-KR	USD	-1234567901.25	(USD 1,234,567,901.25)
+ja-JP	number	0	+0
+ja-JP	number	0.25	+0.25
+ja-JP	number	-0.25	-0.25
+ja-JP	number	0.5	+0.5
+ja-JP	number	-0.5	-0.5
+ja-JP	number	0.75	+0.75
+ja-JP	number	-0.75	-0.75
+ja-JP	number	1	+1
+ja-JP	number	-1	-1
+ja-JP	number	1.75	+1.75
+ja-JP	number	-1.75	-1.75
+ja-JP	number	10	+10
+ja-JP	number	-10	-10
+ja-JP	number	24.75	+24.75
+ja-JP	number	-24.75	-24.75
+ja-JP	number	99.75	+99.75
+ja-JP	number	-99.75	-99.75
+ja-JP	number	100	+100
+ja-JP	number	-100	-100
+ja-JP	number	249.75	+249.75
+ja-JP	number	-249.75	-249.75
+ja-JP	number	999.75	+999.75
+ja-JP	number	-999.75	-999.75
+ja-JP	number	1000	+1,000
+ja-JP	number	-1000	-1,000
+ja-JP	number	1000.25	+1,000.25
+ja-JP	number	-1000.25	-1,000.25
+ja-JP	number	1234.5	+1,234.5
+ja-JP	number	-1234.5	-1,234.5
+ja-JP	number	9999.75	+9,999.75
+ja-JP	number	-9999.75	-9,999.75
+ja-JP	number	10000	+10,000
+ja-JP	number	-10000	-10,000
+ja-JP	number	99999.75	+99,999.75
+ja-JP	number	-99999.75	-99,999.75
+ja-JP	number	100000	+100,000
+ja-JP	number	-100000	-100,000
+ja-JP	number	100000.25	+100,000.25
+ja-JP	number	-100000.25	-100,000.25
+ja-JP	number	1234567.75	+1,234,567.75
+ja-JP	number	-1234567.75	-1,234,567.75
+ja-JP	number	999999.75	+999,999.75
+ja-JP	number	-999999.75	-999,999.75
+ja-JP	number	1000000	+1,000,000
+ja-JP	number	-1000000	-1,000,000
+ja-JP	number	9999999.75	+9,999,999.75
+ja-JP	number	-9999999.75	-9,999,999.75
+ja-JP	number	10000000	+10,000,000
+ja-JP	number	-10000000	-10,000,000
+ja-JP	number	1234567901.25	+1,234,567,901.25
+ja-JP	number	-1234567901.25	-1,234,567,901.25
+ja-JP	percent	0	0%
+ja-JP	percent	0.25	25%
+ja-JP	percent	-0.25	-25%
+ja-JP	percent	0.5	50%
+ja-JP	percent	-0.5	-50%
+ja-JP	percent	0.75	75%
+ja-JP	percent	-0.75	-75%
+ja-JP	percent	1	100%
+ja-JP	percent	-1	-100%
+ja-JP	percent	1.75	175%
+ja-JP	percent	-1.75	-175%
+ja-JP	percent	10	1,000%
+ja-JP	percent	-10	-1,000%
+ja-JP	percent	24.75	2,475%
+ja-JP	percent	-24.75	-2,475%
+ja-JP	percent	99.75	9,975%
+ja-JP	percent	-99.75	-9,975%
+ja-JP	percent	100	10,000%
+ja-JP	percent	-100	-10,000%
+ja-JP	percent	249.75	24,975%
+ja-JP	percent	-249.75	-24,975%
+ja-JP	percent	999.75	99,975%
+ja-JP	percent	-999.75	-99,975%
+ja-JP	percent	1000	100,000%
+ja-JP	percent	-1000	-100,000%
+ja-JP	percent	1000.25	100,025%
+ja-JP	percent	-1000.25	-100,025%
+ja-JP	percent	1234.5	123,450%
+ja-JP	percent	-1234.5	-123,450%
+ja-JP	percent	9999.75	999,975%
+ja-JP	percent	-9999.75	-999,975%
+ja-JP	percent	10000	1,000,000%
+ja-JP	percent	-10000	-1,000,000%
+ja-JP	percent	99999.75	9,999,975%
+ja-JP	percent	-99999.75	-9,999,975%
+ja-JP	percent	100000	10,000,000%
+ja-JP	percent	-100000	-10,000,000%
+ja-JP	percent	100000.25	10,000,025%
+ja-JP	percent	-100000.25	-10,000,025%
+ja-JP	percent	1234567.75	123,456,775%
+ja-JP	percent	-1234567.75	-123,456,775%
+ja-JP	percent	999999.75	99,999,975%
+ja-JP	percent	-999999.75	-99,999,975%
+ja-JP	percent	1000000	100,000,000%
+ja-JP	percent	-1000000	-100,000,000%
+ja-JP	percent	9999999.75	999,999,975%
+ja-JP	percent	-9999999.75	-999,999,975%
+ja-JP	percent	10000000	1,000,000,000%
+ja-JP	percent	-10000000	-1,000,000,000%
+ja-JP	percent	1234567901.25	123,456,790,125%
+ja-JP	percent	-1234567901.25	-123,456,790,125%
+ja-JP	USD	0	USD 0.00
+ja-JP	USD	0.25	USD 0.25
+ja-JP	USD	-0.25	-USD 0.25
+ja-JP	USD	0.5	USD 0.50
+ja-JP	USD	-0.5	-USD 0.50
+ja-JP	USD	0.75	USD 0.75
+ja-JP	USD	-0.75	-USD 0.75
+ja-JP	USD	1	USD 1.00
+ja-JP	USD	-1	-USD 1.00
+ja-JP	USD	1.75	USD 1.75
+ja-JP	USD	-1.75	-USD 1.75
+ja-JP	USD	10	USD 10.00
+ja-JP	USD	-10	-USD 10.00
+ja-JP	USD	24.75	USD 24.75
+ja-JP	USD	-24.75	-USD 24.75
+ja-JP	USD	99.75	USD 99.75
+ja-JP	USD	-99.75	-USD 99.75
+ja-JP	USD	100	USD 100.00
+ja-JP	USD	-100	-USD 100.00
+ja-JP	USD	249.75	USD 249.75
+ja-JP	USD	-249.75	-USD 249.75
+ja-JP	USD	999.75	USD 999.75
+ja-JP	USD	-999.75	-USD 999.75
+ja-JP	USD	1000	USD 1,000.00
+ja-JP	USD	-1000	-USD 1,000.00
+ja-JP	USD	1000.25	USD 1,000.25
+ja-JP	USD	-1000.25	-USD 1,000.25
+ja-JP	USD	1234.5	USD 1,234.50
+ja-JP	USD	-1234.5	-USD 1,234.50
+ja-JP	USD	9999.75	USD 9,999.75
+ja-JP	USD	-9999.75	-USD 9,999.75
+ja-JP	USD	10000	USD 10,000.00
+ja-JP	USD	-10000	-USD 10,000.00
+ja-JP	USD	99999.75	USD 99,999.75
+ja-JP	USD	-99999.75	-USD 99,999.75
+ja-JP	USD	100000	USD 100,000.00
+ja-JP	USD	-100000	-USD 100,000.00
+ja-JP	USD	100000.25	USD 100,000.25
+ja-JP	USD	-100000.25	-USD 100,000.25
+ja-JP	USD	1234567.75	USD 1,234,567.75
+ja-JP	USD	-1234567.75	-USD 1,234,567.75
+ja-JP	USD	999999.75	USD 999,999.75
+ja-JP	USD	-999999.75	-USD 999,999.75
+ja-JP	USD	1000000	USD 1,000,000.00
+ja-JP	USD	-1000000	-USD 1,000,000.00
+ja-JP	USD	9999999.75	USD 9,999,999.75
+ja-JP	USD	-9999999.75	-USD 9,999,999.75
+ja-JP	USD	10000000	USD 10,000,000.00
+ja-JP	USD	-10000000	-USD 10,000,000.00
+ja-JP	USD	1234567901.25	USD 1,234,567,901.25
+ja-JP	USD	-1234567901.25	-USD 1,234,567,901.25
+ja-JP	USD	-0.25	(USD 0.25)
+ja-JP	USD	-0.5	(USD 0.50)
+ja-JP	USD	-0.75	(USD 0.75)
+ja-JP	USD	-1	(USD 1.00)
+ja-JP	USD	-1.75	(USD 1.75)
+ja-JP	USD	-10	(USD 10.00)
+ja-JP	USD	-24.75	(USD 24.75)
+ja-JP	USD	-99.75	(USD 99.75)
+ja-JP	USD	-100	(USD 100.00)
+ja-JP	USD	-249.75	(USD 249.75)
+ja-JP	USD	-999.75	(USD 999.75)
+ja-JP	USD	-1000	(USD 1,000.00)
+ja-JP	USD	-1000.25	(USD 1,000.25)
+ja-JP	USD	-1234.5	(USD 1,234.50)
+ja-JP	USD	-9999.75	(USD 9,999.75)
+ja-JP	USD	-10000	(USD 10,000.00)
+ja-JP	USD	-99999.75	(USD 99,999.75)
+ja-JP	USD	-100000	(USD 100,000.00)
+ja-JP	USD	-100000.25	(USD 100,000.25)
+ja-JP	USD	-1234567.75	(USD 1,234,567.75)
+ja-JP	USD	-999999.75	(USD 999,999.75)
+ja-JP	USD	-1000000	(USD 1,000,000.00)
+ja-JP	USD	-9999999.75	(USD 9,999,999.75)
+ja-JP	USD	-10000000	(USD 10,000,000.00)
+ja-JP	USD	-1234567901.25	(USD 1,234,567,901.25)
+zh-CN	number	0	+0
+zh-CN	number	0.25	+0.25
+zh-CN	number	-0.25	-0.25
+zh-CN	number	0.5	+0.5
+zh-CN	number	-0.5	-0.5
+zh-CN	number	0.75	+0.75
+zh-CN	number	-0.75	-0.75
+zh-CN	number	1	+1
+zh-CN	number	-1	-1
+zh-CN	number	1.75	+1.75
+zh-CN	number	-1.75	-1.75
+zh-CN	number	10	+10
+zh-CN	number	-10	-10
+zh-CN	number	24.75	+24.75
+zh-CN	number	-24.75	-24.75
+zh-CN	number	99.75	+99.75
+zh-CN	number	-99.75	-99.75
+zh-CN	number	100	+100
+zh-CN	number	-100	-100
+zh-CN	number	249.75	+249.75
+zh-CN	number	-249.75	-249.75
+zh-CN	number	999.75	+999.75
+zh-CN	number	-999.75	-999.75
+zh-CN	number	1000	+1,000
+zh-CN	number	-1000	-1,000
+zh-CN	number	1000.25	+1,000.25
+zh-CN	number	-1000.25	-1,000.25
+zh-CN	number	1234.5	+1,234.5
+zh-CN	number	-1234.5	-1,234.5
+zh-CN	number	9999.75	+9,999.75
+zh-CN	number	-9999.75	-9,999.75
+zh-CN	number	10000	+10,000
+zh-CN	number	-10000	-10,000
+zh-CN	number	99999.75	+99,999.75
+zh-CN	number	-99999.75	-99,999.75
+zh-CN	number	100000	+100,000
+zh-CN	number	-100000	-100,000
+zh-CN	number	100000.25	+100,000.25
+zh-CN	number	-100000.25	-100,000.25
+zh-CN	number	1234567.75	+1,234,567.75
+zh-CN	number	-1234567.75	-1,234,567.75
+zh-CN	number	999999.75	+999,999.75
+zh-CN	number	-999999.75	-999,999.75
+zh-CN	number	1000000	+1,000,000
+zh-CN	number	-1000000	-1,000,000
+zh-CN	number	9999999.75	+9,999,999.75
+zh-CN	number	-9999999.75	-9,999,999.75
+zh-CN	number	10000000	+10,000,000
+zh-CN	number	-10000000	-10,000,000
+zh-CN	number	1234567901.25	+1,234,567,901.25
+zh-CN	number	-1234567901.25	-1,234,567,901.25
+zh-CN	percent	0	0%
+zh-CN	percent	0.25	25%
+zh-CN	percent	-0.25	-25%
+zh-CN	percent	0.5	50%
+zh-CN	percent	-0.5	-50%
+zh-CN	percent	0.75	75%
+zh-CN	percent	-0.75	-75%
+zh-CN	percent	1	100%
+zh-CN	percent	-1	-100%
+zh-CN	percent	1.75	175%
+zh-CN	percent	-1.75	-175%
+zh-CN	percent	10	1,000%
+zh-CN	percent	-10	-1,000%
+zh-CN	percent	24.75	2,475%
+zh-CN	percent	-24.75	-2,475%
+zh-CN	percent	99.75	9,975%
+zh-CN	percent	-99.75	-9,975%
+zh-CN	percent	100	10,000%
+zh-CN	percent	-100	-10,000%
+zh-CN	percent	249.75	24,975%
+zh-CN	percent	-249.75	-24,975%
+zh-CN	percent	999.75	99,975%
+zh-CN	percent	-999.75	-99,975%
+zh-CN	percent	1000	100,000%
+zh-CN	percent	-1000	-100,000%
+zh-CN	percent	1000.25	100,025%
+zh-CN	percent	-1000.25	-100,025%
+zh-CN	percent	1234.5	123,450%
+zh-CN	percent	-1234.5	-123,450%
+zh-CN	percent	9999.75	999,975%
+zh-CN	percent	-9999.75	-999,975%
+zh-CN	percent	10000	1,000,000%
+zh-CN	percent	-10000	-1,000,000%
+zh-CN	percent	99999.75	9,999,975%
+zh-CN	percent	-99999.75	-9,999,975%
+zh-CN	percent	100000	10,000,000%
+zh-CN	percent	-100000	-10,000,000%
+zh-CN	percent	100000.25	10,000,025%
+zh-CN	percent	-100000.25	-10,000,025%
+zh-CN	percent	1234567.75	123,456,775%
+zh-CN	percent	-1234567.75	-123,456,775%
+zh-CN	percent	999999.75	99,999,975%
+zh-CN	percent	-999999.75	-99,999,975%
+zh-CN	percent	1000000	100,000,000%
+zh-CN	percent	-1000000	-100,000,000%
+zh-CN	percent	9999999.75	999,999,975%
+zh-CN	percent	-9999999.75	-999,999,975%
+zh-CN	percent	10000000	1,000,000,000%
+zh-CN	percent	-10000000	-1,000,000,000%
+zh-CN	percent	1234567901.25	123,456,790,125%
+zh-CN	percent	-1234567901.25	-123,456,790,125%
+zh-CN	USD	0	USD 0.00
+zh-CN	USD	0.25	USD 0.25
+zh-CN	USD	-0.25	-USD 0.25
+zh-CN	USD	0.5	USD 0.50
+zh-CN	USD	-0.5	-USD 0.50
+zh-CN	USD	0.75	USD 0.75
+zh-CN	USD	-0.75	-USD 0.75
+zh-CN	USD	1	USD 1.00
+zh-CN	USD	-1	-USD 1.00
+zh-CN	USD	1.75	USD 1.75
+zh-CN	USD	-1.75	-USD 1.75
+zh-CN	USD	10	USD 10.00
+zh-CN	USD	-10	-USD 10.00
+zh-CN	USD	24.75	USD 24.75
+zh-CN	USD	-24.75	-USD 24.75
+zh-CN	USD	99.75	USD 99.75
+zh-CN	USD	-99.75	-USD 99.75
+zh-CN	USD	100	USD 100.00
+zh-CN	USD	-100	-USD 100.00
+zh-CN	USD	249.75	USD 249.75
+zh-CN	USD	-249.75	-USD 249.75
+zh-CN	USD	999.75	USD 999.75
+zh-CN	USD	-999.75	-USD 999.75
+zh-CN	USD	1000	USD 1,000.00
+zh-CN	USD	-1000	-USD 1,000.00
+zh-CN	USD	1000.25	USD 1,000.25
+zh-CN	USD	-1000.25	-USD 1,000.25
+zh-CN	USD	1234.5	USD 1,234.50
+zh-CN	USD	-1234.5	-USD 1,234.50
+zh-CN	USD	9999.75	USD 9,999.75
+zh-CN	USD	-9999.75	-USD 9,999.75
+zh-CN	USD	10000	USD 10,000.00
+zh-CN	USD	-10000	-USD 10,000.00
+zh-CN	USD	99999.75	USD 99,999.75
+zh-CN	USD	-99999.75	-USD 99,999.75
+zh-CN	USD	100000	USD 100,000.00
+zh-CN	USD	-100000	-USD 100,000.00
+zh-CN	USD	100000.25	USD 100,000.25
+zh-CN	USD	-100000.25	-USD 100,000.25
+zh-CN	USD	1234567.75	USD 1,234,567.75
+zh-CN	USD	-1234567.75	-USD 1,234,567.75
+zh-CN	USD	999999.75	USD 999,999.75
+zh-CN	USD	-999999.75	-USD 999,999.75
+zh-CN	USD	1000000	USD 1,000,000.00
+zh-CN	USD	-1000000	-USD 1,000,000.00
+zh-CN	USD	9999999.75	USD 9,999,999.75
+zh-CN	USD	-9999999.75	-USD 9,999,999.75
+zh-CN	USD	10000000	USD 10,000,000.00
+zh-CN	USD	-10000000	-USD 10,000,000.00
+zh-CN	USD	1234567901.25	USD 1,234,567,901.25
+zh-CN	USD	-1234567901.25	-USD 1,234,567,901.25
+zh-CN	USD	-0.25	(USD 0.25)
+zh-CN	USD	-0.5	(USD 0.50)
+zh-CN	USD	-0.75	(USD 0.75)
+zh-CN	USD	-1	(USD 1.00)
+zh-CN	USD	-1.75	(USD 1.75)
+zh-CN	USD	-10	(USD 10.00)
+zh-CN	USD	-24.75	(USD 24.75)
+zh-CN	USD	-99.75	(USD 99.75)
+zh-CN	USD	-100	(USD 100.00)
+zh-CN	USD	-249.75	(USD 249.75)
+zh-CN	USD	-999.75	(USD 999.75)
+zh-CN	USD	-1000	(USD 1,000.00)
+zh-CN	USD	-1000.25	(USD 1,000.25)
+zh-CN	USD	-1234.5	(USD 1,234.50)
+zh-CN	USD	-9999.75	(USD 9,999.75)
+zh-CN	USD	-10000	(USD 10,000.00)
+zh-CN	USD	-99999.75	(USD 99,999.75)
+zh-CN	USD	-100000	(USD 100,000.00)
+zh-CN	USD	-100000.25	(USD 100,000.25)
+zh-CN	USD	-1234567.75	(USD 1,234,567.75)
+zh-CN	USD	-999999.75	(USD 999,999.75)
+zh-CN	USD	-1000000	(USD 1,000,000.00)
+zh-CN	USD	-9999999.75	(USD 9,999,999.75)
+zh-CN	USD	-10000000	(USD 10,000,000.00)
+zh-CN	USD	-1234567901.25	(USD 1,234,567,901.25)
+zh-TW	number	0	+0
+zh-TW	number	0.25	+0.25
+zh-TW	number	-0.25	-0.25
+zh-TW	number	0.5	+0.5
+zh-TW	number	-0.5	-0.5
+zh-TW	number	0.75	+0.75
+zh-TW	number	-0.75	-0.75
+zh-TW	number	1	+1
+zh-TW	number	-1	-1
+zh-TW	number	1.75	+1.75
+zh-TW	number	-1.75	-1.75
+zh-TW	number	10	+10
+zh-TW	number	-10	-10
+zh-TW	number	24.75	+24.75
+zh-TW	number	-24.75	-24.75
+zh-TW	number	99.75	+99.75
+zh-TW	number	-99.75	-99.75
+zh-TW	number	100	+100
+zh-TW	number	-100	-100
+zh-TW	number	249.75	+249.75
+zh-TW	number	-249.75	-249.75
+zh-TW	number	999.75	+999.75
+zh-TW	number	-999.75	-999.75
+zh-TW	number	1000	+1,000
+zh-TW	number	-1000	-1,000
+zh-TW	number	1000.25	+1,000.25
+zh-TW	number	-1000.25	-1,000.25
+zh-TW	number	1234.5	+1,234.5
+zh-TW	number	-1234.5	-1,234.5
+zh-TW	number	9999.75	+9,999.75
+zh-TW	number	-9999.75	-9,999.75
+zh-TW	number	10000	+10,000
+zh-TW	number	-10000	-10,000
+zh-TW	number	99999.75	+99,999.75
+zh-TW	number	-99999.75	-99,999.75
+zh-TW	number	100000	+100,000
+zh-TW	number	-100000	-100,000
+zh-TW	number	100000.25	+100,000.25
+zh-TW	number	-100000.25	-100,000.25
+zh-TW	number	1234567.75	+1,234,567.75
+zh-TW	number	-1234567.75	-1,234,567.75
+zh-TW	number	999999.75	+999,999.75
+zh-TW	number	-999999.75	-999,999.75
+zh-TW	number	1000000	+1,000,000
+zh-TW	number	-1000000	-1,000,000
+zh-TW	number	9999999.75	+9,999,999.75
+zh-TW	number	-9999999.75	-9,999,999.75
+zh-TW	number	10000000	+10,000,000
+zh-TW	number	-10000000	-10,000,000
+zh-TW	number	1234567901.25	+1,234,567,901.25
+zh-TW	number	-1234567901.25	-1,234,567,901.25
+zh-TW	percent	0	0%
+zh-TW	percent	0.25	25%
+zh-TW	percent	-0.25	-25%
+zh-TW	percent	0.5	50%
+zh-TW	percent	-0.5	-50%
+zh-TW	percent	0.75	75%
+zh-TW	percent	-0.75	-75%
+zh-TW	percent	1	100%
+zh-TW	percent	-1	-100%
+zh-TW	percent	1.75	175%
+zh-TW	percent	-1.75	-175%
+zh-TW	percent	10	1,000%
+zh-TW	percent	-10	-1,000%
+zh-TW	percent	24.75	2,475%
+zh-TW	percent	-24.75	-2,475%
+zh-TW	percent	99.75	9,975%
+zh-TW	percent	-99.75	-9,975%
+zh-TW	percent	100	10,000%
+zh-TW	percent	-100	-10,000%
+zh-TW	percent	249.75	24,975%
+zh-TW	percent	-249.75	-24,975%
+zh-TW	percent	999.75	99,975%
+zh-TW	percent	-999.75	-99,975%
+zh-TW	percent	1000	100,000%
+zh-TW	percent	-1000	-100,000%
+zh-TW	percent	1000.25	100,025%
+zh-TW	percent	-1000.25	-100,025%
+zh-TW	percent	1234.5	123,450%
+zh-TW	percent	-1234.5	-123,450%
+zh-TW	percent	9999.75	999,975%
+zh-TW	percent	-9999.75	-999,975%
+zh-TW	percent	10000	1,000,000%
+zh-TW	percent	-10000	-1,000,000%
+zh-TW	percent	99999.75	9,999,975%
+zh-TW	percent	-99999.75	-9,999,975%
+zh-TW	percent	100000	10,000,000%
+zh-TW	percent	-100000	-10,000,000%
+zh-TW	percent	100000.25	10,000,025%
+zh-TW	percent	-100000.25	-10,000,025%
+zh-TW	percent	1234567.75	123,456,775%
+zh-TW	percent	-1234567.75	-123,456,775%
+zh-TW	percent	999999.75	99,999,975%
+zh-TW	percent	-999999.75	-99,999,975%
+zh-TW	percent	1000000	100,000,000%
+zh-TW	percent	-1000000	-100,000,000%
+zh-TW	percent	9999999.75	999,999,975%
+zh-TW	percent	-9999999.75	-999,999,975%
+zh-TW	percent	10000000	1,000,000,000%
+zh-TW	percent	-10000000	-1,000,000,000%
+zh-TW	percent	1234567901.25	123,456,790,125%
+zh-TW	percent	-1234567901.25	-123,456,790,125%
+zh-TW	USD	0	USD 0.00
+zh-TW	USD	0.25	USD 0.25
+zh-TW	USD	-0.25	-USD 0.25
+zh-TW	USD	0.5	USD 0.50
+zh-TW	USD	-0.5	-USD 0.50
+zh-TW	USD	0.75	USD 0.75
+zh-TW	USD	-0.75	-USD 0.75
+zh-TW	USD	1	USD 1.00
+zh-TW	USD	-1	-USD 1.00
+zh-TW	USD	1.75	USD 1.75
+zh-TW	USD	-1.75	-USD 1.75
+zh-TW	USD	10	USD 10.00
+zh-TW	USD	-10	-USD 10.00
+zh-TW	USD	24.75	USD 24.75
+zh-TW	USD	-24.75	-USD 24.75
+zh-TW	USD	99.75	USD 99.75
+zh-TW	USD	-99.75	-USD 99.75
+zh-TW	USD	100	USD 100.00
+zh-TW	USD	-100	-USD 100.00
+zh-TW	USD	249.75	USD 249.75
+zh-TW	USD	-249.75	-USD 249.75
+zh-TW	USD	999.75	USD 999.75
+zh-TW	USD	-999.75	-USD 999.75
+zh-TW	USD	1000	USD 1,000.00
+zh-TW	USD	-1000	-USD 1,000.00
+zh-TW	USD	1000.25	USD 1,000.25
+zh-TW	USD	-1000.25	-USD 1,000.25
+zh-TW	USD	1234.5	USD 1,234.50
+zh-TW	USD	-1234.5	-USD 1,234.50
+zh-TW	USD	9999.75	USD 9,999.75
+zh-TW	USD	-9999.75	-USD 9,999.75
+zh-TW	USD	10000	USD 10,000.00
+zh-TW	USD	-10000	-USD 10,000.00
+zh-TW	USD	99999.75	USD 99,999.75
+zh-TW	USD	-99999.75	-USD 99,999.75
+zh-TW	USD	100000	USD 100,000.00
+zh-TW	USD	-100000	-USD 100,000.00
+zh-TW	USD	100000.25	USD 100,000.25
+zh-TW	USD	-100000.25	-USD 100,000.25
+zh-TW	USD	1234567.75	USD 1,234,567.75
+zh-TW	USD	-1234567.75	-USD 1,234,567.75
+zh-TW	USD	999999.75	USD 999,999.75
+zh-TW	USD	-999999.75	-USD 999,999.75
+zh-TW	USD	1000000	USD 1,000,000.00
+zh-TW	USD	-1000000	-USD 1,000,000.00
+zh-TW	USD	9999999.75	USD 9,999,999.75
+zh-TW	USD	-9999999.75	-USD 9,999,999.75
+zh-TW	USD	10000000	USD 10,000,000.00
+zh-TW	USD	-10000000	-USD 10,000,000.00
+zh-TW	USD	1234567901.25	USD 1,234,567,901.25
+zh-TW	USD	-1234567901.25	-USD 1,234,567,901.25
+zh-TW	USD	-0.25	(USD 0.25)
+zh-TW	USD	-0.5	(USD 0.50)
+zh-TW	USD	-0.75	(USD 0.75)
+zh-TW	USD	-1	(USD 1.00)
+zh-TW	USD	-1.75	(USD 1.75)
+zh-TW	USD	-10	(USD 10.00)
+zh-TW	USD	-24.75	(USD 24.75)
+zh-TW	USD	-99.75	(USD 99.75)
+zh-TW	USD	-100	(USD 100.00)
+zh-TW	USD	-249.75	(USD 249.75)
+zh-TW	USD	-999.75	(USD 999.75)
+zh-TW	USD	-1000	(USD 1,000.00)
+zh-TW	USD	-1000.25	(USD 1,000.25)
+zh-TW	USD	-1234.5	(USD 1,234.50)
+zh-TW	USD	-9999.75	(USD 9,999.75)
+zh-TW	USD	-10000	(USD 10,000.00)
+zh-TW	USD	-99999.75	(USD 99,999.75)
+zh-TW	USD	-100000	(USD 100,000.00)
+zh-TW	USD	-100000.25	(USD 100,000.25)
+zh-TW	USD	-1234567.75	(USD 1,234,567.75)
+zh-TW	USD	-999999.75	(USD 999,999.75)
+zh-TW	USD	-1000000	(USD 1,000,000.00)
+zh-TW	USD	-9999999.75	(USD 9,999,999.75)
+zh-TW	USD	-10000000	(USD 10,000,000.00)
+zh-TW	USD	-1234567901.25	(USD 1,234,567,901.25)
+en-IN	number	0	+0
+en-IN	number	0.25	+0.25
+en-IN	number	-0.25	-0.25
+en-IN	number	0.5	+0.5
+en-IN	number	-0.5	-0.5
+en-IN	number	0.75	+0.75
+en-IN	number	-0.75	-0.75
+en-IN	number	1	+1
+en-IN	number	-1	-1
+en-IN	number	1.75	+1.75
+en-IN	number	-1.75	-1.75
+en-IN	number	10	+10
+en-IN	number	-10	-10
+en-IN	number	24.75	+24.75
+en-IN	number	-24.75	-24.75
+en-IN	number	99.75	+99.75
+en-IN	number	-99.75	-99.75
+en-IN	number	100	+100
+en-IN	number	-100	-100
+en-IN	number	249.75	+249.75
+en-IN	number	-249.75	-249.75
+en-IN	number	999.75	+999.75
+en-IN	number	-999.75	-999.75
+en-IN	number	1000	+1,000
+en-IN	number	-1000	-1,000
+en-IN	number	1000.25	+1,000.25
+en-IN	number	-1000.25	-1,000.25
+en-IN	number	1234.5	+1,234.5
+en-IN	number	-1234.5	-1,234.5
+en-IN	number	9999.75	+9,999.75
+en-IN	number	-9999.75	-9,999.75
+en-IN	number	10000	+10,000
+en-IN	number	-10000	-10,000
+en-IN	number	99999.75	+99,999.75
+en-IN	number	-99999.75	-99,999.75
+en-IN	number	100000	+1,00,000
+en-IN	number	-100000	-1,00,000
+en-IN	number	100000.25	+1,00,000.25
+en-IN	number	-100000.25	-1,00,000.25
+en-IN	number	1234567.75	+12,34,567.75
+en-IN	number	-1234567.75	-12,34,567.75
+en-IN	number	999999.75	+9,99,999.75
+en-IN	number	-999999.75	-9,99,999.75
+en-IN	number	1000000	+10,00,000
+en-IN	number	-1000000	-10,00,000
+en-IN	number	9999999.75	+99,99,999.75
+en-IN	number	-9999999.75	-99,99,999.75
+en-IN	number	10000000	+1,00,00,000
+en-IN	number	-10000000	-1,00,00,000
+en-IN	number	1234567901.25	+1,23,45,67,901.25
+en-IN	number	-1234567901.25	-1,23,45,67,901.25
+en-IN	percent	0	0%
+en-IN	percent	0.25	25%
+en-IN	percent	-0.25	-25%
+en-IN	percent	0.5	50%
+en-IN	percent	-0.5	-50%
+en-IN	percent	0.75	75%
+en-IN	percent	-0.75	-75%
+en-IN	percent	1	100%
+en-IN	percent	-1	-100%
+en-IN	percent	1.75	175%
+en-IN	percent	-1.75	-175%
+en-IN	percent	10	1,000%
+en-IN	percent	-10	-1,000%
+en-IN	percent	24.75	2,475%
+en-IN	percent	-24.75	-2,475%
+en-IN	percent	99.75	9,975%
+en-IN	percent	-99.75	-9,975%
+en-IN	percent	100	10,000%
+en-IN	percent	-100	-10,000%
+en-IN	percent	249.75	24,975%
+en-IN	percent	-249.75	-24,975%
+en-IN	percent	999.75	99,975%
+en-IN	percent	-999.75	-99,975%
+en-IN	percent	1000	1,00,000%
+en-IN	percent	-1000	-1,00,000%
+en-IN	percent	1000.25	1,00,025%
+en-IN	percent	-1000.25	-1,00,025%
+en-IN	percent	1234.5	1,23,450%
+en-IN	percent	-1234.5	-1,23,450%
+en-IN	percent	9999.75	9,99,975%
+en-IN	percent	-9999.75	-9,99,975%
+en-IN	percent	10000	10,00,000%
+en-IN	percent	-10000	-10,00,000%
+en-IN	percent	99999.75	99,99,975%
+en-IN	percent	-99999.75	-99,99,975%
+en-IN	percent	100000	1,00,00,000%
+en-IN	percent	-100000	-1,00,00,000%
+en-IN	percent	100000.25	1,00,00,025%
+en-IN	percent	-100000.25	-1,00,00,025%
+en-IN	percent	1234567.75	12,34,56,775%
+en-IN	percent	-1234567.75	-12,34,56,775%
+en-IN	percent	999999.75	9,99,99,975%
+en-IN	percent	-999999.75	-9,99,99,975%
+en-IN	percent	1000000	10,00,00,000%
+en-IN	percent	-1000000	-10,00,00,000%
+en-IN	percent	9999999.75	99,99,99,975%
+en-IN	percent	-9999999.75	-99,99,99,975%
+en-IN	percent	10000000	1,00,00,00,000%
+en-IN	percent	-10000000	-1,00,00,00,000%
+en-IN	percent	1234567901.25	1,23,45,67,90,125%
+en-IN	percent	-1234567901.25	-1,23,45,67,90,125%
+en-IN	USD	0	USD 0.00
+en-IN	USD	0.25	USD 0.25
+en-IN	USD	-0.25	-USD 0.25
+en-IN	USD	0.5	USD 0.50
+en-IN	USD	-0.5	-USD 0.50
+en-IN	USD	0.75	USD 0.75
+en-IN	USD	-0.75	-USD 0.75
+en-IN	USD	1	USD 1.00
+en-IN	USD	-1	-USD 1.00
+en-IN	USD	1.75	USD 1.75
+en-IN	USD	-1.75	-USD 1.75
+en-IN	USD	10	USD 10.00
+en-IN	USD	-10	-USD 10.00
+en-IN	USD	24.75	USD 24.75
+en-IN	USD	-24.75	-USD 24.75
+en-IN	USD	99.75	USD 99.75
+en-IN	USD	-99.75	-USD 99.75
+en-IN	USD	100	USD 100.00
+en-IN	USD	-100	-USD 100.00
+en-IN	USD	249.75	USD 249.75
+en-IN	USD	-249.75	-USD 249.75
+en-IN	USD	999.75	USD 999.75
+en-IN	USD	-999.75	-USD 999.75
+en-IN	USD	1000	USD 1,000.00
+en-IN	USD	-1000	-USD 1,000.00
+en-IN	USD	1000.25	USD 1,000.25
+en-IN	USD	-1000.25	-USD 1,000.25
+en-IN	USD	1234.5	USD 1,234.50
+en-IN	USD	-1234.5	-USD 1,234.50
+en-IN	USD	9999.75	USD 9,999.75
+en-IN	USD	-9999.75	-USD 9,999.75
+en-IN	USD	10000	USD 10,000.00
+en-IN	USD	-10000	-USD 10,000.00
+en-IN	USD	99999.75	USD 99,999.75
+en-IN	USD	-99999.75	-USD 99,999.75
+en-IN	USD	100000	USD 1,00,000.00
+en-IN	USD	-100000	-USD 1,00,000.00
+en-IN	USD	100000.25	USD 1,00,000.25
+en-IN	USD	-100000.25	-USD 1,00,000.25
+en-IN	USD	1234567.75	USD 12,34,567.75
+en-IN	USD	-1234567.75	-USD 12,34,567.75
+en-IN	USD	999999.75	USD 9,99,999.75
+en-IN	USD	-999999.75	-USD 9,99,999.75
+en-IN	USD	1000000	USD 10,00,000.00
+en-IN	USD	-1000000	-USD 10,00,000.00
+en-IN	USD	9999999.75	USD 99,99,999.75
+en-IN	USD	-9999999.75	-USD 99,99,999.75
+en-IN	USD	10000000	USD 1,00,00,000.00
+en-IN	USD	-10000000	-USD 1,00,00,000.00
+en-IN	USD	1234567901.25	USD 1,23,45,67,901.25
+en-IN	USD	-1234567901.25	-USD 1,23,45,67,901.25
+en-IN	USD	-0.25	(USD 0.25)
+en-IN	USD	-0.5	(USD 0.50)
+en-IN	USD	-0.75	(USD 0.75)
+en-IN	USD	-1	(USD 1.00)
+en-IN	USD	-1.75	(USD 1.75)
+en-IN	USD	-10	(USD 10.00)
+en-IN	USD	-24.75	(USD 24.75)
+en-IN	USD	-99.75	(USD 99.75)
+en-IN	USD	-100	(USD 100.00)
+en-IN	USD	-249.75	(USD 249.75)
+en-IN	USD	-999.75	(USD 999.75)
+en-IN	USD	-1000	(USD 1,000.00)
+en-IN	USD	-1000.25	(USD 1,000.25)
+en-IN	USD	-1234.5	(USD 1,234.50)
+en-IN	USD	-9999.75	(USD 9,999.75)
+en-IN	USD	-10000	(USD 10,000.00)
+en-IN	USD	-99999.75	(USD 99,999.75)
+en-IN	USD	100000	USD 100,000.00
+en-IN	USD	-100000	(USD 100,000.00)
+en-IN	USD	100000.25	USD 100,000.25
+en-IN	USD	-100000.25	(USD 100,000.25)
+en-IN	USD	1234567.75	USD 1,234,567.75
+en-IN	USD	-1234567.75	(USD 1,234,567.75)
+en-IN	USD	999999.75	USD 999,999.75
+en-IN	USD	-999999.75	(USD 999,999.75)
+en-IN	USD	1000000	USD 1,000,000.00
+en-IN	USD	-1000000	(USD 1,000,000.00)
+en-IN	USD	9999999.75	USD 9,999,999.75
+en-IN	USD	-9999999.75	(USD 9,999,999.75)
+en-IN	USD	10000000	USD 10,000,000.00
+en-IN	USD	-10000000	(USD 10,000,000.00)
+en-IN	USD	1234567901.25	USD 1,234,567,901.25
+en-IN	USD	-1234567901.25	(USD 1,234,567,901.25)
+hi-IN	number	0	+0
+hi-IN	number	0.25	+0.25
+hi-IN	number	-0.25	-0.25
+hi-IN	number	0.5	+0.5
+hi-IN	number	-0.5	-0.5
+hi-IN	number	0.75	+0.75
+hi-IN	number	-0.75	-0.75
+hi-IN	number	1	+1
+hi-IN	number	-1	-1
+hi-IN	number	1.75	+1.75
+hi-IN	number	-1.75	-1.75
+hi-IN	number	10	+10
+hi-IN	number	-10	-10
+hi-IN	number	24.75	+24.75
+hi-IN	number	-24.75	-24.75
+hi-IN	number	99.75	+99.75
+hi-IN	number	-99.75	-99.75
+hi-IN	number	100	+100
+hi-IN	number	-100	-100
+hi-IN	number	249.75	+249.75
+hi-IN	number	-249.75	-249.75
+hi-IN	number	999.75	+999.75
+hi-IN	number	-999.75	-999.75
+hi-IN	number	1000	+1,000
+hi-IN	number	-1000	-1,000
+hi-IN	number	1000.25	+1,000.25
+hi-IN	number	-1000.25	-1,000.25
+hi-IN	number	1234.5	+1,234.5
+hi-IN	number	-1234.5	-1,234.5
+hi-IN	number	9999.75	+9,999.75
+hi-IN	number	-9999.75	-9,999.75
+hi-IN	number	10000	+10,000
+hi-IN	number	-10000	-10,000
+hi-IN	number	99999.75	+99,999.75
+hi-IN	number	-99999.75	-99,999.75
+hi-IN	number	100000	+1,00,000
+hi-IN	number	-100000	-1,00,000
+hi-IN	number	100000.25	+1,00,000.25
+hi-IN	number	-100000.25	-1,00,000.25
+hi-IN	number	1234567.75	+12,34,567.75
+hi-IN	number	-1234567.75	-12,34,567.75
+hi-IN	number	999999.75	+9,99,999.75
+hi-IN	number	-999999.75	-9,99,999.75
+hi-IN	number	1000000	+10,00,000
+hi-IN	number	-1000000	-10,00,000
+hi-IN	number	9999999.75	+99,99,999.75
+hi-IN	number	-9999999.75	-99,99,999.75
+hi-IN	number	10000000	+1,00,00,000
+hi-IN	number	-10000000	-1,00,00,000
+hi-IN	number	1234567901.25	+1,23,45,67,901.25
+hi-IN	number	-1234567901.25	-1,23,45,67,901.25
+hi-IN	percent	0	0%
+hi-IN	percent	0.25	25%
+hi-IN	percent	-0.25	-25%
+hi-IN	percent	0.5	50%
+hi-IN	percent	-0.5	-50%
+hi-IN	percent	0.75	75%
+hi-IN	percent	-0.75	-75%
+hi-IN	percent	1	100%
+hi-IN	percent	-1	-100%
+hi-IN	percent	1.75	175%
+hi-IN	percent	-1.75	-175%
+hi-IN	percent	10	1,000%
+hi-IN	percent	-10	-1,000%
+hi-IN	percent	24.75	2,475%
+hi-IN	percent	-24.75	-2,475%
+hi-IN	percent	99.75	9,975%
+hi-IN	percent	-99.75	-9,975%
+hi-IN	percent	100	10,000%
+hi-IN	percent	-100	-10,000%
+hi-IN	percent	249.75	24,975%
+hi-IN	percent	-249.75	-24,975%
+hi-IN	percent	999.75	99,975%
+hi-IN	percent	-999.75	-99,975%
+hi-IN	percent	1000	1,00,000%
+hi-IN	percent	-1000	-1,00,000%
+hi-IN	percent	1000.25	1,00,025%
+hi-IN	percent	-1000.25	-1,00,025%
+hi-IN	percent	1234.5	1,23,450%
+hi-IN	percent	-1234.5	-1,23,450%
+hi-IN	percent	9999.75	9,99,975%
+hi-IN	percent	-9999.75	-9,99,975%
+hi-IN	percent	10000	10,00,000%
+hi-IN	percent	-10000	-10,00,000%
+hi-IN	percent	99999.75	99,99,975%
+hi-IN	percent	-99999.75	-99,99,975%
+hi-IN	percent	100000	1,00,00,000%
+hi-IN	percent	-100000	-1,00,00,000%
+hi-IN	percent	100000.25	1,00,00,025%
+hi-IN	percent	-100000.25	-1,00,00,025%
+hi-IN	percent	1234567.75	12,34,56,775%
+hi-IN	percent	-1234567.75	-12,34,56,775%
+hi-IN	percent	999999.75	9,99,99,975%
+hi-IN	percent	-999999.75	-9,99,99,975%
+hi-IN	percent	1000000	10,00,00,000%
+hi-IN	percent	-1000000	-10,00,00,000%
+hi-IN	percent	9999999.75	99,99,99,975%
+hi-IN	percent	-9999999.75	-99,99,99,975%
+hi-IN	percent	10000000	1,00,00,00,000%
+hi-IN	percent	-10000000	-1,00,00,00,000%
+hi-IN	percent	1234567901.25	1,23,45,67,90,125%
+hi-IN	percent	-1234567901.25	-1,23,45,67,90,125%
+hi-IN	USD	0	USD 0.00
+hi-IN	USD	0.25	USD 0.25
+hi-IN	USD	-0.25	-USD 0.25
+hi-IN	USD	0.5	USD 0.50
+hi-IN	USD	-0.5	-USD 0.50
+hi-IN	USD	0.75	USD 0.75
+hi-IN	USD	-0.75	-USD 0.75
+hi-IN	USD	1	USD 1.00
+hi-IN	USD	-1	-USD 1.00
+hi-IN	USD	1.75	USD 1.75
+hi-IN	USD	-1.75	-USD 1.75
+hi-IN	USD	10	USD 10.00
+hi-IN	USD	-10	-USD 10.00
+hi-IN	USD	24.75	USD 24.75
+hi-IN	USD	-24.75	-USD 24.75
+hi-IN	USD	99.75	USD 99.75
+hi-IN	USD	-99.75	-USD 99.75
+hi-IN	USD	100	USD 100.00
+hi-IN	USD	-100	-USD 100.00
+hi-IN	USD	249.75	USD 249.75
+hi-IN	USD	-249.75	-USD 249.75
+hi-IN	USD	999.75	USD 999.75
+hi-IN	USD	-999.75	-USD 999.75
+hi-IN	USD	1000	USD 1,000.00
+hi-IN	USD	-1000	-USD 1,000.00
+hi-IN	USD	1000.25	USD 1,000.25
+hi-IN	USD	-1000.25	-USD 1,000.25
+hi-IN	USD	1234.5	USD 1,234.50
+hi-IN	USD	-1234.5	-USD 1,234.50
+hi-IN	USD	9999.75	USD 9,999.75
+hi-IN	USD	-9999.75	-USD 9,999.75
+hi-IN	USD	10000	USD 10,000.00
+hi-IN	USD	-10000	-USD 10,000.00
+hi-IN	USD	99999.75	USD 99,999.75
+hi-IN	USD	-99999.75	-USD 99,999.75
+hi-IN	USD	100000	USD 1,00,000.00
+hi-IN	USD	-100000	-USD 1,00,000.00
+hi-IN	USD	100000.25	USD 1,00,000.25
+hi-IN	USD	-100000.25	-USD 1,00,000.25
+hi-IN	USD	1234567.75	USD 12,34,567.75
+hi-IN	USD	-1234567.75	-USD 12,34,567.75
+hi-IN	USD	999999.75	USD 9,99,999.75
+hi-IN	USD	-999999.75	-USD 9,99,999.75
+hi-IN	USD	1000000	USD 10,00,000.00
+hi-IN	USD	-1000000	-USD 10,00,000.00
+hi-IN	USD	9999999.75	USD 99,99,999.75
+hi-IN	USD	-9999999.75	-USD 99,99,999.75
+hi-IN	USD	10000000	USD 1,00,00,000.00
+hi-IN	USD	-10000000	-USD 1,00,00,000.00
+hi-IN	USD	1234567901.25	USD 1,23,45,67,901.25
+hi-IN	USD	-1234567901.25	-USD 1,23,45,67,901.25
+ar-EG	number	0	؜+٠
+ar-EG	number	0.25	؜+٠٫٢٥
+ar-EG	number	-0.25	؜-٠٫٢٥
+ar-EG	number	0.5	؜+٠٫٥
+ar-EG	number	-0.5	؜-٠٫٥
+ar-EG	number	0.75	؜+٠٫٧٥
+ar-EG	number	-0.75	؜-٠٫٧٥
+ar-EG	number	1	؜+١
+ar-EG	number	-1	؜-١
+ar-EG	number	1.75	؜+١٫٧٥
+ar-EG	number	-1.75	؜-١٫٧٥
+ar-EG	number	10	؜+١٠
+ar-EG	number	-10	؜-١٠
+ar-EG	number	24.75	؜+٢٤٫٧٥
+ar-EG	number	-24.75	؜-٢٤٫٧٥
+ar-EG	number	99.75	؜+٩٩٫٧٥
+ar-EG	number	-99.75	؜-٩٩٫٧٥
+ar-EG	number	100	؜+١٠٠
+ar-EG	number	-100	؜-١٠٠
+ar-EG	number	249.75	؜+٢٤٩٫٧٥
+ar-EG	number	-249.75	؜-٢٤٩٫٧٥
+ar-EG	number	999.75	؜+٩٩٩٫٧٥
+ar-EG	number	-999.75	؜-٩٩٩٫٧٥
+ar-EG	number	1000	؜+١٬٠٠٠
+ar-EG	number	-1000	؜-١٬٠٠٠
+ar-EG	number	1000.25	؜+١٬٠٠٠٫٢٥
+ar-EG	number	-1000.25	؜-١٬٠٠٠٫٢٥
+ar-EG	number	1234.5	؜+١٬٢٣٤٫٥
+ar-EG	number	-1234.5	؜-١٬٢٣٤٫٥
+ar-EG	number	9999.75	؜+٩٬٩٩٩٫٧٥
+ar-EG	number	-9999.75	؜-٩٬٩٩٩٫٧٥
+ar-EG	number	10000	؜+١٠٬٠٠٠
+ar-EG	number	-10000	؜-١٠٬٠٠٠
+ar-EG	number	99999.75	؜+٩٩٬٩٩٩٫٧٥
+ar-EG	number	-99999.75	؜-٩٩٬٩٩٩٫٧٥
+ar-EG	number	100000	؜+١٠٠٬٠٠٠
+ar-EG	number	-100000	؜-١٠٠٬٠٠٠
+ar-EG	number	100000.25	؜+١٠٠٬٠٠٠٫٢٥
+ar-EG	number	-100000.25	؜-١٠٠٬٠٠٠٫٢٥
+ar-EG	number	1234567.75	؜+١٬٢٣٤٬٥٦٧٫٧٥
+ar-EG	number	-1234567.75	؜-١٬٢٣٤٬٥٦٧٫٧٥
+ar-EG	number	999999.75	؜+٩٩٩٬٩٩٩٫٧٥
+ar-EG	number	-999999.75	؜-٩٩٩٬٩٩٩٫٧٥
+ar-EG	number	1000000	؜+١٬٠٠٠٬٠٠٠
+ar-EG	number	-1000000	؜-١٬٠٠٠٬٠٠٠
+ar-EG	number	9999999.75	؜+٩٬٩٩٩٬٩٩٩٫٧٥
+ar-EG	number	-9999999.75	؜-٩٬٩٩٩٬٩٩٩٫٧٥
+ar-EG	number	10000000	؜+١٠٬٠٠٠٬٠٠٠
+ar-EG	number	-10000000	؜-١٠٬٠٠٠٬٠٠٠
+ar-EG	number	1234567901.25	؜+١٬٢٣٤٬٥٦٧٬٩٠١٫٢٥
+ar-EG	number	-1234567901.25	؜-١٬٢٣٤٬٥٦٧٬٩٠١٫٢٥
+ar-EG	percent	0	٠٪؜
+ar-EG	percent	0.25	٢٥٪؜
+ar-EG	percent	-0.25	؜-٢٥٪؜
+ar-EG	percent	0.5	٥٠٪؜
+ar-EG	percent	-0.5	؜-٥٠٪؜
+ar-EG	percent	0.75	٧٥٪؜
+ar-EG	percent	-0.75	؜-٧٥٪؜
+ar-EG	percent	1	١٠٠٪؜
+ar-EG	percent	-1	؜-١٠٠٪؜
+ar-EG	percent	1.75	١٧٥٪؜
+ar-EG	percent	-1.75	؜-١٧٥٪؜
+ar-EG	percent	10	١٬٠٠٠٪؜
+ar-EG	percent	-10	؜-١٬٠٠٠٪؜
+ar-EG	percent	24.75	٢٬٤٧٥٪؜
+ar-EG	percent	-24.75	؜-٢٬٤٧٥٪؜
+ar-EG	percent	99.75	٩٬٩٧٥٪؜
+ar-EG	percent	-99.75	؜-٩٬٩٧٥٪؜
+ar-EG	percent	100	١٠٬٠٠٠٪؜
+ar-EG	percent	-100	؜-١٠٬٠٠٠٪؜
+ar-EG	percent	249.75	٢٤٬٩٧٥٪؜
+ar-EG	percent	-249.75	؜-٢٤٬٩٧٥٪؜
+ar-EG	percent	999.75	٩٩٬٩٧٥٪؜
+ar-EG	percent	-999.75	؜-٩٩٬٩٧٥٪؜
+ar-EG	percent	1000	١٠٠٬٠٠٠٪؜
+ar-EG	percent	-1000	؜-١٠٠٬٠٠٠٪؜
+ar-EG	percent	1000.25	١٠٠٬٠٢٥٪؜
+ar-EG	percent	-1000.25	؜-١٠٠٬٠٢٥٪؜
+ar-EG	percent	1234.5	١٢٣٬٤٥٠٪؜
+ar-EG	percent	-1234.5	؜-١٢٣٬٤٥٠٪؜
+ar-EG	percent	9999.75	٩٩٩٬٩٧٥٪؜
+ar-EG	percent	-9999.75	؜-٩٩٩٬٩٧٥٪؜
+ar-EG	percent	10000	١٬٠٠٠٬٠٠٠٪؜
+ar-EG	percent	-10000	؜-١٬٠٠٠٬٠٠٠٪؜
+ar-EG	percent	99999.75	٩٬٩٩٩٬٩٧٥٪؜
+ar-EG	percent	-99999.75	؜-٩٬٩٩٩٬٩٧٥٪؜
+ar-EG	percent	100000	١٠٬٠٠٠٬٠٠٠٪؜
+ar-EG	percent	-100000	؜-١٠٬٠٠٠٬٠٠٠٪؜
+ar-EG	percent	100000.25	١٠٬٠٠٠٬٠٢٥٪؜
+ar-EG	percent	-100000.25	؜-١٠٬٠٠٠٬٠٢٥٪؜
+ar-EG	percent	1234567.75	١٢٣٬٤٥٦٬٧٧٥٪؜
+ar-EG	percent	-1234567.75	؜-١٢٣٬٤٥٦٬٧٧٥٪؜
+ar-EG	percent	999999.75	٩٩٬٩٩٩٬٩٧٥٪؜
+ar-EG	percent	-999999.75	؜-٩٩٬٩٩٩٬٩٧٥٪؜
+ar-EG	percent	1000000	١٠٠٬٠٠٠٬٠٠٠٪؜
+ar-EG	percent	-1000000	؜-١٠٠٬٠٠٠٬٠٠٠٪؜
+ar-EG	percent	9999999.75	٩٩٩٬٩٩٩٬٩٧٥٪؜
+ar-EG	percent	-9999999.75	؜-٩٩٩٬٩٩٩٬٩٧٥٪؜
+ar-EG	percent	10000000	١٬٠٠٠٬٠٠٠٬٠٠٠٪؜
+ar-EG	percent	-10000000	؜-١٬٠٠٠٬٠٠٠٬٠٠٠٪؜
+ar-EG	percent	1234567901.25	١٢٣٬٤٥٦٬٧٩٠٬١٢٥٪؜
+ar-EG	percent	-1234567901.25	؜-١٢٣٬٤٥٦٬٧٩٠٬١٢٥٪؜
+ar-EG	USD	0	‏٠٫٠٠ USD
+ar-EG	USD	0.25	‏٠٫٢٥ USD
+ar-EG	USD	-0.25	؜-‏٠٫٢٥ USD
+ar-EG	USD	0.5	‏٠٫٥٠ USD
+ar-EG	USD	-0.5	؜-‏٠٫٥٠ USD
+ar-EG	USD	0.75	‏٠٫٧٥ USD
+ar-EG	USD	-0.75	؜-‏٠٫٧٥ USD
+ar-EG	USD	1	‏١٫٠٠ USD
+ar-EG	USD	-1	؜-‏١٫٠٠ USD
+ar-EG	USD	1.75	‏١٫٧٥ USD
+ar-EG	USD	-1.75	؜-‏١٫٧٥ USD
+ar-EG	USD	10	‏١٠٫٠٠ USD
+ar-EG	USD	-10	؜-‏١٠٫٠٠ USD
+ar-EG	USD	24.75	‏٢٤٫٧٥ USD
+ar-EG	USD	-24.75	؜-‏٢٤٫٧٥ USD
+ar-EG	USD	99.75	‏٩٩٫٧٥ USD
+ar-EG	USD	-99.75	؜-‏٩٩٫٧٥ USD
+ar-EG	USD	100	‏١٠٠٫٠٠ USD
+ar-EG	USD	-100	؜-‏١٠٠٫٠٠ USD
+ar-EG	USD	249.75	‏٢٤٩٫٧٥ USD
+ar-EG	USD	-249.75	؜-‏٢٤٩٫٧٥ USD
+ar-EG	USD	999.75	‏٩٩٩٫٧٥ USD
+ar-EG	USD	-999.75	؜-‏٩٩٩٫٧٥ USD
+ar-EG	USD	1000	‏١٬٠٠٠٫٠٠ USD
+ar-EG	USD	-1000	؜-‏١٬٠٠٠٫٠٠ USD
+ar-EG	USD	1000.25	‏١٬٠٠٠٫٢٥ USD
+ar-EG	USD	-1000.25	؜-‏١٬٠٠٠٫٢٥ USD
+ar-EG	USD	1234.5	‏١٬٢٣٤٫٥٠ USD
+ar-EG	USD	-1234.5	؜-‏١٬٢٣٤٫٥٠ USD
+ar-EG	USD	9999.75	‏٩٬٩٩٩٫٧٥ USD
+ar-EG	USD	-9999.75	؜-‏٩٬٩٩٩٫٧٥ USD
+ar-EG	USD	10000	‏١٠٬٠٠٠٫٠٠ USD
+ar-EG	USD	-10000	؜-‏١٠٬٠٠٠٫٠٠ USD
+ar-EG	USD	99999.75	‏٩٩٬٩٩٩٫٧٥ USD
+ar-EG	USD	-99999.75	؜-‏٩٩٬٩٩٩٫٧٥ USD
+ar-EG	USD	100000	‏١٠٠٬٠٠٠٫٠٠ USD
+ar-EG	USD	-100000	؜-‏١٠٠٬٠٠٠٫٠٠ USD
+ar-EG	USD	100000.25	‏١٠٠٬٠٠٠٫٢٥ USD
+ar-EG	USD	-100000.25	؜-‏١٠٠٬٠٠٠٫٢٥ USD
+ar-EG	USD	1234567.75	‏١٬٢٣٤٬٥٦٧٫٧٥ USD
+ar-EG	USD	-1234567.75	؜-‏١٬٢٣٤٬٥٦٧٫٧٥ USD
+ar-EG	USD	999999.75	‏٩٩٩٬٩٩٩٫٧٥ USD
+ar-EG	USD	-999999.75	؜-‏٩٩٩٬٩٩٩٫٧٥ USD
+ar-EG	USD	1000000	‏١٬٠٠٠٬٠٠٠٫٠٠ USD
+ar-EG	USD	-1000000	؜-‏١٬٠٠٠٬٠٠٠٫٠٠ USD
+ar-EG	USD	9999999.75	‏٩٬٩٩٩٬٩٩٩٫٧٥ USD
+ar-EG	USD	-9999999.75	؜-‏٩٬٩٩٩٬٩٩٩٫٧٥ USD
+ar-EG	USD	10000000	‏١٠٬٠٠٠٬٠٠٠٫٠٠ USD
+ar-EG	USD	-10000000	؜-‏١٠٬٠٠٠٬٠٠٠٫٠٠ USD
+ar-EG	USD	1234567901.25	‏١٬٢٣٤٬٥٦٧٬٩٠١٫٢٥ USD
+ar-EG	USD	-1234567901.25	؜-‏١٬٢٣٤٬٥٦٧٬٩٠١٫٢٥ USD
+pt-BR	number	0	+0
+pt-BR	number	0.25	+0,25
+pt-BR	number	-0.25	-0,25
+pt-BR	number	0.5	+0,5
+pt-BR	number	-0.5	-0,5
+pt-BR	number	0.75	+0,75
+pt-BR	number	-0.75	-0,75
+pt-BR	number	1	+1
+pt-BR	number	-1	-1
+pt-BR	number	1.75	+1,75
+pt-BR	number	-1.75	-1,75
+pt-BR	number	10	+10
+pt-BR	number	-10	-10
+pt-BR	number	24.75	+24,75
+pt-BR	number	-24.75	-24,75
+pt-BR	number	99.75	+99,75
+pt-BR	number	-99.75	-99,75
+pt-BR	number	100	+100
+pt-BR	number	-100	-100
+pt-BR	number	249.75	+249,75
+pt-BR	number	-249.75	-249,75
+pt-BR	number	999.75	+999,75
+pt-BR	number	-999.75	-999,75
+pt-BR	number	1000	+1.000
+pt-BR	number	-1000	-1.000
+pt-BR	number	1000.25	+1.000,25
+pt-BR	number	-1000.25	-1.000,25
+pt-BR	number	1234.5	+1.234,5
+pt-BR	number	-1234.5	-1.234,5
+pt-BR	number	9999.75	+9.999,75
+pt-BR	number	-9999.75	-9.999,75
+pt-BR	number	10000	+10.000
+pt-BR	number	-10000	-10.000
+pt-BR	number	99999.75	+99.999,75
+pt-BR	number	-99999.75	-99.999,75
+pt-BR	number	100000	+100.000
+pt-BR	number	-100000	-100.000
+pt-BR	number	100000.25	+100.000,25
+pt-BR	number	-100000.25	-100.000,25
+pt-BR	number	1234567.75	+1.234.567,75
+pt-BR	number	-1234567.75	-1.234.567,75
+pt-BR	number	999999.75	+999.999,75
+pt-BR	number	-999999.75	-999.999,75
+pt-BR	number	1000000	+1.000.000
+pt-BR	number	-1000000	-1.000.000
+pt-BR	number	9999999.75	+9.999.999,75
+pt-BR	number	-9999999.75	-9.999.999,75
+pt-BR	number	10000000	+10.000.000
+pt-BR	number	-10000000	-10.000.000
+pt-BR	number	1234567901.25	+1.234.567.901,25
+pt-BR	number	-1234567901.25	-1.234.567.901,25
+pt-BR	percent	0	0%
+pt-BR	percent	0.25	25%
+pt-BR	percent	-0.25	-25%
+pt-BR	percent	0.5	50%
+pt-BR	percent	-0.5	-50%
+pt-BR	percent	0.75	75%
+pt-BR	percent	-0.75	-75%
+pt-BR	percent	1	100%
+pt-BR	percent	-1	-100%
+pt-BR	percent	1.75	175%
+pt-BR	percent	-1.75	-175%
+pt-BR	percent	10	1.000%
+pt-BR	percent	-10	-1.000%
+pt-BR	percent	24.75	2.475%
+pt-BR	percent	-24.75	-2.475%
+pt-BR	percent	99.75	9.975%
+pt-BR	percent	-99.75	-9.975%
+pt-BR	percent	100	10.000%
+pt-BR	percent	-100	-10.000%
+pt-BR	percent	249.75	24.975%
+pt-BR	percent	-249.75	-24.975%
+pt-BR	percent	999.75	99.975%
+pt-BR	percent	-999.75	-99.975%
+pt-BR	percent	1000	100.000%
+pt-BR	percent	-1000	-100.000%
+pt-BR	percent	1000.25	100.025%
+pt-BR	percent	-1000.25	-100.025%
+pt-BR	percent	1234.5	123.450%
+pt-BR	percent	-1234.5	-123.450%
+pt-BR	percent	9999.75	999.975%
+pt-BR	percent	-9999.75	-999.975%
+pt-BR	percent	10000	1.000.000%
+pt-BR	percent	-10000	-1.000.000%
+pt-BR	percent	99999.75	9.999.975%
+pt-BR	percent	-99999.75	-9.999.975%
+pt-BR	percent	100000	10.000.000%
+pt-BR	percent	-100000	-10.000.000%
+pt-BR	percent	100000.25	10.000.025%
+pt-BR	percent	-100000.25	-10.000.025%
+pt-BR	percent	1234567.75	123.456.775%
+pt-BR	percent	-1234567.75	-123.456.775%
+pt-BR	percent	999999.75	99.999.975%
+pt-BR	percent	-999999.75	-99.999.975%
+pt-BR	percent	1000000	100.000.000%
+pt-BR	percent	-1000000	-100.000.000%
+pt-BR	percent	9999999.75	999.999.975%
+pt-BR	percent	-9999999.75	-999.999.975%
+pt-BR	percent	10000000	1.000.000.000%
+pt-BR	percent	-10000000	-1.000.000.000%
+pt-BR	percent	1234567901.25	123.456.790.125%
+pt-BR	percent	-1234567901.25	-123.456.790.125%
+pt-BR	USD	0	USD 0,00
+pt-BR	USD	0.25	USD 0,25
+pt-BR	USD	-0.25	-USD 0,25
+pt-BR	USD	0.5	USD 0,50
+pt-BR	USD	-0.5	-USD 0,50
+pt-BR	USD	0.75	USD 0,75
+pt-BR	USD	-0.75	-USD 0,75
+pt-BR	USD	1	USD 1,00
+pt-BR	USD	-1	-USD 1,00
+pt-BR	USD	1.75	USD 1,75
+pt-BR	USD	-1.75	-USD 1,75
+pt-BR	USD	10	USD 10,00
+pt-BR	USD	-10	-USD 10,00
+pt-BR	USD	24.75	USD 24,75
+pt-BR	USD	-24.75	-USD 24,75
+pt-BR	USD	99.75	USD 99,75
+pt-BR	USD	-99.75	-USD 99,75
+pt-BR	USD	100	USD 100,00
+pt-BR	USD	-100	-USD 100,00
+pt-BR	USD	249.75	USD 249,75
+pt-BR	USD	-249.75	-USD 249,75
+pt-BR	USD	999.75	USD 999,75
+pt-BR	USD	-999.75	-USD 999,75
+pt-BR	USD	1000	USD 1.000,00
+pt-BR	USD	-1000	-USD 1.000,00
+pt-BR	USD	1000.25	USD 1.000,25
+pt-BR	USD	-1000.25	-USD 1.000,25
+pt-BR	USD	1234.5	USD 1.234,50
+pt-BR	USD	-1234.5	-USD 1.234,50
+pt-BR	USD	9999.75	USD 9.999,75
+pt-BR	USD	-9999.75	-USD 9.999,75
+pt-BR	USD	10000	USD 10.000,00
+pt-BR	USD	-10000	-USD 10.000,00
+pt-BR	USD	99999.75	USD 99.999,75
+pt-BR	USD	-99999.75	-USD 99.999,75
+pt-BR	USD	100000	USD 100.000,00
+pt-BR	USD	-100000	-USD 100.000,00
+pt-BR	USD	100000.25	USD 100.000,25
+pt-BR	USD	-100000.25	-USD 100.000,25
+pt-BR	USD	1234567.75	USD 1.234.567,75
+pt-BR	USD	-1234567.75	-USD 1.234.567,75
+pt-BR	USD	999999.75	USD 999.999,75
+pt-BR	USD	-999999.75	-USD 999.999,75
+pt-BR	USD	1000000	USD 1.000.000,00
+pt-BR	USD	-1000000	-USD 1.000.000,00
+pt-BR	USD	9999999.75	USD 9.999.999,75
+pt-BR	USD	-9999999.75	-USD 9.999.999,75
+pt-BR	USD	10000000	USD 10.000.000,00
+pt-BR	USD	-10000000	-USD 10.000.000,00
+pt-BR	USD	1234567901.25	USD 1.234.567.901,25
+pt-BR	USD	-1234567901.25	-USD 1.234.567.901,25
+hi-IN	number	0	+०
+hi-IN	number	0.25	+०.२५
+hi-IN	number	-0.25	-०.२५
+hi-IN	number	0.5	+०.५
+hi-IN	number	-0.5	-०.५
+hi-IN	number	0.75	+०.७५
+hi-IN	number	-0.75	-०.७५
+hi-IN	number	1	+१
+hi-IN	number	-1	-१
+hi-IN	number	1.75	+१.७५
+hi-IN	number	-1.75	-१.७५
+hi-IN	number	10	+१०
+hi-IN	number	-10	-१०
+hi-IN	number	24.75	+२४.७५
+hi-IN	number	-24.75	-२४.७५
+hi-IN	number	99.75	+९९.७५
+hi-IN	number	-99.75	-९९.७५
+hi-IN	number	100	+१००
+hi-IN	number	-100	-१००
+hi-IN	number	249.75	+२४९.७५
+hi-IN	number	-249.75	-२४९.७५
+hi-IN	number	999.75	+९९९.७५
+hi-IN	number	-999.75	-९९९.७५
+hi-IN	number	1000	+१,०००
+hi-IN	number	-1000	-१,०००
+hi-IN	number	1000.25	+१,०००.२५
+hi-IN	number	-1000.25	-१,०००.२५
+hi-IN	number	1234.5	+१,२३४.५
+hi-IN	number	-1234.5	-१,२३४.५
+hi-IN	number	9999.75	+९,९९९.७५
+hi-IN	number	-9999.75	-९,९९९.७५
+hi-IN	number	10000	+१०,०००
+hi-IN	number	-10000	-१०,०००
+hi-IN	number	99999.75	+९९,९९९.७५
+hi-IN	number	-99999.75	-९९,९९९.७५
+hi-IN	number	100000	+१,००,०००
+hi-IN	number	-100000	-१,००,०००
+hi-IN	number	100000.25	+१,००,०००.२५
+hi-IN	number	-100000.25	-१,००,०००.२५
+hi-IN	number	1234567.75	+१२,३४,५६७.७५
+hi-IN	number	-1234567.75	-१२,३४,५६७.७५
+hi-IN	number	999999.75	+९,९९,९९९.७५
+hi-IN	number	-999999.75	-९,९९,९९९.७५
+hi-IN	number	1000000	+१०,००,०००
+hi-IN	number	-1000000	-१०,००,०००
+hi-IN	number	9999999.75	+९९,९९,९९९.७५
+hi-IN	number	-9999999.75	-९९,९९,९९९.७५
+hi-IN	number	10000000	+१,००,००,०००
+hi-IN	number	-10000000	-१,००,००,०००
+hi-IN	number	1234567901.25	+१,२३,४५,६७,९०१.२५
+hi-IN	number	-1234567901.25	-१,२३,४५,६७,९०१.२५
+hi-IN	percent	0	०%
+hi-IN	percent	0.25	२५%
+hi-IN	percent	-0.25	-२५%
+hi-IN	percent	0.5	५०%
+hi-IN	percent	-0.5	-५०%
+hi-IN	percent	0.75	७५%
+hi-IN	percent	-0.75	-७५%
+hi-IN	percent	1	१००%
+hi-IN	percent	-1	-१००%
+hi-IN	percent	1.75	१७५%
+hi-IN	percent	-1.75	-१७५%
+hi-IN	percent	10	१,०००%
+hi-IN	percent	-10	-१,०००%
+hi-IN	percent	24.75	२,४७५%
+hi-IN	percent	-24.75	-२,४७५%
+hi-IN	percent	99.75	९,९७५%
+hi-IN	percent	-99.75	-९,९७५%
+hi-IN	percent	100	१०,०००%
+hi-IN	percent	-100	-१०,०००%
+hi-IN	percent	249.75	२४,९७५%
+hi-IN	percent	-249.75	-२४,९७५%
+hi-IN	percent	999.75	९९,९७५%
+hi-IN	percent	-999.75	-९९,९७५%
+hi-IN	percent	1000	१,००,०००%
+hi-IN	percent	-1000	-१,००,०००%
+hi-IN	percent	1000.25	१,००,०२५%
+hi-IN	percent	-1000.25	-१,००,०२५%
+hi-IN	percent	1234.5	१,२३,४५०%
+hi-IN	percent	-1234.5	-१,२३,४५०%
+hi-IN	percent	9999.75	९,९९,९७५%
+hi-IN	percent	-9999.75	-९,९९,९७५%
+hi-IN	percent	10000	१०,००,०००%
+hi-IN	percent	-10000	-१०,००,०००%
+hi-IN	percent	99999.75	९९,९९,९७५%
+hi-IN	percent	-99999.75	-९९,९९,९७५%
+hi-IN	percent	100000	१,००,००,०००%
+hi-IN	percent	-100000	-१,००,००,०००%
+hi-IN	percent	100000.25	१,००,००,०२५%
+hi-IN	percent	-100000.25	-१,००,००,०२५%
+hi-IN	percent	1234567.75	१२,३४,५६,७७५%
+hi-IN	percent	-1234567.75	-१२,३४,५६,७७५%
+hi-IN	percent	999999.75	९,९९,९९,९७५%
+hi-IN	percent	-999999.75	-९,९९,९९,९७५%
+hi-IN	percent	1000000	१०,००,००,०००%
+hi-IN	percent	-1000000	-१०,००,००,०००%
+hi-IN	percent	9999999.75	९९,९९,९९,९७५%
+hi-IN	percent	-9999999.75	-९९,९९,९९,९७५%
+hi-IN	percent	10000000	१,००,००,००,०००%
+hi-IN	percent	-10000000	-१,००,००,००,०००%
+hi-IN	percent	1234567901.25	१,२३,४५,६७,९०,१२५%
+hi-IN	percent	-1234567901.25	-१,२३,४५,६७,९०,१२५%
+hi-IN	USD	0	USD ०.००
+hi-IN	USD	0.25	USD ०.२५
+hi-IN	USD	-0.25	-USD ०.२५
+hi-IN	USD	0.5	USD ०.५०
+hi-IN	USD	-0.5	-USD ०.५०
+hi-IN	USD	0.75	USD ०.७५
+hi-IN	USD	-0.75	-USD ०.७५
+hi-IN	USD	1	USD १.००
+hi-IN	USD	-1	-USD १.००
+hi-IN	USD	1.75	USD १.७५
+hi-IN	USD	-1.75	-USD १.७५
+hi-IN	USD	10	USD १०.००
+hi-IN	USD	-10	-USD १०.००
+hi-IN	USD	24.75	USD २४.७५
+hi-IN	USD	-24.75	-USD २४.७५
+hi-IN	USD	99.75	USD ९९.७५
+hi-IN	USD	-99.75	-USD ९९.७५
+hi-IN	USD	100	USD १००.००
+hi-IN	USD	-100	-USD १००.००
+hi-IN	USD	249.75	USD २४९.७५
+hi-IN	USD	-249.75	-USD २४९.७५
+hi-IN	USD	999.75	USD ९९९.७५
+hi-IN	USD	-999.75	-USD ९९९.७५
+hi-IN	USD	1000	USD १,०००.००
+hi-IN	USD	-1000	-USD १,०००.००
+hi-IN	USD	1000.25	USD १,०००.२५
+hi-IN	USD	-1000.25	-USD १,०००.२५
+hi-IN	USD	1234.5	USD १,२३४.५०
+hi-IN	USD	-1234.5	-USD १,२३४.५०
+hi-IN	USD	9999.75	USD ९,९९९.७५
+hi-IN	USD	-9999.75	-USD ९,९९९.७५
+hi-IN	USD	10000	USD १०,०००.००
+hi-IN	USD	-10000	-USD १०,०००.००
+hi-IN	USD	99999.75	USD ९९,९९९.७५
+hi-IN	USD	-99999.75	-USD ९९,९९९.७५
+hi-IN	USD	100000	USD १,००,०००.००
+hi-IN	USD	-100000	-USD १,००,०००.००
+hi-IN	USD	100000.25	USD १,००,०००.२५
+hi-IN	USD	-100000.25	-USD १,००,०००.२५
+hi-IN	USD	1234567.75	USD १२,३४,५६७.७५
+hi-IN	USD	-1234567.75	-USD १२,३४,५६७.७५
+hi-IN	USD	999999.75	USD ९,९९,९९९.७५
+hi-IN	USD	-999999.75	-USD ९,९९,९९९.७५
+hi-IN	USD	1000000	USD १०,००,०००.००
+hi-IN	USD	-1000000	-USD १०,००,०००.००
+hi-IN	USD	9999999.75	USD ९९,९९,९९९.७५
+hi-IN	USD	-9999999.75	-USD ९९,९९,९९९.७५
+hi-IN	USD	10000000	USD १,००,००,०००.००
+hi-IN	USD	-10000000	-USD १,००,००,०००.००
+hi-IN	USD	1234567901.25	USD १,२३,४५,६७,९०१.२५
+hi-IN	USD	-1234567901.25	-USD १,२३,४५,६७,९०१.२५
+ar-EG	number	0	‎+0
+ar-EG	number	0.25	‎+0.25
+ar-EG	number	-0.25	‎-0.25
+ar-EG	number	0.5	‎+0.5
+ar-EG	number	-0.5	‎-0.5
+ar-EG	number	0.75	‎+0.75
+ar-EG	number	-0.75	‎-0.75
+ar-EG	number	1	‎+1
+ar-EG	number	-1	‎-1
+ar-EG	number	1.75	‎+1.75
+ar-EG	number	-1.75	‎-1.75
+ar-EG	number	10	‎+10
+ar-EG	number	-10	‎-10
+ar-EG	number	24.75	‎+24.75
+ar-EG	number	-24.75	‎-24.75
+ar-EG	number	99.75	‎+99.75
+ar-EG	number	-99.75	‎-99.75
+ar-EG	number	100	‎+100
+ar-EG	number	-100	‎-100
+ar-EG	number	249.75	‎+249.75
+ar-EG	number	-249.75	‎-249.75
+ar-EG	number	999.75	‎+999.75
+ar-EG	number	-999.75	‎-999.75
+ar-EG	number	1000	‎+1,000
+ar-EG	number	-1000	‎-1,000
+ar-EG	number	1000.25	‎+1,000.25
+ar-EG	number	-1000.25	‎-1,000.25
+ar-EG	number	1234.5	‎+1,234.5
+ar-EG	number	-1234.5	‎-1,234.5
+ar-EG	number	9999.75	‎+9,999.75
+ar-EG	number	-9999.75	‎-9,999.75
+ar-EG	number	10000	‎+10,000
+ar-EG	number	-10000	‎-10,000
+ar-EG	number	99999.75	‎+99,999.75
+ar-EG	number	-99999.75	‎-99,999.75
+ar-EG	number	100000	‎+100,000
+ar-EG	number	-100000	‎-100,000
+ar-EG	number	100000.25	‎+100,000.25
+ar-EG	number	-100000.25	‎-100,000.25
+ar-EG	number	1234567.75	‎+1,234,567.75
+ar-EG	number	-1234567.75	‎-1,234,567.75
+ar-EG	number	999999.75	‎+999,999.75
+ar-EG	number	-999999.75	‎-999,999.75
+ar-EG	number	1000000	‎+1,000,000
+ar-EG	number	-1000000	‎-1,000,000
+ar-EG	number	9999999.75	‎+9,999,999.75
+ar-EG	number	-9999999.75	‎-9,999,999.75
+ar-EG	number	10000000	‎+10,000,000
+ar-EG	number	-10000000	‎-10,000,000
+ar-EG	number	1234567901.25	‎+1,234,567,901.25
+ar-EG	number	-1234567901.25	‎-1,234,567,901.25
+ar-EG	percent	0	0‎%‎
+ar-EG	percent	0.25	25‎%‎
+ar-EG	percent	-0.25	‎-25‎%‎
+ar-EG	percent	0.5	50‎%‎
+ar-EG	percent	-0.5	‎-50‎%‎
+ar-EG	percent	0.75	75‎%‎
+ar-EG	percent	-0.75	‎-75‎%‎
+ar-EG	percent	1	100‎%‎
+ar-EG	percent	-1	‎-100‎%‎
+ar-EG	percent	1.75	175‎%‎
+ar-EG	percent	-1.75	‎-175‎%‎
+ar-EG	percent	10	1,000‎%‎
+ar-EG	percent	-10	‎-1,000‎%‎
+ar-EG	percent	24.75	2,475‎%‎
+ar-EG	percent	-24.75	‎-2,475‎%‎
+ar-EG	percent	99.75	9,975‎%‎
+ar-EG	percent	-99.75	‎-9,975‎%‎
+ar-EG	percent	100	10,000‎%‎
+ar-EG	percent	-100	‎-10,000‎%‎
+ar-EG	percent	249.75	24,975‎%‎
+ar-EG	percent	-249.75	‎-24,975‎%‎
+ar-EG	percent	999.75	99,975‎%‎
+ar-EG	percent	-999.75	‎-99,975‎%‎
+ar-EG	percent	1000	100,000‎%‎
+ar-EG	percent	-1000	‎-100,000‎%‎
+ar-EG	percent	1000.25	100,025‎%‎
+ar-EG	percent	-1000.25	‎-100,025‎%‎
+ar-EG	percent	1234.5	123,450‎%‎
+ar-EG	percent	-1234.5	‎-123,450‎%‎
+ar-EG	percent	9999.75	999,975‎%‎
+ar-EG	percent	-9999.75	‎-999,975‎%‎
+ar-EG	percent	10000	1,000,000‎%‎
+ar-EG	percent	-10000	‎-1,000,000‎%‎
+ar-EG	percent	99999.75	9,999,975‎%‎
+ar-EG	percent	-99999.75	‎-9,999,975‎%‎
+ar-EG	percent	100000	10,000,000‎%‎
+ar-EG	percent	-100000	‎-10,000,000‎%‎
+ar-EG	percent	100000.25	10,000,025‎%‎
+ar-EG	percent	-100000.25	‎-10,000,025‎%‎
+ar-EG	percent	1234567.75	123,456,775‎%‎
+ar-EG	percent	-1234567.75	‎-123,456,775‎%‎
+ar-EG	percent	999999.75	99,999,975‎%‎
+ar-EG	percent	-999999.75	‎-99,999,975‎%‎
+ar-EG	percent	1000000	100,000,000‎%‎
+ar-EG	percent	-1000000	‎-100,000,000‎%‎
+ar-EG	percent	9999999.75	999,999,975‎%‎
+ar-EG	percent	-9999999.75	‎-999,999,975‎%‎
+ar-EG	percent	10000000	1,000,000,000‎%‎
+ar-EG	percent	-10000000	‎-1,000,000,000‎%‎
+ar-EG	percent	1234567901.25	123,456,790,125‎%‎
+ar-EG	percent	-1234567901.25	‎-123,456,790,125‎%‎
+ar-EG	USD	0	‏0.00 USD
+ar-EG	USD	0.25	‏0.25 USD
+ar-EG	USD	-0.25	‏‎-0.25 USD
+ar-EG	USD	0.5	‏0.50 USD
+ar-EG	USD	-0.5	‏‎-0.50 USD
+ar-EG	USD	0.75	‏0.75 USD
+ar-EG	USD	-0.75	‏‎-0.75 USD
+ar-EG	USD	1	‏1.00 USD
+ar-EG	USD	-1	‏‎-1.00 USD
+ar-EG	USD	1.75	‏1.75 USD
+ar-EG	USD	-1.75	‏‎-1.75 USD
+ar-EG	USD	10	‏10.00 USD
+ar-EG	USD	-10	‏‎-10.00 USD
+ar-EG	USD	24.75	‏24.75 USD
+ar-EG	USD	-24.75	‏‎-24.75 USD
+ar-EG	USD	99.75	‏99.75 USD
+ar-EG	USD	-99.75	‏‎-99.75 USD
+ar-EG	USD	100	‏100.00 USD
+ar-EG	USD	-100	‏‎-100.00 USD
+ar-EG	USD	249.75	‏249.75 USD
+ar-EG	USD	-249.75	‏‎-249.75 USD
+ar-EG	USD	999.75	‏999.75 USD
+ar-EG	USD	-999.75	‏‎-999.75 USD
+ar-EG	USD	1000	‏1,000.00 USD
+ar-EG	USD	-1000	‏‎-1,000.00 USD
+ar-EG	USD	1000.25	‏1,000.25 USD
+ar-EG	USD	-1000.25	‏‎-1,000.25 USD
+ar-EG	USD	1234.5	‏1,234.50 USD
+ar-EG	USD	-1234.5	‏‎-1,234.50 USD
+ar-EG	USD	9999.75	‏9,999.75 USD
+ar-EG	USD	-9999.75	‏‎-9,999.75 USD
+ar-EG	USD	10000	‏10,000.00 USD
+ar-EG	USD	-10000	‏‎-10,000.00 USD
+ar-EG	USD	99999.75	‏99,999.75 USD
+ar-EG	USD	-99999.75	‏‎-99,999.75 USD
+ar-EG	USD	100000	‏100,000.00 USD
+ar-EG	USD	-100000	‏‎-100,000.00 USD
+ar-EG	USD	100000.25	‏100,000.25 USD
+ar-EG	USD	-100000.25	‏‎-100,000.25 USD
+ar-EG	USD	1234567.75	‏1,234,567.75 USD
+ar-EG	USD	-1234567.75	‏‎-1,234,567.75 USD
+ar-EG	USD	999999.75	‏999,999.75 USD
+ar-EG	USD	-999999.75	‏‎-999,999.75 USD
+ar-EG	USD	1000000	‏1,000,000.00 USD
+ar-EG	USD	-1000000	‏‎-1,000,000.00 USD
+ar-EG	USD	9999999.75	‏9,999,999.75 USD
+ar-EG	USD	-9999999.75	‏‎-9,999,999.75 USD
+ar-EG	USD	10000000	‏10,000,000.00 USD
+ar-EG	USD	-10000000	‏‎-10,000,000.00 USD
+ar-EG	USD	1234567901.25	‏1,234,567,901.25 USD
+ar-EG	USD	-1234567901.25	‏‎-1,234,567,901.25 USD
+ar-EG	USD	0	؜0.00 USD
+ar-EG	USD	0.25	؜0.25 USD
+ar-EG	USD	-0.25	(؜0.25 USD)
+ar-EG	USD	0.5	؜0.50 USD
+ar-EG	USD	-0.5	(؜0.50 USD)
+ar-EG	USD	0.75	؜0.75 USD
+ar-EG	USD	-0.75	(؜0.75 USD)
+ar-EG	USD	1	؜1.00 USD
+ar-EG	USD	-1	(؜1.00 USD)
+ar-EG	USD	1.75	؜1.75 USD
+ar-EG	USD	-1.75	(؜1.75 USD)
+ar-EG	USD	10	؜10.00 USD
+ar-EG	USD	-10	(؜10.00 USD)
+ar-EG	USD	24.75	؜24.75 USD
+ar-EG	USD	-24.75	(؜24.75 USD)
+ar-EG	USD	99.75	؜99.75 USD
+ar-EG	USD	-99.75	(؜99.75 USD)
+ar-EG	USD	100	؜100.00 USD
+ar-EG	USD	-100	(؜100.00 USD)
+ar-EG	USD	249.75	؜249.75 USD
+ar-EG	USD	-249.75	(؜249.75 USD)
+ar-EG	USD	999.75	؜999.75 USD
+ar-EG	USD	-999.75	(؜999.75 USD)
+ar-EG	USD	1000	؜1,000.00 USD
+ar-EG	USD	-1000	(؜1,000.00 USD)
+ar-EG	USD	1000.25	؜1,000.25 USD
+ar-EG	USD	-1000.25	(؜1,000.25 USD)
+ar-EG	USD	1234.5	؜1,234.50 USD
+ar-EG	USD	-1234.5	(؜1,234.50 USD)
+ar-EG	USD	9999.75	؜9,999.75 USD
+ar-EG	USD	-9999.75	(؜9,999.75 USD)
+ar-EG	USD	10000	؜10,000.00 USD
+ar-EG	USD	-10000	(؜10,000.00 USD)
+ar-EG	USD	99999.75	؜99,999.75 USD
+ar-EG	USD	-99999.75	(؜99,999.75 USD)
+ar-EG	USD	100000	؜100,000.00 USD
+ar-EG	USD	-100000	(؜100,000.00 USD)
+ar-EG	USD	100000.25	؜100,000.25 USD
+ar-EG	USD	-100000.25	(؜100,000.25 USD)
+ar-EG	USD	1234567.75	؜1,234,567.75 USD
+ar-EG	USD	-1234567.75	(؜1,234,567.75 USD)
+ar-EG	USD	999999.75	؜999,999.75 USD
+ar-EG	USD	-999999.75	(؜999,999.75 USD)
+ar-EG	USD	1000000	؜1,000,000.00 USD
+ar-EG	USD	-1000000	(؜1,000,000.00 USD)
+ar-EG	USD	9999999.75	؜9,999,999.75 USD
+ar-EG	USD	-9999999.75	(؜9,999,999.75 USD)
+ar-EG	USD	10000000	؜10,000,000.00 USD
+ar-EG	USD	-10000000	(؜10,000,000.00 USD)
+ar-EG	USD	1234567901.25	؜1,234,567,901.25 USD
+ar-EG	USD	-1234567901.25	(؜1,234,567,901.25 USD)
+ja-JP	number	0	+０
+ja-JP	number	0.25	+０.２５
+ja-JP	number	-0.25	-０.２５
+ja-JP	number	0.5	+０.５
+ja-JP	number	-0.5	-０.５
+ja-JP	number	0.75	+０.７５
+ja-JP	number	-0.75	-０.７５
+ja-JP	number	1	+１
+ja-JP	number	-1	-１
+ja-JP	number	1.75	+１.７５
+ja-JP	number	-1.75	-１.７５
+ja-JP	number	10	+１０
+ja-JP	number	-10	-１０
+ja-JP	number	24.75	+２４.７５
+ja-JP	number	-24.75	-２４.７５
+ja-JP	number	99.75	+９９.７５
+ja-JP	number	-99.75	-９９.７５
+ja-JP	number	100	+１００
+ja-JP	number	-100	-１００
+ja-JP	number	249.75	+２４９.７５
+ja-JP	number	-249.75	-２４９.７５
+ja-JP	number	999.75	+９９９.７５
+ja-JP	number	-999.75	-９９９.７５
+ja-JP	number	1000	+１,０００
+ja-JP	number	-1000	-１,０００
+ja-JP	number	1000.25	+１,０００.２５
+ja-JP	number	-1000.25	-１,０００.２５
+ja-JP	number	1234.5	+１,２３４.５
+ja-JP	number	-1234.5	-１,２３４.５
+ja-JP	number	9999.75	+９,９９９.７５
+ja-JP	number	-9999.75	-９,９９９.７５
+ja-JP	number	10000	+１０,０００
+ja-JP	number	-10000	-１０,０００
+ja-JP	number	99999.75	+９９,９９９.７５
+ja-JP	number	-99999.75	-９９,９９９.７５
+ja-JP	number	100000	+１００,０００
+ja-JP	number	-100000	-１００,０００
+ja-JP	number	100000.25	+１００,０００.２５
+ja-JP	number	-100000.25	-１００,０００.２５
+ja-JP	number	1234567.75	+１,２３４,５６７.７５
+ja-JP	number	-1234567.75	-１,２３４,５６７.７５
+ja-JP	number	999999.75	+９９９,９９９.７５
+ja-JP	number	-999999.75	-９９９,９９９.７５
+ja-JP	number	1000000	+１,０００,０００
+ja-JP	number	-1000000	-１,０００,０００
+ja-JP	number	9999999.75	+９,９９９,９９９.７５
+ja-JP	number	-9999999.75	-９,９９９,９９９.７５
+ja-JP	number	10000000	+１０,０００,０００
+ja-JP	number	-10000000	-１０,０００,０００
+ja-JP	number	1234567901.25	+１,２３４,５６７,９０１.２５
+ja-JP	number	-1234567901.25	-１,２３４,５６７,９０１.２５
+ja-JP	percent	0	０%
+ja-JP	percent	0.25	２５%
+ja-JP	percent	-0.25	-２５%
+ja-JP	percent	0.5	５０%
+ja-JP	percent	-0.5	-５０%
+ja-JP	percent	0.75	７５%
+ja-JP	percent	-0.75	-７５%
+ja-JP	percent	1	１００%
+ja-JP	percent	-1	-１００%
+ja-JP	percent	1.75	１７５%
+ja-JP	percent	-1.75	-１７５%
+ja-JP	percent	10	１,０００%
+ja-JP	percent	-10	-１,０００%
+ja-JP	percent	24.75	２,４７５%
+ja-JP	percent	-24.75	-２,４７５%
+ja-JP	percent	99.75	９,９７５%
+ja-JP	percent	-99.75	-９,９７５%
+ja-JP	percent	100	１０,０００%
+ja-JP	percent	-100	-１０,０００%
+ja-JP	percent	249.75	２４,９７５%
+ja-JP	percent	-249.75	-２４,９７５%
+ja-JP	percent	999.75	９９,９７５%
+ja-JP	percent	-999.75	-９９,９７５%
+ja-JP	percent	1000	１００,０００%
+ja-JP	percent	-1000	-１００,０００%
+ja-JP	percent	1000.25	１００,０２５%
+ja-JP	percent	-1000.25	-１００,０２５%
+ja-JP	percent	1234.5	１２３,４５０%
+ja-JP	percent	-1234.5	-１２３,４５０%
+ja-JP	percent	9999.75	９９９,９７５%
+ja-JP	percent	-9999.75	-９９９,９７５%
+ja-JP	percent	10000	１,０００,０００%
+ja-JP	percent	-10000	-１,０００,０００%
+ja-JP	percent	99999.75	９,９９９,９７５%
+ja-JP	percent	-99999.75	-９,９９９,９７５%
+ja-JP	percent	100000	１０,０００,０００%
+ja-JP	percent	-100000	-１０,０００,０００%
+ja-JP	percent	100000.25	１０,０００,０２５%
+ja-JP	percent	-100000.25	-１０,０００,０２５%
+ja-JP	percent	1234567.75	１２３,４５６,７７５%
+ja-JP	percent	-1234567.75	-１２３,４５６,７７５%
+ja-JP	percent	999999.75	９９,９９９,９７５%
+ja-JP	percent	-999999.75	-９９,９９９,９７５%
+ja-JP	percent	1000000	１００,０００,０００%
+ja-JP	percent	-1000000	-１００,０００,０００%
+ja-JP	percent	9999999.75	９９９,９９９,９７５%
+ja-JP	percent	-9999999.75	-９９９,９９９,９７５%
+ja-JP	percent	10000000	１,０００,０００,０００%
+ja-JP	percent	-10000000	-１,０００,０００,０００%
+ja-JP	percent	1234567901.25	１２３,４５６,７９０,１２５%
+ja-JP	percent	-1234567901.25	-１２３,４５６,７９０,１２５%
+ja-JP	USD	0	USD ０.００
+ja-JP	USD	0.25	USD ０.２５
+ja-JP	USD	-0.25	-USD ０.２５
+ja-JP	USD	0.5	USD ０.５０
+ja-JP	USD	-0.5	-USD ０.５０
+ja-JP	USD	0.75	USD ０.７５
+ja-JP	USD	-0.75	-USD ０.７５
+ja-JP	USD	1	USD １.００
+ja-JP	USD	-1	-USD １.００
+ja-JP	USD	1.75	USD １.７５
+ja-JP	USD	-1.75	-USD １.７５
+ja-JP	USD	10	USD １０.００
+ja-JP	USD	-10	-USD １０.００
+ja-JP	USD	24.75	USD ２４.７５
+ja-JP	USD	-24.75	-USD ２４.７５
+ja-JP	USD	99.75	USD ９９.７５
+ja-JP	USD	-99.75	-USD ９９.７５
+ja-JP	USD	100	USD １００.００
+ja-JP	USD	-100	-USD １００.００
+ja-JP	USD	249.75	USD ２４９.７５
+ja-JP	USD	-249.75	-USD ２４９.７５
+ja-JP	USD	999.75	USD ９９９.７５
+ja-JP	USD	-999.75	-USD ９９９.７５
+ja-JP	USD	1000	USD １,０００.００
+ja-JP	USD	-1000	-USD １,０００.００
+ja-JP	USD	1000.25	USD １,０００.２５
+ja-JP	USD	-1000.25	-USD １,０００.２５
+ja-JP	USD	1234.5	USD １,２３４.５０
+ja-JP	USD	-1234.5	-USD １,２３４.５０
+ja-JP	USD	9999.75	USD ９,９９９.７５
+ja-JP	USD	-9999.75	-USD ９,９９９.７５
+ja-JP	USD	10000	USD １０,０００.００
+ja-JP	USD	-10000	-USD １０,０００.００
+ja-JP	USD	99999.75	USD ９９,９９９.７５
+ja-JP	USD	-99999.75	-USD ９９,９９９.７５
+ja-JP	USD	100000	USD １００,０００.００
+ja-JP	USD	-100000	-USD １００,０００.００
+ja-JP	USD	100000.25	USD １００,０００.２５
+ja-JP	USD	-100000.25	-USD １００,０００.２５
+ja-JP	USD	1234567.75	USD １,２３４,５６７.７５
+ja-JP	USD	-1234567.75	-USD １,２３４,５６７.７５
+ja-JP	USD	999999.75	USD ９９９,９９９.７５
+ja-JP	USD	-999999.75	-USD ９９９,９９９.７５
+ja-JP	USD	1000000	USD １,０００,０００.００
+ja-JP	USD	-1000000	-USD １,０００,０００.００
+ja-JP	USD	9999999.75	USD ９,９９９,９９９.７５
+ja-JP	USD	-9999999.75	-USD ９,９９９,９９９.７５
+ja-JP	USD	10000000	USD １０,０００,０００.００
+ja-JP	USD	-10000000	-USD １０,０００,０００.００
+ja-JP	USD	1234567901.25	USD １,２３４,５６７,９０１.２５
+ja-JP	USD	-1234567901.25	-USD １,２３４,５６７,９０１.２５
+ja-JP	USD	-0.25	(USD ０.２５)
+ja-JP	USD	-0.5	(USD ０.５０)
+ja-JP	USD	-0.75	(USD ０.７５)
+ja-JP	USD	-1	(USD １.００)
+ja-JP	USD	-1.75	(USD １.７５)
+ja-JP	USD	-10	(USD １０.００)
+ja-JP	USD	-24.75	(USD ２４.７５)
+ja-JP	USD	-99.75	(USD ９９.７５)
+ja-JP	USD	-100	(USD １００.００)
+ja-JP	USD	-249.75	(USD ２４９.７５)
+ja-JP	USD	-999.75	(USD ９９９.７５)
+ja-JP	USD	-1000	(USD １,０００.００)
+ja-JP	USD	-1000.25	(USD １,０００.２５)
+ja-JP	USD	-1234.5	(USD １,２３４.５０)
+ja-JP	USD	-9999.75	(USD ９,９９９.７５)
+ja-JP	USD	-10000	(USD １０,０００.００)
+ja-JP	USD	-99999.75	(USD ９９,９９９.７５)
+ja-JP	USD	-100000	(USD １００,０００.００)
+ja-JP	USD	-100000.25	(USD １００,０００.２５)
+ja-JP	USD	-1234567.75	(USD １,２３４,５６７.７５)
+ja-JP	USD	-999999.75	(USD ９９９,９９９.７５)
+ja-JP	USD	-1000000	(USD １,０００,０００.００)
+ja-JP	USD	-9999999.75	(USD ９,９９９,９９９.７５)
+ja-JP	USD	-10000000	(USD １０,０００,０００.００)
+ja-JP	USD	-1234567901.25	(USD １,２３４,５６７,９０１.２５)

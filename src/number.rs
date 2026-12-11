@@ -41,22 +41,35 @@ fn integer_part(input: &str, profile: Profile) -> Result<String, ParseError> {
             Err(ParseError::InvalidSyntax)
         };
     }
-    let mut groups = input.rsplit(profile.group).peekable();
-    let first = groups.next().ok_or(ParseError::InvalidSyntax)?;
-    if !ascii_digits(first) || first.len() != profile.primary {
-        return Err(ParseError::InvalidSyntax);
-    }
-    while let Some(group) = groups.next() {
-        let valid_length = if groups.peek().is_some() {
-            group.len() == profile.secondary
-        } else {
-            group.len() <= profile.secondary
+    let valid_grouping = |primary: usize, secondary: usize| {
+        let mut groups = input.rsplit(profile.group).peekable();
+        let Some(first) = groups.next() else {
+            return false;
         };
-        if !ascii_digits(group) || !valid_length {
-            return Err(ParseError::InvalidSyntax);
+        if !ascii_digits(first) || first.len() != primary {
+            return false;
         }
+        while let Some(group) = groups.next() {
+            let valid_length = if groups.peek().is_some() {
+                group.len() == secondary
+            } else {
+                group.len() <= secondary
+            };
+            if !ascii_digits(group) || !valid_length {
+                return false;
+            }
+        }
+        true
+    };
+    if valid_grouping(profile.primary, profile.secondary)
+        || profile
+            .alternate_money_grouping
+            .is_some_and(|(primary, secondary)| valid_grouping(primary, secondary))
+    {
+        Ok(input.replace(profile.group, ""))
+    } else {
+        Err(ParseError::InvalidSyntax)
     }
-    Ok(input.replace(profile.group, ""))
 }
 
 pub(crate) fn parse_decimal(
