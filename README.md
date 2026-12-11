@@ -4,7 +4,7 @@ Exact, locale-aware parsing of human-written numbers, with explicit ambiguity in
 
 NumResolve is a Rust library for validating numeric input in applications, imports, and data pipelines. It is deterministic, uses exact decimals, and requires no network access at runtime.
 
-> Pre-release: the Rust and Python packages are not yet published.
+> Pre-release: the Rust, Python and npm packages are not yet published.
 
 ## Quick start
 
@@ -41,6 +41,30 @@ assert outcome.is_ambiguous
 ```
 
 `parse_unique` raises `AmbiguousError` with every candidate if resolution is not unique. `ParseError.code` identifies parsing and option errors.
+
+## JavaScript and TypeScript
+
+The ESM package uses the same Rust core through WebAssembly. It has no runtime npm dependencies and returns exact decimal strings instead of JavaScript numbers. Node.js 22+ initializes automatically.
+
+```typescript
+import { parse, parseUnique } from "numresolve";
+
+const value = parseUnique("1억 2,500만 원", { locale: "ko-KR" });
+// value.value === "125000000", value.currency === "KRW"
+const outcome = parse("1,234");
+// outcome.isAmbiguous === true
+```
+
+In a browser, initialize the bundled WASM before parsing:
+
+```typescript
+import { init, parseUnique } from "numresolve/browser";
+
+await init();
+const value = parseUnique("3.5만원", { locale: "ko-KR" });
+```
+
+`parseUnique` throws `AmbiguousError` with all candidates when resolution is not unique. `ParseError.code` identifies invalid input and unsupported configuration. See [contributing](https://github.com/baba9811/numresolve/blob/main/CONTRIBUTING.md) for a local npm build.
 
 ## Supported input
 

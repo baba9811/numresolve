@@ -1,0 +1,24 @@
+[package]
+name = "numresolve-wasm"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+description = "WebAssembly adapter for NumResolve."
+repository = "https://github.com/baba9811/numresolve"
+license = "(MIT OR Apache-2.0) AND Unicode-3.0"
+
+[lib]
+name = "numresolve_wasm"
+crate-type = ["cdylib"]
+
+[dependencies]
+numresolve = { path = "../..", version = "0.1.0" }
+wasm-bindgen = "=0.2.130"
+js-sys = { version = "=0.3.107", default-features = false, features = ["std"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[workspace]
+members = ["."]

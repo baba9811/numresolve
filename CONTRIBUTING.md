@@ -48,3 +48,21 @@ python -m unittest discover -s bindings/python/tests
 ```
 
 For adapter changes, also run Rust formatting and Clippy against the binding manifest, Ruff and mypy against the Python package, and the dependency policy for both Cargo manifests. CI builds native wheels, tests multiple CPython versions and rebuilds the source distribution. Keep the Python adapter free of numeric interpretation logic.
+
+
+## JavaScript adapter
+
+Use Node.js 22 or newer, a Rust toolchain with the WASM target, and the wasm-bindgen CLI matching the adapter's pinned crate version.
+
+```sh
+rustup target add wasm32-unknown-unknown
+cargo install wasm-bindgen-cli --version 0.2.130 --locked
+cd bindings/javascript
+npm ci --ignore-scripts
+npm run build
+npm run typecheck
+npm run format:check
+npm run test:package
+```
+
+The package test installs the npm tarball into a temporary consumer and checks its TypeScript declarations, project licenses, public API, and actual browser execution. Set `CHROME_BIN` if Chrome or Chromium is not in a standard location. Generated bindings and packages must not be committed.
