@@ -47,6 +47,15 @@ impl FromStr for CurrencyCode {
 }
 
 fn match_marker(input: &str, prefix: bool) -> Option<(&str, Vec<CurrencyCode>)> {
+    let boundary = if prefix {
+        input.as_bytes().first()
+    } else {
+        input.as_bytes().last()
+    }?;
+    // Generated markers cannot start or end in a digit.
+    if boundary.is_ascii_digit() {
+        return None;
+    }
     let slice = |marker: &str| {
         if prefix {
             input.strip_prefix(marker)
@@ -66,8 +75,7 @@ fn match_marker(input: &str, prefix: bool) -> Option<(&str, Vec<CurrencyCode>)> 
     });
     let symbol = data::SYMBOLS
         .iter()
-        .filter_map(|(symbol, codes)| slice(symbol).map(|rest| (*symbol, rest, *codes)))
-        .max_by_key(|(symbol, _, _)| symbol.len());
+        .find_map(|(symbol, codes)| slice(symbol).map(|rest| (*symbol, rest, *codes)));
     if let Some((code, parsed)) = explicit {
         if symbol.is_none_or(|(symbol, _, _)| code.len() >= symbol.len()) {
             return slice(code).map(|rest| (trim(rest), vec![parsed]));

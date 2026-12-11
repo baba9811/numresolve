@@ -9,21 +9,18 @@ NumResolve is a Rust library for validating numeric input in applications, impor
 ## Quick start
 
 ```rust
-use numresolve::{Locale, NumberKind, ParseOutcome, Parser};
+use numresolve::{Locale, NumberKind, Parser};
 
-let result = Parser::new()
+let value = Parser::new()
     .with_locale(Locale::KoKr)
-    .parse("1억 2,500만 원")
+    .parse_unique("1억 2,500만 원")
     .unwrap();
 
-let ParseOutcome::Resolved(value) = result else {
-    panic!("ambiguous input");
-};
 assert_eq!(value.value().as_str(), "125000000");
 assert_eq!(value.kind(), NumberKind::Money("KRW".parse().unwrap()));
 ```
 
-Without a locale, `1,234` returns two interpretations: `1234` and `1.234`. A currency symbol such as `$` can also produce multiple currency candidates. Specify a locale and an expected currency when that context is known.
+Use `parse_unique` when exactly one interpretation is required; ambiguity is a typed error containing every candidate. Use `parse` to inspect the candidate set directly. Without a locale, `1,234` can mean `1234` or `1.234`. A currency symbol such as `$` can also produce multiple currencies. Specify a locale and an expected currency when known; a currency preference does not turn an unmarked number into money.
 
 ## Supported input
 
@@ -40,7 +37,7 @@ Without a locale, `1,234` returns two interpretations: `1234` and `1.234`. A cur
 
 The initial locale set is en-US, en-GB, de-DE, fr-FR, ko-KR, ja-JP, zh-CN, zh-TW, en-IN, hi-IN, ar-EG, and pt-BR. Numeric profiles and currency data are derived from Unicode CLDR 49.0.0. Supported digit systems include Latin, fullwidth Latin, Arabic-Indic, and Devanagari in their applicable profiles.
 
-Parsing consumes the whole input. Unsupported syntax, mixed digit systems, conflicting currencies, and malformed grouping return errors. Magnitude aliases are curated, not exhaustive. East Asian additive expressions require explicit coefficients and descending units; scientific notation is separate from magnitude suffixes. Currency grouping also accepts the documented CLDR accounting pattern. Arabic directional marks are recognized only at supported affix positions, never removed from numeric tokens. Currency codes use the pinned tender-currency table, while symbol coverage is intentionally limited. Locale alone does not choose a currency. Exact output removes insignificant trailing zeros and normalizes negative zero.
+Parsing consumes the whole input. Unsupported syntax, mixed digit systems, conflicting currencies, and malformed grouping return errors. Magnitude aliases are curated, not exhaustive. East Asian additive expressions require explicit coefficients and descending units; scientific notation is separate from magnitude suffixes. Currency grouping also accepts the documented CLDR accounting pattern. Arabic directional marks are recognized only at supported affix positions, never removed from numeric tokens. Currency codes use the pinned tender-currency table. Curated symbols are checked against all CLDR currency locales, independently of numeric locale support; they are not an exhaustive currency vocabulary. Locale alone does not choose a currency. Exact output removes insignificant trailing zeros and normalizes negative zero.
 
 Limits: 4,096 input bytes, 256 input digits, absolute scientific exponent 256, 512 output digits, and 128 distinct interpretations. The parser does not extract numbers from prose, convert currencies, or evaluate arithmetic expressions.
 

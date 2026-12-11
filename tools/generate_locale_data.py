@@ -14,7 +14,9 @@ LOCALES = [
 SYSTEMS = {"latn": "Latin", "arab": "Arabic", "deva": "Devanagari"}
 SYMBOLS = ["$", "¥", "￥", "₩", "￦", "€", "₹", "£", "R$", "US$", "CA$",
            "A$", "AU$", "NZ$", "SG$", "HK$", "CN¥", "JP¥", "NT$", "$US",
-           "$CA", "$AU", "$NZ", "$SG", "E£", "£E", "원", "円", "元"]
+           "$CA", "$AU", "$NZ", "$SG", "E£", "£E", "원", "円", "元",
+           "฿", "₽", "₺", "₫", "₦", "₪", "₱", "₴", "₮", "₸",
+           "₡", "₲", "₵", "₼", "₾", "৳", "₭", "₨"]
 # These aliases supplement the CLDR display data; they are not locale defaults.
 EXTRA = {
     "원": ["KRW"], "円": ["JPY"], "元": ["CNY"], "NT$": ["TWD"],
@@ -79,7 +81,9 @@ def generate(packages, root):
                 money_primary, money_secondary = alternative.pop()
                 profile += f".with_money_grouping({money_primary}, {money_secondary})"
             profiles.append(profile + ",")
-        currencies = load(folder / "currencies.json")["main"][locale]["numbers"]["currencies"]
+    # Currency interpretation is independent of the supported numeric locales.
+    for source in sorted((numbers / "main").glob("*/currencies.json")):
+        currencies = load(source)["main"][source.parent.name]["numbers"]["currencies"]
         for code, info in currencies.items():
             if code not in codes:
                 continue
@@ -94,7 +98,10 @@ def generate(packages, root):
     currency_output = header + "pub(super) const CODES: &[&str] = &[\n"
     currency_output += "".join(f"    {rust_string(code)},\n" for code in codes) + "];\n\n"
     currency_output += "pub(super) const SYMBOLS: &[(&str, &[&str])] = &[\n"
-    for symbol, values in sorted(aliases.items(), key=lambda x: (-len(x[0]), x[0])):
+    # Longest-first ordering and non-digit boundaries allow early exits in the parser.
+    for symbol, values in sorted(aliases.items(), key=lambda x: (-len(x[0].encode("utf-8")), x[0])):
+        if symbol[0].isdigit() or symbol[-1].isdigit():
+            raise ValueError(f"Currency marker has a digit boundary: {symbol}")
         values = sorted(values.intersection(codes))
         if values:
             currency_output += f"    ({rust_string(symbol)}, &[{', '.join(map(rust_string, values))}]),\n"

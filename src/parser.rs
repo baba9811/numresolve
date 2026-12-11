@@ -1,52 +1,9 @@
 use crate::{
-    CurrencyCode, Decimal, Locale, ParseError, currency, limits, locale, magnitude,
+    Candidate, CurrencyCode, Decimal, Locale, NumberKind, ParseError, ParseOutcome, ResolveError,
+    currency, limits, locale, magnitude,
     syntax::{directional, normalize, take_sign, trim},
 };
 use bigdecimal::BigDecimal;
-
-/// The semantic kind of a parsed numeric value.
-#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
-#[non_exhaustive]
-pub enum NumberKind {
-    /// A plain number.
-    Number,
-    /// A percentage expressed as an exact ratio, e.g. 12.5% becomes 0.125.
-    Percent,
-    /// A monetary amount expressed in the named currency's major units.
-    Money(CurrencyCode),
-}
-
-/// One distinct interpretation and the locales that permit it.
-#[derive(Clone, Debug, Eq, PartialEq)]
-pub struct Candidate {
-    value: Decimal,
-    kind: NumberKind,
-    locales: Vec<Locale>,
-}
-
-impl Candidate {
-    /// The exact canonical decimal value.
-    pub fn value(&self) -> &Decimal {
-        &self.value
-    }
-    /// The interpretation's semantic kind.
-    pub fn kind(&self) -> NumberKind {
-        self.kind
-    }
-    /// The supported locales consistent with this interpretation.
-    pub fn locales(&self) -> &[Locale] {
-        &self.locales
-    }
-}
-
-/// The result of a successful full-input parse.
-#[derive(Clone, Debug, Eq, PartialEq)]
-pub enum ParseOutcome {
-    /// All matching interpretations agree on the value and kind.
-    Resolved(Candidate),
-    /// Multiple distinct values or currency codes remain possible.
-    Ambiguous(Vec<Candidate>),
-}
 
 /// An immutable parsing policy. The default searches every supported locale.
 #[derive(Clone, Copy, Debug, Default)]
@@ -78,6 +35,20 @@ impl Parser {
     pub const fn with_currency(mut self, currency: CurrencyCode) -> Self {
         self.currency = Some(currency);
         self
+    }
+
+    /// Parse a complete input and require exactly one interpretation.
+    ///
+    /// Use this when the caller cannot safely consume ambiguous results.
+    /// The error retains all candidates rather than selecting one silently.
+    ///
+    /// # Errors
+    /// Returns a parsing error or all remaining ambiguous interpretations.
+    pub fn parse_unique(&self, input: &str) -> Result<Candidate, ResolveError> {
+        match self.parse(input)? {
+            ParseOutcome::Resolved(candidate) => Ok(candidate),
+            ParseOutcome::Ambiguous(candidates) => Err(ResolveError::Ambiguous(candidates)),
+        }
     }
 
     /// Interpret a complete numeric input, preserving ambiguity.

@@ -7,6 +7,7 @@ mod limits;
 mod locale;
 mod magnitude;
 mod number;
+mod outcome;
 mod parser;
 mod syntax;
 
@@ -14,4 +15,5 @@ pub use currency::{CurrencyCode, UnsupportedCurrency};
 pub use error::ParseError;
 pub use locale::{Locale, UnsupportedLocale};
 pub use number::Decimal;
-pub use parser::{Candidate, NumberKind, ParseOutcome, Parser};
+pub use outcome::{Candidate, NumberKind, ParseOutcome, ResolveError};
+pub use parser::Parser;
