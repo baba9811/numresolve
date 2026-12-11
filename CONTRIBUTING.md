@@ -12,7 +12,7 @@ RUSTDOCFLAGS="-D warnings" cargo doc --locked --no-deps --all-features
 cargo deny check
 ```
 
-Add a failing regression or contract test before changing parsing behavior. Preserve exact decimal values, explicit ambiguity, and full-input validation. Do not change generated data by hand.
+Pull requests also check public API compatibility against their base commit. Add a failing regression or contract test before changing parsing behavior. Preserve exact decimal values, explicit ambiguity, and full-input validation. Do not change generated data by hand.
 
 ## Locale data
 

@@ -9,6 +9,8 @@ NumResolve aims to provide safe, exact numeric interpretation across languages, 
 - [x] Reproducible locale data, regression tests, property tests, and benchmarks.
 - [x] Cross-platform CI and initial fuzz smoke test.
 - [x] Independent formatter conformance corpus.
+- [x] Strict unique-resolution API and expanded currency symbol coverage.
+- [x] Adversarial input and resource-boundary regression tests.
 - [ ] Sustained fuzzing and independently reviewed adversarial cases.
 - [ ] Qualify the first crate release.
 

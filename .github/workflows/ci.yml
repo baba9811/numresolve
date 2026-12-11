@@ -43,6 +43,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
       - run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
       - run: cargo +stable fmt --all -- --check
@@ -53,6 +54,23 @@ jobs:
       - run: cargo +stable package --locked
       - run: cargo +stable fmt --manifest-path fuzz/Cargo.toml -- --check
       - run: cargo +stable check --locked --manifest-path fuzz/Cargo.toml
+
+      - name: Public API compatibility
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REV: ${{ github.event.pull_request.base.sha }}
+        run: |
+          tool_dir=$(mktemp -d)
+          trap 'rm -rf "$tool_dir"' EXIT
+          archive="$tool_dir/cargo-semver-checks.tar.gz"
+          curl --fail --location --silent --show-error --retry 3 \
+            https://github.com/obi1kenobi/cargo-semver-checks/releases/download/v0.52.0/cargo-semver-checks-x86_64-unknown-linux-gnu.tar.gz \
+            -o "$archive"
+          printf '3240d156a489369b42e17dddced9cb4bb3e976dc4a84ab1d93e46e47115e0e4b  %s\n' "$archive" | sha256sum -c
+          tar -xzf "$archive" -C "$tool_dir"
+          binary=$(find "$tool_dir" -type f -name cargo-semver-checks -print -quit)
+          test -n "$binary"
+          PATH="$(dirname "$binary"):$PATH" cargo +stable semver-checks check-release --baseline-rev "$BASE_REV"
 
   wasm:
     name: WebAssembly core
