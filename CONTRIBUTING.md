@@ -66,3 +66,19 @@ npm run test:package
 ```
 
 The package test installs the npm tarball into a temporary consumer and checks its TypeScript declarations, project licenses, public API, and actual browser execution. Set `CHROME_BIN` if Chrome or Chromium is not in a standard location. Generated bindings and packages must not be committed.
+
+
+## Release candidates
+
+Release builds use Rust 1.97.1, whose standard-library copyright notice is bundled with binary distributions. If redistributing builds made with another toolchain, include the corresponding toolchain notice. Regenerate dependency notices whenever a binding lockfile changes:
+
+```sh
+cargo fetch --locked --manifest-path bindings/python/Cargo.toml
+cargo fetch --locked --manifest-path bindings/javascript/Cargo.toml
+python3 tools/generate_notices.py
+python3 tools/verify_release.py
+```
+
+CI builds and tests the Core crate, three native wheels, the Python source distribution and the npm tarball. It verifies their metadata and bundled notices, then uploads a version-consistent candidate bundle with SHA-256 checksums. The CI workflow can be dispatched manually for a release rehearsal; use the sustained option in the Fuzz workflow for a ten-minute run. These workflows never publish packages or tags.
+
+Publishing is a separate, authorized step. Configure registry trusted publishers and restricted publishing environments before enabling publication.

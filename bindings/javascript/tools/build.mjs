@@ -45,3 +45,8 @@ for (const name of [
 ]) {
   copyFileSync(join(root, name), join(adapter, name));
 }
+
+copyFileSync(
+  join(root, "licenses/RUST-STDLIB.html"),
+  join(generated, "RUST-STDLIB.html"),
+);

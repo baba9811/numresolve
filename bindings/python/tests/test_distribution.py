@@ -31,3 +31,20 @@ class DistributionTests(unittest.TestCase):
                 installed.locate_file(files[path]).read_bytes(),
                 (ROOT / name).read_bytes(),
             )
+
+    def test_bundled_dependency_notices(self) -> None:
+        installed = distribution("numresolve")
+        files = {file.as_posix(): file for file in installed.files or ()}
+        for relative in (
+            "bindings/python/THIRD-PARTY-NOTICES.txt",
+            "licenses/RUST-STDLIB.html",
+        ):
+            path = next(
+                (file for file in files if file.endswith("/licenses/" + relative)), None
+            )
+            self.assertIsNotNone(path, relative)
+            assert path is not None
+            self.assertEqual(
+                installed.locate_file(files[path]).read_bytes(),
+                (ROOT / relative).read_bytes(),
+            )

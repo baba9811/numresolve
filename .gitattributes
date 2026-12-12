@@ -1,0 +1,4 @@
+# Preserve distribution license bytes consistently across platforms.
+LICENSE-* text eol=lf
+bindings/*/THIRD-PARTY-NOTICES.txt text eol=lf whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
+licenses/RUST-STDLIB.html -text whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab

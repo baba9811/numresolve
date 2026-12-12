@@ -1,0 +1,324 @@
+#!/usr/bin/env python3
+"""Validate release versions, archive contents, and checksums without publishing."""
+
+import argparse
+import hashlib
+import json
+import re
+import tarfile
+import tomllib
+import zipfile
+from email.parser import BytesParser
+from pathlib import Path, PurePosixPath
+
+ROOT = Path(__file__).resolve().parents[1]
+RELEASE_RUST = "1.97.1"
+RUST_NOTICE_SHA256 = "0a65bb747c49c7bb816cbc7188319bd6e4e8d08091c1190b8a3c0971c47968ed"
+LICENSES = ("LICENSE-MIT", "LICENSE-APACHE", "LICENSE-UNICODE")
+ADAPTERS = ("python", "javascript")
+
+
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise ValueError(message)
+
+
+def verify_versions(root: Path = ROOT) -> str:
+    cargo = tomllib.loads((root / "Cargo.toml").read_text(encoding="utf-8"))
+    version = cargo["package"]["version"]
+    require(
+        bool(re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version)),
+        "Expected a stable release version",
+    )
+    for name in ADAPTERS:
+        adapter = root / "bindings" / name
+        manifest = tomllib.loads((adapter / "Cargo.toml").read_text(encoding="utf-8"))
+        require(
+            manifest["package"]["version"] == version,
+            f"{name} version differs from Core",
+        )
+        require(
+            manifest["dependencies"]["numresolve"]["version"] == version,
+            f"{name} Core constraint differs",
+        )
+        lock = tomllib.loads((adapter / "Cargo.lock").read_text(encoding="utf-8"))
+        for package in (manifest["package"]["name"], "numresolve"):
+            require(
+                any(
+                    p["name"] == package
+                    and p["version"] == version
+                    and "source" not in p
+                    for p in lock["package"]
+                ),
+                f"{name} lockfile differs for {package}",
+            )
+    lock = tomllib.loads((root / "Cargo.lock").read_text(encoding="utf-8"))
+    require(
+        any(
+            p["name"] == "numresolve" and p["version"] == version and "source" not in p
+            for p in lock["package"]
+        ),
+        "Core lockfile differs",
+    )
+    python = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))[
+        "project"
+    ]
+    require(
+        python["name"] == "numresolve" and python["version"] == version,
+        "Python distribution version differs",
+    )
+    js = root / "bindings/javascript"
+    package = json.loads((js / "package.json").read_text(encoding="utf-8"))
+    require(
+        package["name"] == "numresolve" and package["version"] == version,
+        "npm distribution version differs",
+    )
+    lock = json.loads((js / "package-lock.json").read_text(encoding="utf-8"))
+    require(
+        lock["version"] == version and lock["packages"][""]["version"] == version,
+        "npm lockfile version differs",
+    )
+    require(
+        hashlib.sha256((root / "licenses/RUST-STDLIB.html").read_bytes()).hexdigest()
+        == RUST_NOTICE_SHA256,
+        "Rust standard library notice differs",
+    )
+    return version
+
+
+def validate_path(name: str) -> None:
+    p = PurePosixPath(name)
+    require(
+        not p.is_absolute() and ".." not in p.parts and "\\" not in name,
+        f"Unsafe archive path: {name}",
+    )
+    require(
+        not (
+            set(p.parts)
+            & {
+                ".git",
+                ".superpowers",
+                "superpowers",
+                "node_modules",
+                "target",
+                "__pycache__",
+                ".DS_Store",
+            }
+        ),
+        f"Private or build path: {name}",
+    )
+
+
+def read_archive(path: Path) -> dict[str, bytes]:
+    entries: dict[str, bytes] = {}
+    if path.suffix == ".whl":
+        with zipfile.ZipFile(path) as archive:
+            for entry in archive.infolist():
+                validate_path(entry.filename)
+                if entry.is_dir():
+                    continue
+                require(
+                    entry.filename not in entries,
+                    f"Duplicate archive entry: {entry.filename}",
+                )
+                entries[entry.filename] = archive.read(entry)
+    else:
+        with tarfile.open(path, "r:gz") as archive:
+            for entry in archive.getmembers():
+                validate_path(entry.name)
+                if entry.isdir():
+                    continue
+                require(
+                    entry.isfile(), f"Unexpected non-file archive entry: {entry.name}"
+                )
+                require(
+                    entry.name not in entries, f"Duplicate archive entry: {entry.name}"
+                )
+                file = archive.extractfile(entry)
+                require(file is not None, f"Unreadable archive entry: {entry.name}")
+                entries[entry.name] = file.read()
+    return entries
+
+
+def same(entries: dict[str, bytes], key: str, source: Path) -> None:
+    require(key in entries, f"Missing {key}")
+    require(entries[key] == source.read_bytes(), f"Contents differ: {key}")
+
+
+def verify_archive(path: Path, version: str, root: Path = ROOT) -> str:
+    entries = read_archive(path)
+    base = f"numresolve-{version}"
+    if path.name == f"{base}.crate":
+        manifest = tomllib.loads(entries[f"{base}/Cargo.toml"].decode())
+        require(
+            manifest["package"]["name"] == "numresolve"
+            and manifest["package"]["version"] == version,
+            "Core archive metadata differs",
+        )
+        require(f"{base}/src/lib.rs" in entries, "Missing Core library")
+        require(
+            not any(name.startswith(f"{base}/bindings/") for name in entries),
+            "Core archive contains bindings",
+        )
+        for license in LICENSES:
+            same(entries, f"{base}/{license}", root / license)
+        return "crate"
+
+    if path.name == f"{base}.tar.gz":
+        project = tomllib.loads(entries[f"{base}/pyproject.toml"].decode())["project"]
+        require(
+            project["name"] == "numresolve" and project["version"] == version,
+            "sdist metadata differs",
+        )
+        for name in (
+            "src/lib.rs",
+            "bindings/python/src/lib.rs",
+            "bindings/python/Cargo.lock",
+        ):
+            require(
+                f"{base}/{name}" in entries,
+                f"Missing source distribution member: {name}",
+            )
+        for name in (
+            *LICENSES,
+            "bindings/python/THIRD-PARTY-NOTICES.txt",
+            "licenses/RUST-STDLIB.html",
+        ):
+            same(entries, f"{base}/{name}", root / name)
+        return "sdist"
+
+    if path.name.endswith(".whl"):
+        require(
+            path.name.startswith(f"{base}-cp311-abi3-"),
+            f"Unexpected wheel name or ABI: {path.name}",
+        )
+        info = f"{base}.dist-info"
+        metadata = BytesParser().parsebytes(entries[f"{info}/METADATA"])
+        wheel = BytesParser().parsebytes(entries[f"{info}/WHEEL"])
+        require(
+            metadata["Name"] == "numresolve" and metadata["Version"] == version,
+            "Wheel metadata differs",
+        )
+        require(
+            metadata["Requires-Python"] == ">=3.11"
+            and not metadata.get_all("Requires-Dist"),
+            "Wheel dependency or Python requirement differs",
+        )
+        require(
+            all(tag.startswith("cp311-abi3-") for tag in wheel.get_all("Tag", []))
+            and bool(wheel.get_all("Tag")),
+            "Unexpected wheel ABI",
+        )
+        for name in (
+            *LICENSES,
+            "bindings/python/THIRD-PARTY-NOTICES.txt",
+            "licenses/RUST-STDLIB.html",
+        ):
+            same(entries, f"{info}/licenses/{name}", root / name)
+        for name in (
+            "numresolve/__init__.py",
+            "numresolve/py.typed",
+            "numresolve/_native.pyi",
+        ):
+            require(name in entries, f"Missing wheel member: {name}")
+        require(
+            any(
+                name.startswith("numresolve/_native.")
+                and name.endswith((".so", ".pyd"))
+                for name in entries
+            ),
+            "Missing native extension",
+        )
+        platform = path.name.removesuffix(".whl").split("-")[-1]
+        for prefix in ("manylinux", "macosx", "win"):
+            if platform.startswith(prefix):
+                return f"wheel-{prefix}"
+        raise ValueError(f"Unexpected wheel platform: {platform}")
+
+    if path.name == f"{base}.tgz":
+        package = json.loads(entries["package/package.json"])
+        require(
+            package["name"] == "numresolve" and package["version"] == version,
+            "npm archive metadata differs",
+        )
+        require(
+            not package.get("dependencies") and not package.get("optionalDependencies"),
+            "Unexpected npm runtime dependencies",
+        )
+        for name in LICENSES:
+            same(entries, f"package/{name}", root / name)
+        same(
+            entries,
+            "package/THIRD-PARTY-NOTICES.txt",
+            root / "bindings/javascript/THIRD-PARTY-NOTICES.txt",
+        )
+        same(
+            entries,
+            "package/generated/RUST-STDLIB.html",
+            root / "licenses/RUST-STDLIB.html",
+        )
+        for name in (
+            "dist/node.js",
+            "dist/node.d.ts",
+            "dist/browser.js",
+            "dist/browser.d.ts",
+            "generated/core.js",
+            "generated/core_bg.wasm",
+        ):
+            require(f"package/{name}" in entries, f"Missing npm archive member: {name}")
+        require(
+            entries["package/generated/core_bg.wasm"].startswith(b"\0asm"),
+            "Invalid WASM header",
+        )
+        return "npm"
+
+    raise ValueError(f"Unexpected artifact: {path.name}")
+
+
+def verify_artifacts(
+    directory: Path, version: str, local: bool, root: Path = ROOT
+) -> None:
+    required = {"crate", "sdist", "npm", "wheel-macosx", "wheel-manylinux", "wheel-win"}
+    if local:
+        required = {"crate", "sdist", "npm", "wheel-macosx"}
+    found = set()
+    checksums = []
+    for path in sorted(directory.rglob("*")):
+        if not path.is_file() or path.name == "SHA256SUMS":
+            continue
+        kind = verify_archive(path, version, root)
+        require(kind not in found, f"Duplicate artifact kind: {kind}")
+        found.add(kind)
+        relative = path.relative_to(directory).as_posix()
+        checksums.append(f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {relative}")
+        print(f"{kind}: {relative} ({path.stat().st_size:,} bytes)")
+    require(
+        found == required,
+        f"Artifact set differs: missing {sorted(required - found)}, extra {sorted(found - required)}",
+    )
+    (directory / "SHA256SUMS").write_text("\n".join(checksums) + "\n", encoding="utf-8")
+    print(f"Verified {len(found)} artifacts for {version}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--artifacts", type=Path)
+    parser.add_argument(
+        "--local", action="store_true", help="Check the local macOS-only wheel set"
+    )
+    parser.add_argument(
+        "--rust", action="store_true", help="Print the pinned release toolchain"
+    )
+    args = parser.parse_args()
+    if args.rust:
+        print(RELEASE_RUST)
+        return
+    version = verify_versions()
+    if args.artifacts:
+        verify_artifacts(args.artifacts, version, args.local)
+    else:
+        print(f"All package versions agree: {version}; release Rust: {RELEASE_RUST}")
+
+
+if __name__ == "__main__":
+    main()
