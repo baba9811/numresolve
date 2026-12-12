@@ -36,6 +36,8 @@
     "generated/*.js",
     "generated/*.d.ts",
     "generated/*.wasm",
+    "generated/RUST-STDLIB.html",
+    "THIRD-PARTY-NOTICES.txt",
     "LICENSE-*",
     "README.md"
   ],

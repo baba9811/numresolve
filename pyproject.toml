@@ -9,7 +9,11 @@ description = "Exact, locale-aware numeric parsing with explicit ambiguity."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "(MIT OR Apache-2.0) AND Unicode-3.0"
-license-files = ["LICENSE-*"]
+license-files = [
+    "LICENSE-*",
+    "bindings/python/THIRD-PARTY-NOTICES.txt",
+    "licenses/RUST-STDLIB.html",
+]
 keywords = ["decimal", "locale", "parsing", "currency", "i18n"]
 classifiers = [
     "Programming Language :: Rust",
