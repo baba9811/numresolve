@@ -17,8 +17,10 @@ NumResolve aims to provide safe, exact numeric interpretation across languages, 
 ## Next
 
 - [x] Typed Python API, native wheel and source distribution.
-- [ ] Qualify cross-platform Python distribution, bundled dependency notices, and publishing.
-- JavaScript/TypeScript bindings and browser WebAssembly.
+- [x] Cross-platform Python wheel and source distribution checks.
+- [ ] Qualify bundled dependency notices and Python publishing.
+- [x] Typed JavaScript API, npm tarball and browser WebAssembly.
+- [ ] Qualify bundled dependency notices and npm publishing.
 - Broader locale and currency coverage driven by real use cases.
 - Richer diagnostics and measured performance improvements.
 

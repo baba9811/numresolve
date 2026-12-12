@@ -13,6 +13,7 @@ mod syntax;
 
 pub use currency::{CurrencyCode, UnsupportedCurrency};
 pub use error::ParseError;
+pub use limits::MAX_INPUT_BYTES;
 pub use locale::{Locale, UnsupportedLocale};
 pub use number::Decimal;
 pub use outcome::{Candidate, NumberKind, ParseOutcome, ResolveError};

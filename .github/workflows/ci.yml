@@ -94,6 +94,7 @@ jobs:
       - run: cargo install cargo-deny --version 0.20.2 --locked
       - run: cargo deny check
       - run: cargo deny --manifest-path bindings/python/Cargo.toml check
+      - run: cargo deny --manifest-path bindings/javascript/Cargo.toml check
 
   coverage:
     name: Line coverage
@@ -194,10 +195,55 @@ jobs:
           python -m pip install --no-deps dist/from-sdist/*.whl
           python -m unittest discover -s bindings/python/tests
 
+  javascript-wasm:
+    name: JavaScript and WASM (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["22", "26"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy --target wasm32-unknown-unknown
+      - run: cargo +stable fmt --manifest-path bindings/javascript/Cargo.toml -- --check
+      - run: cargo +stable clippy --locked --manifest-path bindings/javascript/Cargo.toml --target wasm32-unknown-unknown --all-targets -- -D warnings
+      - name: Adapter MSRV
+        if: matrix.node == '22'
+        run: |
+          rustup toolchain install 1.85.0 --profile minimal --target wasm32-unknown-unknown
+          cargo +1.85.0 check --locked --manifest-path bindings/javascript/Cargo.toml --target wasm32-unknown-unknown
+      - name: Install matching wasm-bindgen CLI
+        run: |
+          tool_dir=$(mktemp -d)
+          archive="$tool_dir/wasm-bindgen.tar.gz"
+          curl --fail --location --silent --show-error --retry 3 \
+            https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.130/wasm-bindgen-0.2.130-x86_64-unknown-linux-musl.tar.gz \
+            -o "$archive"
+          printf '9687f3bb551b9f66f37ed32a40d7913a00f7962db653054e56857bc306c3227f  %s\n' "$archive" | sha256sum -c
+          tar -xzf "$archive" -C "$tool_dir"
+          binary=$(find "$tool_dir" -type f -name wasm-bindgen -print -quit)
+          test -n "$binary"
+          dirname "$binary" >> "$GITHUB_PATH"
+      - name: Build and verify installed package
+        working-directory: bindings/javascript
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm audit --audit-level=high
+          npm run build
+          npm run format:check
+          npm run typecheck
+          npm run test:package
+
   gate:
     name: Quality gate
     if: always()
-    needs: [test, quality, wasm, dependencies, coverage, data, python-wheel, python-source]
+    needs: [test, quality, wasm, dependencies, coverage, data, python-wheel, python-source, javascript-wasm]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
