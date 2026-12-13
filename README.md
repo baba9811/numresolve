@@ -87,7 +87,7 @@ Limits: 4,096 input bytes, 256 input digits, absolute scientific exponent 256, 5
 
 ## Development
 
-Run `cargo test --locked` and `cargo doc --no-deps`. See [contributing](https://github.com/baba9811/numresolve/blob/main/CONTRIBUTING.md) and the [roadmap](https://github.com/baba9811/numresolve/blob/main/ROADMAP.md).
+Run `cargo test --locked` and `cargo doc --no-deps`. See [contributing](https://github.com/baba9811/numresolve/blob/main/CONTRIBUTING.md), the [roadmap](https://github.com/baba9811/numresolve/blob/main/ROADMAP.md), and [changes](https://github.com/baba9811/numresolve/blob/main/CHANGELOG.md).
 
 ## License
 
