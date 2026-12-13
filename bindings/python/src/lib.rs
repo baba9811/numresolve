@@ -1,10 +1,11 @@
 #![forbid(unsafe_code)]
 
-use numresolve::{Candidate, NumberKind, ParseError, Parser};
+use numresolve::{Candidate, MAX_INPUT_BYTES, NumberKind, ParseError, Parser};
 use pyo3::{
     create_exception,
     exceptions::{PyRuntimeError, PyValueError},
     prelude::*,
+    types::{PyString, PyStringMethods},
 };
 
 create_exception!(_native, ParseFailure, PyValueError);
@@ -46,7 +47,7 @@ fn encode_error(error: ParseError) -> PyErr {
 #[pyfunction]
 #[pyo3(signature = (text, *, locale=None, currency=None))]
 fn parse_candidates(
-    text: &str,
+    text: &Bound<'_, PyString>,
     locale: Option<&str>,
     currency: Option<&str>,
 ) -> PyResult<Vec<CandidateData>> {
@@ -62,7 +63,12 @@ fn parse_candidates(
             ParseFailure::new_err(("unsupported_currency", "unsupported currency"))
         })?);
     }
-    let outcome = parser.parse(text).map_err(encode_error)?;
+    // A Unicode character needs at least one UTF-8 byte. Bound conversion work
+    // before allocating the UTF-8 representation of a Python string.
+    if text.len()? > MAX_INPUT_BYTES {
+        return Err(encode_error(ParseError::LimitExceeded));
+    }
+    let outcome = parser.parse(text.to_str()?).map_err(encode_error)?;
     outcome.candidates().iter().map(encode_candidate).collect()
 }
 

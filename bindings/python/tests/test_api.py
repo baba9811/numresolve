@@ -97,6 +97,11 @@ class ApiTests(unittest.TestCase):
             parse("\ud800")
         self.assertEqual(exc.exception.code, ErrorCode.INVALID_SYNTAX)
 
+    def test_oversized_input_is_rejected_before_unicode_conversion(self) -> None:
+        with self.assertRaises(ParseError) as exc:
+            parse(" " * 4096 + "\ud800")
+        self.assertEqual(exc.exception.code, ErrorCode.LIMIT_EXCEEDED)
+
 
 if __name__ == "__main__":
     unittest.main()

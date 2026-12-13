@@ -4,6 +4,7 @@ import {
   copyFileSync,
   existsSync,
   mkdtempSync,
+  mkdirSync,
   readFileSync,
   rmSync,
   writeFileSync,
@@ -17,6 +18,7 @@ import { promisify } from "node:util";
 const adapter = fileURLToPath(new URL("../", import.meta.url));
 const root = fileURLToPath(new URL("../../../", import.meta.url));
 const fixtures = join(root, "tests/fixtures/intl-conformance.tsv");
+const contracts = join(root, "tests/fixtures/parse-contract.tsv");
 const work = mkdtempSync(join(tmpdir(), "numresolve-npm-"));
 const npmCli = process.env.npm_execpath;
 assert.ok(npmCli, "run this check with npm run test:package");
@@ -51,6 +53,14 @@ async function testBrowser(installed, files) {
       ],
     ],
     ["/fixtures.tsv", ["text/plain; charset=utf-8", readFileSync(fixtures)]],
+  ]);
+  routes.set("/contract.mjs", [
+    "text/javascript; charset=utf-8",
+    readFileSync(join(adapter, "tests/contract.mjs")),
+  ]);
+  routes.set("/contracts.tsv", [
+    "text/plain; charset=utf-8",
+    readFileSync(contracts),
   ]);
   for (const file of files) {
     if (file.endsWith(".js") || file.endsWith(".wasm")) {
@@ -186,6 +196,7 @@ try {
     readFileSync(join(root, "licenses/RUST-STDLIB.html")),
   );
   copyFileSync(join(adapter, "tests/api.test.mjs"), join(work, "api.test.mjs"));
+  copyFileSync(join(adapter, "tests/contract.mjs"), join(work, "contract.mjs"));
   copyFileSync(join(adapter, "tests/consumer.ts"), join(work, "consumer.ts"));
   copyFileSync(
     join(adapter, "tests/tsconfig.json"),
@@ -194,6 +205,7 @@ try {
   run(process.execPath, ["--test", "api.test.mjs"], work, {
     ...process.env,
     NUMRESOLVE_FIXTURES: fixtures,
+    NUMRESOLVE_CONTRACTS: contracts,
   });
   run(process.execPath, [
     join(adapter, "node_modules/typescript/bin/tsc"),
@@ -202,6 +214,11 @@ try {
   ]);
   if (!process.argv.includes("--skip-browser"))
     await testBrowser(installed, paths);
+  const output = process.env.NUMRESOLVE_PACKAGE_OUT;
+  if (output) {
+    mkdirSync(output, { recursive: true });
+    copyFileSync(join(work, filename), join(output, filename));
+  }
   console.log(
     `Packed npm tarball: ${size} bytes; installed API, types and package contents verified.`,
   );

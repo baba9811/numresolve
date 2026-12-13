@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import re
+import stat
 import tarfile
 import tomllib
 import zipfile
@@ -89,6 +90,13 @@ def verify_versions(root: Path = ROOT) -> str:
 def validate_path(name: str) -> None:
     p = PurePosixPath(name)
     require(
+        name == p.as_posix()
+        and all(ord(c) >= 32 and ord(c) != 127 for c in name)
+        and ":" not in name
+        and name != ".",
+        f"Noncanonical archive path: {name}",
+    )
+    require(
         not p.is_absolute() and ".." not in p.parts and "\\" not in name,
         f"Unsafe archive path: {name}",
     )
@@ -97,6 +105,8 @@ def validate_path(name: str) -> None:
             set(p.parts)
             & {
                 ".git",
+                ".env",
+                ".venv",
                 ".superpowers",
                 "superpowers",
                 "node_modules",
@@ -114,12 +124,19 @@ def read_archive(path: Path) -> dict[str, bytes]:
     if path.suffix == ".whl":
         with zipfile.ZipFile(path) as archive:
             for entry in archive.infolist():
-                validate_path(entry.filename)
+                validate_path(
+                    entry.filename.rstrip("/") if entry.is_dir() else entry.filename
+                )
                 if entry.is_dir():
                     continue
                 require(
                     entry.filename not in entries,
                     f"Duplicate archive entry: {entry.filename}",
+                )
+                mode = entry.external_attr >> 16
+                require(
+                    stat.S_IFMT(mode) in (0, stat.S_IFREG),
+                    f"Unexpected non-file archive entry: {entry.filename}",
                 )
                 entries[entry.filename] = archive.read(entry)
     else:
@@ -230,10 +247,17 @@ def verify_archive(path: Path, version: str, root: Path = ROOT) -> str:
             "Missing native extension",
         )
         platform = path.name.removesuffix(".whl").split("-")[-1]
-        for prefix in ("manylinux", "macosx", "win"):
-            if platform.startswith(prefix):
-                return f"wheel-{prefix}"
-        raise ValueError(f"Unexpected wheel platform: {platform}")
+        targets = {
+            "manylinux_2_28_x86_64": "wheel-manylinux",
+            "macosx_11_0_arm64": "wheel-macosx",
+            "win_amd64": "wheel-win",
+        }
+        require(platform in targets, f"Unexpected wheel platform: {platform}")
+        require(
+            wheel.get_all("Tag", []) == [f"cp311-abi3-{platform}"],
+            "Wheel tag differs from filename",
+        )
+        return targets[platform]
 
     if path.name == f"{base}.tgz":
         package = json.loads(entries["package/package.json"])
@@ -276,16 +300,28 @@ def verify_archive(path: Path, version: str, root: Path = ROOT) -> str:
 
 
 def verify_artifacts(
-    directory: Path, version: str, local: bool, root: Path = ROOT
+    directory: Path,
+    version: str,
+    local: bool,
+    root: Path = ROOT,
+    *,
+    require_checksums: bool = False,
 ) -> None:
+    manifest = directory / "SHA256SUMS"
+    require(not manifest.is_symlink(), "Checksum manifest is a symlink")
+    if require_checksums:
+        require(manifest.is_file(), "Missing SHA256SUMS")
     required = {"crate", "sdist", "npm", "wheel-macosx", "wheel-manylinux", "wheel-win"}
     if local:
         required = {"crate", "sdist", "npm", "wheel-macosx"}
     found = set()
     checksums = []
     for path in sorted(directory.rglob("*")):
-        if not path.is_file() or path.name == "SHA256SUMS":
+        require(not path.is_symlink(), f"Artifact path is a symlink: {path}")
+        if not path.is_file() or path == manifest:
             continue
+        relative = path.relative_to(directory).as_posix()
+        validate_path(relative)
         kind = verify_archive(path, version, root)
         require(kind not in found, f"Duplicate artifact kind: {kind}")
         found.add(kind)
@@ -296,7 +332,16 @@ def verify_artifacts(
         found == required,
         f"Artifact set differs: missing {sorted(required - found)}, extra {sorted(found - required)}",
     )
-    (directory / "SHA256SUMS").write_text("\n".join(checksums) + "\n", encoding="utf-8")
+    expected = ("\n".join(checksums) + "\n").encode("utf-8")
+    if manifest.exists():
+        require(
+            manifest.is_file() and manifest.read_bytes() == expected,
+            "Checksum manifest differs",
+        )
+    else:
+        # Exclusive creation prevents replacing an independently supplied manifest.
+        with manifest.open("xb") as file:
+            file.write(expected)
     print(f"Verified {len(found)} artifacts for {version}")
 
 
@@ -309,13 +354,22 @@ def main() -> None:
     parser.add_argument(
         "--rust", action="store_true", help="Print the pinned release toolchain"
     )
+    parser.add_argument(
+        "--verify-only",
+        action="store_true",
+        help="Require and verify the existing SHA256SUMS without writing",
+    )
     args = parser.parse_args()
+    if args.verify_only and not args.artifacts:
+        parser.error("--verify-only requires --artifacts")
     if args.rust:
         print(RELEASE_RUST)
         return
     version = verify_versions()
     if args.artifacts:
-        verify_artifacts(args.artifacts, version, args.local)
+        verify_artifacts(
+            args.artifacts, version, args.local, require_checksums=args.verify_only
+        )
     else:
         print(f"All package versions agree: {version}; release Rust: {RELEASE_RUST}")
 

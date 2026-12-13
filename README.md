@@ -64,7 +64,7 @@ await init();
 const value = parseUnique("3.5만원", { locale: "ko-KR" });
 ```
 
-`parseUnique` throws `AmbiguousError` with all candidates when resolution is not unique. `ParseError.code` identifies invalid input and unsupported configuration. See [contributing](https://github.com/baba9811/numresolve/blob/main/CONTRIBUTING.md) for a local npm build.
+`parseUnique` throws `AmbiguousError` with all candidates when resolution is not unique. `ParseError.code` identifies invalid input and unsupported configuration. Pass options as a plain object with own data properties; inherited preferences and accessors are not accepted. See [contributing](https://github.com/baba9811/numresolve/blob/main/CONTRIBUTING.md) for a local npm build.
 
 ## Supported input
 

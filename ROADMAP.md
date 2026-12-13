@@ -11,8 +11,11 @@ NumResolve aims to provide safe, exact numeric interpretation across languages, 
 - [x] Independent formatter conformance corpus.
 - [x] Strict unique-resolution API and expanded currency symbol coverage.
 - [x] Adversarial input and resource-boundary regression tests.
-- [ ] Sustained fuzzing and independently reviewed adversarial cases.
-- [ ] Verify the complete release candidate in remote CI and finish independent review.
+- [x] Ten-minute sustained fuzz campaign.
+- [x] Shared exact-value, ambiguity, and error contract fixtures across language adapters.
+- [ ] Independent review of adversarial cases.
+- [x] Complete six-package release candidate verification in remote CI.
+- [ ] Final independent release review.
 - [ ] Qualify the first crate release.
 
 ## Next

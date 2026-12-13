@@ -37,3 +37,45 @@ class ConformanceTests(unittest.TestCase):
                 )
                 count += 1
         self.assertGreaterEqual(count, 2500)
+
+    def test_shared_parsing_contract(self) -> None:
+        from numresolve import AmbiguousError, ParseError
+
+        count = 0
+        for row in (
+            FIXTURES.with_name("parse-contract.tsv")
+            .read_text(encoding="utf-8")
+            .splitlines()
+        ):
+            if row.startswith("#"):
+                continue
+            label, locale, currency, text, expected = row.split("\t")
+            if text.startswith("hex:"):
+                text = bytes.fromhex(text[4:]).decode("utf-8")
+            options = {
+                "locale": None if locale == "-" else locale,
+                "currency": None if currency == "-" else currency,
+            }
+            with self.subTest(case=label):
+                if expected.startswith("error:"):
+                    for function in (parse, parse_unique):
+                        with self.assertRaises(ParseError) as error:
+                            function(text, **options)
+                        self.assertEqual(error.exception.code.value, expected[6:])
+                else:
+                    result = parse(text, **options)
+                    keys = [
+                        f"{c.kind.value}:{c.currency or '-'}:{c.value:f}"
+                        for c in result.candidates
+                    ]
+                    self.assertEqual(sorted(keys), sorted(expected.split(";")))
+                    if result.is_ambiguous:
+                        with self.assertRaises(AmbiguousError) as error:
+                            parse_unique(text, **options)
+                        self.assertEqual(error.exception.candidates, result.candidates)
+                    else:
+                        self.assertEqual(
+                            parse_unique(text, **options), result.candidates[0]
+                        )
+            count += 1
+        self.assertGreaterEqual(count, 60)

@@ -38,6 +38,8 @@ cargo test --locked --test conformance
 Use descriptive branches such as `feature/locale-name` or `fix/grouping` and Conventional Commits. Open a pull request with the rationale, tests, and compatibility implications.
 
 
+The shared parsing contract fixture contains hand-specified expected candidate sets and error codes. All three language interfaces run these cases in addition to the independent formatter corpus. Update the common fixture when changing the public parsing contract.
+
 ## Python adapter
 
 Use CPython 3.11 or newer and install the package into an isolated environment. Run tests against the installed extension, not the source tree.
@@ -79,6 +81,12 @@ python3 tools/generate_notices.py
 python3 tools/verify_release.py
 ```
 
-CI builds and tests the Core crate, three native wheels, the Python source distribution and the npm tarball. It verifies their metadata and bundled notices, then uploads a version-consistent candidate bundle with SHA-256 checksums. The CI workflow can be dispatched manually for a release rehearsal; use the sustained option in the Fuzz workflow for a ten-minute run. These workflows never publish packages or tags.
+CI builds and tests the Core crate, three native wheels, the Python source distribution and the npm tarball. It verifies their metadata and bundled notices, then uploads a version-consistent candidate bundle with SHA-256 checksums. The CI workflow can be dispatched manually for a release rehearsal; use the sustained option in the Fuzz workflow for a ten-minute run. These workflows never publish packages or tags. The npm artifact is copied from the package that passed the installed-consumer tests. To verify a downloaded candidate without replacing its original checksum manifest:
+
+```sh
+python3 tools/verify_release.py --artifacts dist/release-candidate --verify-only
+```
+
+A checksum verifies integrity against the supplied manifest, not the identity of its author. Keep the original candidate and checksum manifest together.
 
 Publishing is a separate, authorized step. Configure registry trusted publishers and restricted publishing environments before enabling publication.
