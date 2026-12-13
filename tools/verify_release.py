@@ -2,10 +2,14 @@
 """Validate release versions, archive contents, and checksums without publishing."""
 
 import argparse
+import base64
+import csv
 import hashlib
+import io
 import json
 import re
 import stat
+import subprocess
 import tarfile
 import tomllib
 import zipfile
@@ -162,6 +166,88 @@ def same(entries: dict[str, bytes], key: str, source: Path) -> None:
     require(entries[key] == source.read_bytes(), f"Contents differ: {key}")
 
 
+def tracked_sources(root: Path, *directories: str) -> list[str]:
+    output = subprocess.check_output(
+        ["git", "ls-files", "-z", "--", *directories], cwd=root
+    )
+    paths = output.decode("utf-8").split("\0")
+    return sorted(path for path in paths if path)
+
+
+def verify_source_members(
+    entries: dict[str, bytes], expected: dict[str, Path], generated: set[str]
+) -> None:
+    expected_names = set(expected) | generated
+    require(
+        set(entries) == expected_names,
+        f"Source archive members differ: missing {sorted(expected_names - set(entries))}, extra {sorted(set(entries) - expected_names)}",
+    )
+    for name, source in expected.items():
+        same(entries, name, source)
+
+
+def verify_wheel_record(entries: dict[str, bytes], record: str) -> None:
+    require(record in entries, "Missing wheel RECORD")
+    seen: set[str] = set()
+    rows = csv.reader(
+        io.StringIO(entries[record].decode("utf-8"), newline=""), strict=True
+    )
+    for row in rows:
+        require(len(row) == 3, "Invalid wheel RECORD row")
+        name, digest, size = row
+        require(
+            name in entries and name not in seen,
+            f"Unknown or duplicate wheel RECORD path: {name}",
+        )
+        seen.add(name)
+        if name == record:
+            require(not digest and not size, "Wheel RECORD must not hash itself")
+            continue
+        data = entries[name]
+        actual = (
+            base64.urlsafe_b64encode(hashlib.sha256(data).digest())
+            .rstrip(b"=")
+            .decode("ascii")
+        )
+        require(digest == f"sha256={actual}", f"Wheel RECORD hash differs: {name}")
+        require(size == str(len(data)), f"Wheel RECORD size differs: {name}")
+    require(seen == set(entries), "Wheel RECORD does not cover all files")
+
+
+def verify_core_sources(
+    entries: dict[str, bytes], base: str, root: Path, *, sdist: bool
+) -> None:
+    files = [
+        *tracked_sources(root, "src", "benches", "tests"),
+        "Cargo.lock",
+        "README.md",
+        *LICENSES,
+    ]
+    generated: set[str]
+    if sdist:
+        files += [
+            "Cargo.toml",
+            "pyproject.toml",
+            "bindings/python/Cargo.toml",
+            "bindings/python/Cargo.lock",
+            "bindings/python/THIRD-PARTY-NOTICES.txt",
+            "licenses/RUST-STDLIB.html",
+            *tracked_sources(
+                root,
+                "bindings/python/src",
+                "bindings/python/python",
+                "bindings/python/tests",
+            ),
+        ]
+        generated = {f"{base}/PKG-INFO"}
+    else:
+        generated = {f"{base}/Cargo.toml", f"{base}/.cargo_vcs_info.json"}
+    expected = {f"{base}/{name}": root / name for name in files}
+    if not sdist:
+        expected[f"{base}/Cargo.toml.orig"] = root / "Cargo.toml"
+    verify_source_members(entries, expected, generated)
+
+
 def verify_archive(path: Path, version: str, root: Path = ROOT) -> str:
     entries = read_archive(path)
     base = f"numresolve-{version}"
@@ -172,13 +258,7 @@ def verify_archive(path: Path, version: str, root: Path = ROOT) -> str:
             and manifest["package"]["version"] == version,
             "Core archive metadata differs",
         )
-        require(f"{base}/src/lib.rs" in entries, "Missing Core library")
-        require(
-            not any(name.startswith(f"{base}/bindings/") for name in entries),
-            "Core archive contains bindings",
-        )
-        for license in LICENSES:
-            same(entries, f"{base}/{license}", root / license)
+        verify_core_sources(entries, base, root, sdist=False)
         return "crate"
 
     if path.name == f"{base}.tar.gz":
@@ -187,21 +267,7 @@ def verify_archive(path: Path, version: str, root: Path = ROOT) -> str:
             project["name"] == "numresolve" and project["version"] == version,
             "sdist metadata differs",
         )
-        for name in (
-            "src/lib.rs",
-            "bindings/python/src/lib.rs",
-            "bindings/python/Cargo.lock",
-        ):
-            require(
-                f"{base}/{name}" in entries,
-                f"Missing source distribution member: {name}",
-            )
-        for name in (
-            *LICENSES,
-            "bindings/python/THIRD-PARTY-NOTICES.txt",
-            "licenses/RUST-STDLIB.html",
-        ):
-            same(entries, f"{base}/{name}", root / name)
+        verify_core_sources(entries, base, root, sdist=True)
         return "sdist"
 
     if path.name.endswith(".whl"):
@@ -210,6 +276,7 @@ def verify_archive(path: Path, version: str, root: Path = ROOT) -> str:
             f"Unexpected wheel name or ABI: {path.name}",
         )
         info = f"{base}.dist-info"
+        verify_wheel_record(entries, f"{info}/RECORD")
         metadata = BytesParser().parsebytes(entries[f"{info}/METADATA"])
         wheel = BytesParser().parsebytes(entries[f"{info}/WHEEL"])
         require(
@@ -232,12 +299,15 @@ def verify_archive(path: Path, version: str, root: Path = ROOT) -> str:
             "licenses/RUST-STDLIB.html",
         ):
             same(entries, f"{info}/licenses/{name}", root / name)
-        for name in (
-            "numresolve/__init__.py",
-            "numresolve/py.typed",
-            "numresolve/_native.pyi",
-        ):
-            require(name in entries, f"Missing wheel member: {name}")
+        for name in tracked_sources(root, "bindings/python/python"):
+            relative = name.removeprefix("bindings/python/python/")
+            require(relative in entries, f"Missing wheel member: {relative}")
+            # Windows checkouts can use CRLF; RECORD still checks the exact packaged bytes.
+            require(
+                entries[relative].replace(b"\r\n", b"\n")
+                == (root / name).read_bytes().replace(b"\r\n", b"\n"),
+                f"Python wrapper differs from source: {relative}",
+            )
         require(
             any(
                 name.startswith("numresolve/_native.")
