@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '23 3 * * 1'
   workflow_dispatch:
+    inputs:
+      sustained:
+        description: Run the ten-minute release qualification campaign
+        type: boolean
+        default: false
   pull_request:
 
 permissions:
@@ -35,7 +40,8 @@ jobs:
       - name: Run parser fuzz campaign
         env:
           EVENT_NAME: ${{ github.event_name }}
+          SUSTAINED: ${{ inputs.sustained }}
         run: |
           seconds=120
-          if [ "$EVENT_NAME" = schedule ]; then seconds=600; fi
+          if [ "$EVENT_NAME" = schedule ] || [ "$SUSTAINED" = true ]; then seconds=600; fi
           cargo +nightly fuzz run parse -- -max_total_time="$seconds" -max_len=4096

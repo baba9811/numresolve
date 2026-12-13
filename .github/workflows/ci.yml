@@ -11,6 +11,9 @@ on:
 permissions:
   contents: read
 
+env:
+  RELEASE_RUST: "1.97.1"
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -51,7 +54,16 @@ jobs:
       - run: cargo +stable doc --locked --no-deps --all-features
         env:
           RUSTDOCFLAGS: "-D warnings"
-      - run: cargo +stable package --locked
+      - name: Package Core with the release toolchain
+        run: |
+          rustup toolchain install "$RELEASE_RUST" --profile minimal
+          cargo +"$RELEASE_RUST" package --locked
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: candidate-crate
+          path: target/package/*.crate
+          if-no-files-found: error
+          retention-days: 3
       - run: cargo +stable fmt --manifest-path fuzz/Cargo.toml -- --check
       - run: cargo +stable check --locked --manifest-path fuzz/Cargo.toml
 
@@ -146,13 +158,15 @@ jobs:
           maturin-version: v1.16.0
           target: x86_64-unknown-linux-gnu
           manylinux: "2_28"
-          rust-toolchain: stable
+          rust-toolchain: ${{ env.RELEASE_RUST }}
           args: --release --locked --out dist
       - name: Build native wheel
         if: runner.os != 'Linux'
         shell: bash
         run: |
+          rustup toolchain install "$RELEASE_RUST" --profile minimal
           python -m pip install maturin==1.16.0
+          export RUSTUP_TOOLCHAIN="$RELEASE_RUST"
           maturin build --release --locked --out dist --interpreter python
       - name: Test wheel on CPython 3.11
         shell: bash
@@ -167,6 +181,13 @@ jobs:
         run: |
           python -m pip install --no-deps dist/*.whl
           python -m unittest discover -s bindings/python/tests
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: candidate-wheel-${{ matrix.os }}
+          path: dist/*.whl
+          if-no-files-found: error
+          retention-days: 3
 
   python-source:
     name: Python source and quality
@@ -185,15 +206,27 @@ jobs:
       - run: cargo +stable fmt --manifest-path bindings/python/Cargo.toml -- --check
       - run: cargo +stable clippy --locked --manifest-path bindings/python/Cargo.toml --all-targets -- -D warnings
       - run: cargo +1.85.0 check --locked --manifest-path bindings/python/Cargo.toml
-      - run: ruff check bindings/python
-      - run: ruff format --check bindings/python
+      - run: ruff check bindings/python tools/generate_notices.py tools/verify_release.py tools/tests
+      - run: ruff format --check bindings/python tools/generate_notices.py tools/verify_release.py tools/tests
       - run: mypy bindings/python/python/numresolve
+      - run: rustup toolchain install "$RELEASE_RUST" --profile minimal
       - run: maturin sdist --out dist
+        env:
+          RUSTUP_TOOLCHAIN: ${{ env.RELEASE_RUST }}
       - name: Build and test source distribution
+        env:
+          RUSTUP_TOOLCHAIN: ${{ env.RELEASE_RUST }}
         run: |
           python -m pip wheel --no-deps --wheel-dir dist/from-sdist dist/*.tar.gz
           python -m pip install --no-deps dist/from-sdist/*.whl
           python -m unittest discover -s bindings/python/tests
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: candidate-sdist
+          path: dist/*.tar.gz
+          if-no-files-found: error
+          retention-days: 3
 
   javascript-wasm:
     name: JavaScript and WASM (Node ${{ matrix.node }})
@@ -230,7 +263,10 @@ jobs:
           binary=$(find "$tool_dir" -type f -name wasm-bindgen -print -quit)
           test -n "$binary"
           dirname "$binary" >> "$GITHUB_PATH"
+      - run: rustup toolchain install "$RELEASE_RUST" --profile minimal --target wasm32-unknown-unknown
       - name: Build and verify installed package
+        env:
+          RUSTUP_TOOLCHAIN: ${{ env.RELEASE_RUST }}
         working-directory: bindings/javascript
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
@@ -240,10 +276,57 @@ jobs:
           npm run typecheck
           npm run test:package
 
+      - name: Package npm candidate
+        if: matrix.node == '22'
+        working-directory: bindings/javascript
+        run: |
+          mkdir -p "$RUNNER_TEMP/npm-candidate"
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/npm-candidate"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: matrix.node == '22'
+        with:
+          name: candidate-npm
+          path: ${{ runner.temp }}/npm-candidate/*.tgz
+          if-no-files-found: error
+          retention-days: 3
+
+  release-artifacts:
+    name: Release artifact verification
+    needs: [quality, python-wheel, python-source, javascript-wasm]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Verify version and dependency notices
+        run: |
+          test "$RELEASE_RUST" = "$(python tools/verify_release.py --rust)"
+          python tools/verify_release.py
+          cargo fetch --locked --manifest-path bindings/python/Cargo.toml
+          cargo fetch --locked --manifest-path bindings/javascript/Cargo.toml
+          python tools/generate_notices.py --check
+          python -m unittest discover -s tools/tests
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: candidate-*
+          path: dist/release-candidate
+      - name: Verify all packages and create checksums
+        run: python tools/verify_release.py --artifacts dist/release-candidate
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-candidate
+          path: dist/release-candidate/
+          if-no-files-found: error
+          retention-days: 14
+
   gate:
     name: Quality gate
     if: always()
-    needs: [test, quality, wasm, dependencies, coverage, data, python-wheel, python-source, javascript-wasm]
+    needs: [test, quality, wasm, dependencies, coverage, data, python-wheel, python-source, javascript-wasm, release-artifacts]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

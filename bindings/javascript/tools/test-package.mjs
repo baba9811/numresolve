@@ -131,6 +131,8 @@ try {
     "LICENSE-MIT",
     "LICENSE-APACHE",
     "LICENSE-UNICODE",
+    "THIRD-PARTY-NOTICES.txt",
+    "generated/RUST-STDLIB.html",
     "README.md",
     "package.json",
   ]) {
@@ -138,7 +140,7 @@ try {
   }
   assert.ok(
     paths.every((path) =>
-      /^(dist\/[^/]+\.(js|d\.ts)|generated\/[^/]+\.(js|wasm|d\.ts)|LICENSE-[A-Z]+|README\.md|package\.json)$/.test(
+      /^(dist\/[^/]+\.(js|d\.ts)|generated\/[^/]+\.(js|wasm|d\.ts)|LICENSE-[A-Z]+|THIRD-PARTY-NOTICES\.txt|generated\/RUST-STDLIB\.html|README\.md|package\.json)$/.test(
         path,
       ),
     ),
@@ -175,6 +177,14 @@ try {
       readFileSync(join(root, name)),
     );
   }
+  assert.deepEqual(
+    readFileSync(join(installed, "THIRD-PARTY-NOTICES.txt")),
+    readFileSync(join(adapter, "THIRD-PARTY-NOTICES.txt")),
+  );
+  assert.deepEqual(
+    readFileSync(join(installed, "generated/RUST-STDLIB.html")),
+    readFileSync(join(root, "licenses/RUST-STDLIB.html")),
+  );
   copyFileSync(join(adapter, "tests/api.test.mjs"), join(work, "api.test.mjs"));
   copyFileSync(join(adapter, "tests/consumer.ts"), join(work, "consumer.ts"));
   copyFileSync(

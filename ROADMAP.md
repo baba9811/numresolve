@@ -12,15 +12,18 @@ NumResolve aims to provide safe, exact numeric interpretation across languages, 
 - [x] Strict unique-resolution API and expanded currency symbol coverage.
 - [x] Adversarial input and resource-boundary regression tests.
 - [ ] Sustained fuzzing and independently reviewed adversarial cases.
+- [ ] Verify the complete release candidate in remote CI and finish independent review.
 - [ ] Qualify the first crate release.
 
 ## Next
 
 - [x] Typed Python API, native wheel and source distribution.
 - [x] Cross-platform Python wheel and source distribution checks.
-- [ ] Qualify bundled dependency notices and Python publishing.
+- [x] Bundle third-party dependency and Rust toolchain notices.
+- [ ] Configure trusted publishing and publish Python distributions.
 - [x] Typed JavaScript API, npm tarball and browser WebAssembly.
-- [ ] Qualify bundled dependency notices and npm publishing.
+- [x] Include license notices in the npm package and verify the installed archive.
+- [ ] Configure trusted publishing and publish the npm package.
 - Broader locale and currency coverage driven by real use cases.
 - Richer diagnostics and measured performance improvements.
 
