@@ -1,0 +1,63 @@
+# Hand-specified outcomes; - means no preference, hex: encodes UTF-8 controls.
+# case	locale	currency	input	expected (kind:currency:value or error:code; semicolon separates candidates)
+zero	en-US	-	-0.00	number:-:0
+precision	en-US	-	9007199254740993.01	number:-:9007199254740993.01
+trailing-zeros	en-US	-	1.2300	number:-:1.23
+us-group	en-US	-	1,234	number:-:1234
+de-decimal	de-DE	-	1,234	number:-:1.234
+ambiguous-comma	-	-	1,234	number:-:1.234;number:-:1234
+ambiguous-period	-	-	1.234	number:-:1.234;number:-:1234
+de-group	de-DE	-	1.234,56	number:-:1234.56
+fr-group	fr-FR	-	1 234,56	number:-:1234.56
+india-group	en-IN	-	12,34,567.89	number:-:1234567.89
+india-accounting	en-IN	-	(USD 1,234,567.25)	money:USD:-1234567.25
+korean-composite	ko-KR	-	1억 2,500만 원	money:KRW:125000000
+korean-small	ko-KR	-	1억 2천만	number:-:120000000
+korean-decimal	ko-KR	-	3.5만원	money:KRW:35000
+japanese	ja-JP	-	2.5万円	money:JPY:25000
+chinese	zh-CN	-	3.2亿	number:-:320000000
+taiwanese	zh-TW	-	1億2,500萬	number:-:125000000
+india-lakh	en-IN	-	₹1.2 lakh	money:INR:120000
+india-crore	en-IN	-	1.2 crore	number:-:12000000
+brasil	pt-BR	-	R$1,2 mi	money:BRL:1200000
+arabic-digits	ar-EG	-	١٬٢٣٤٫٥٦	number:-:1234.56
+devanagari	hi-IN	-	१२,३४,५६७.८९	number:-:1234567.89
+fullwidth	ja-JP	-	１２３４．５６	number:-:1234.56
+percent	en-US	-	12.5%	percent:-:0.125
+arabic-percent	ar-EG	-	١٢٫٥٪	percent:-:0.125
+accounting	de-DE	-	(€1.234,56)	money:EUR:-1234.56
+explicit-code	en-US	-	USD 10	money:USD:10
+expected-currency	en-US	USD	$1.2M	money:USD:1200000
+bare-with-preference	en-US	USD	100	number:-:100
+yen-ambiguity	ja-JP	-	¥100	money:CNY:100;money:JPY:100
+won-ambiguity	ko-KR	-	₩100	money:KPW:100;money:KRW:100
+pound-ambiguity	en-US	-	£100	money:EGP:100;money:FKP:100;money:GBP:100;money:GIP:100;money:SHP:100;money:SSP:100;money:SYP:100
+peso-ambiguity	en-US	-	₱100	money:CUP:100;money:PHP:100
+double-ambiguity	-	-	¥1,234	money:CNY:1.234;money:CNY:1234;money:JPY:1.234;money:JPY:1234
+small-exponent	en-US	-	1e-30	number:-:0.000000000000000000000000000001
+empty	-	-		error:empty_input
+empty-space	-	-	  	error:empty_input
+invalid-group	en-US	-	1,23,4	error:invalid_syntax
+invalid-india-group	en-IN	-	1,234,567	error:invalid_syntax
+mixed-scripts	-	-	1٢	error:mixed_digit_systems
+mixed-fullwidth	-	-	１2	error:mixed_digit_systems
+wrong-digit-profile	en-US	-	١	error:unsupported_digit_system
+conflicting-currency	-	-	USD 10 EUR	error:currency_conflict
+wrong-expected-currency	en-US	USD	EUR 1	error:currency_conflict
+invalid-locale	not-a-locale	-	1	error:unsupported_locale
+invalid-code	en-US	ZZZ	1	error:unsupported_currency
+exponent-limit	-	-	1e257	error:limit_exceeded
+digit-limit	-	-	11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111	error:limit_exceeded
+nan	-	-	NaN	error:invalid_syntax
+infinity	-	-	Infinity	error:invalid_syntax
+trailing-text	-	-	123abc	error:invalid_syntax
+range	-	-	10 to 20 USD	error:invalid_syntax
+double-percent	-	-	1%%	error:invalid_syntax
+money-percent	-	-	USD 1%	error:invalid_syntax
+duplicate-unit	ko-KR	-	1억 2억	error:invalid_syntax
+overlapping-units	ko-KR	-	1억 10000만	error:invalid_syntax
+zero-width	-	-	hex:31e2808b32	error:invalid_syntax
+newline	-	-	hex:310a32	error:invalid_syntax
+bidi-internal	-	-	hex:31e280ae32	error:invalid_syntax
+arabic-sign	ar-EG	-	hex:d89c2dd9a1d9acd9a2d9a3d9a4	number:-:-1234
+wrong-bidi-locale	en-US	-	hex:d89c2dd9a1d9acd9a2d9a3d9a4	error:invalid_syntax

@@ -104,16 +104,28 @@ export function createApi(requireReady: () => void) {
     if (
       options === null ||
       typeof options !== "object" ||
-      Array.isArray(options)
+      ![Object.prototype, null].includes(Object.getPrototypeOf(options))
     ) {
-      throw new TypeError("options must be an object");
+      throw new TypeError("options must be a plain object");
     }
-    for (const key of Object.keys(options)) {
+    for (const key of Reflect.ownKeys(options)) {
       if (key !== "locale" && key !== "currency") {
-        throw new TypeError(`unsupported option: ${key}`);
+        throw new TypeError("unsupported option: " + String(key));
+      }
+      const descriptor = Object.getOwnPropertyDescriptor(options, key);
+      if (descriptor === undefined || !Object.hasOwn(descriptor, "value")) {
+        throw new TypeError("options must contain data properties");
       }
     }
-    const { locale, currency } = options;
+    // Never inherit a locale or currency preference from Object.prototype.
+    const locale: unknown = Object.getOwnPropertyDescriptor(
+      options,
+      "locale",
+    )?.value;
+    const currency: unknown = Object.getOwnPropertyDescriptor(
+      options,
+      "currency",
+    )?.value;
     if (locale !== undefined) requireString(locale, "locale");
     if (currency !== undefined) requireString(currency, "currency");
 

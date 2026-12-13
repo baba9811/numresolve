@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { verifyContract } from "./contract.mjs";
 import {
   AmbiguousError,
   ParseError,
@@ -134,4 +135,53 @@ test("all independent formatter cases round trip", () => {
     count++;
   }
   assert.ok(count >= 2500);
+});
+
+test("options cannot silently select a locale through the prototype or an accessor", () => {
+  assert.throws(
+    () => parse("1,234", Object.create({ locale: "en-US" })),
+    TypeError,
+  );
+  assert.throws(
+    () => parse("1", Object.defineProperty({}, "typo", { value: true })),
+    TypeError,
+  );
+  assert.throws(() => parse("1", { [Symbol("unknown")]: true }), TypeError);
+  let invoked = false;
+  assert.throws(
+    () =>
+      parse("1,234", {
+        get locale() {
+          invoked = true;
+          return "en-US";
+        },
+      }),
+    TypeError,
+  );
+  assert.equal(invoked, false);
+  const options = Object.create(null);
+  options.locale = "en-US";
+  assert.equal(parseUnique("1,234", options).value, "1234");
+  Object.defineProperty(Object.prototype, "locale", {
+    value: "en-US",
+    configurable: true,
+  });
+  try {
+    assert.ok(parse("1,234").isAmbiguous);
+  } finally {
+    delete Object.prototype.locale;
+  }
+});
+
+test("shared hand-specified parsing contract", () => {
+  const source =
+    process.env.NUMRESOLVE_CONTRACTS ??
+    new URL("../../../tests/fixtures/parse-contract.tsv", import.meta.url);
+  const count = verifyContract(readFileSync(source, "utf8"), {
+    parse,
+    parseUnique,
+    ParseError,
+    AmbiguousError,
+  });
+  assert.ok(count >= 60);
 });

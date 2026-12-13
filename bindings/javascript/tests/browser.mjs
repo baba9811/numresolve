@@ -1,3 +1,4 @@
+import { verifyContract } from "./contract.mjs";
 import {
   AmbiguousError,
   ParseError,
@@ -85,8 +86,12 @@ try {
     count++;
   }
   assert(count >= 2500, "fixture corpus is incomplete");
+  const contracts = verifyContract(
+    await (await fetch("/contracts.tsv")).text(),
+    { parse, parseUnique, ParseError, AmbiguousError },
+  );
   document.body.dataset.result = "passed";
-  document.body.textContent = `Browser passed ${count} reference inputs and initialization/error checks.`;
+  document.body.textContent = `Browser passed ${count} reference inputs, ${contracts} contract cases and initialization/error checks.`;
 } catch (error) {
   document.body.dataset.result = "failed";
   document.body.textContent = String(error?.stack ?? error);
