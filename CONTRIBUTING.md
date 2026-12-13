@@ -93,12 +93,21 @@ python3 tools/generate_notices.py
 python3 tools/verify_release.py
 ```
 
-CI builds and tests the Core crate, three native wheels, the Python source distribution and the npm tarball. It verifies their metadata and bundled notices, then uploads a version-consistent candidate bundle with SHA-256 checksums. The CI workflow can be dispatched manually for a release rehearsal; use the sustained option in the Fuzz workflow for a ten-minute run. These workflows never publish packages or tags. The npm artifact is copied from the package that passed the installed-consumer tests. To verify a downloaded candidate without replacing its original checksum manifest:
+CI builds and tests the Core crate, three native wheels, the Python source distribution and the npm tarball. It verifies source archives against tracked package files, wheel RECORD hashes and sizes, metadata, and bundled notices, then uploads a version-consistent candidate bundle with SHA-256 checksums. The CI workflow can be dispatched manually for a release rehearsal; use the sustained option in the Fuzz workflow for a ten-minute run. These workflows never publish packages or tags. The npm artifact is copied from the package that passed the installed-consumer tests. To verify a downloaded candidate without replacing its original checksum manifest:
 
 ```sh
 python3 tools/verify_release.py --artifacts dist/release-candidate --verify-only
 ```
 
-A checksum verifies integrity against the supplied manifest, not the identity of its author. Keep the original candidate and checksum manifest together. An explicit CI dispatch on protected `main` with `attest_candidate` enabled adds GitHub build provenance to the verified files without publishing them to any registry. Verify an attested file with `gh attestation verify FILE --repo baba9811/numresolve`. This records build origin, not an independent security audit.
+A checksum verifies integrity against the supplied manifest, not the identity of its author. Keep the original candidate and checksum manifest together. An explicit CI dispatch on protected `main` with `attest_candidate` enabled adds GitHub build provenance to the verified files without publishing them to any registry. Verify an attested file against the expected release commit and CI workflow:
+
+```sh
+gh attestation verify FILE --repo baba9811/numresolve \
+  --signer-workflow baba9811/numresolve/.github/workflows/ci.yml \
+  --source-ref refs/heads/main --source-digest EXPECTED_COMMIT \
+  --deny-self-hosted-runners
+```
+
+This records build origin, not an independent security audit.
 
 Publishing is a separate, authorized step. Configure registry trusted publishers and restricted publishing environments before enabling publication.
