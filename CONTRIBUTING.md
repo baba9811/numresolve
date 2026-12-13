@@ -70,6 +70,18 @@ npm run test:package
 The package test installs the npm tarball into a temporary consumer and checks its TypeScript declarations, project licenses, public API, and actual browser execution. Set `CHROME_BIN` if Chrome or Chromium is not in a standard location. Generated bindings and packages must not be committed.
 
 
+## Performance and security
+
+Use the same harness and toolchain to compare a change against its base commit:
+
+```sh
+python3 tools/compare_benchmarks.py --base "$(git rev-parse origin/main)" --output dist/benchmark-report.json
+```
+
+Seven alternating paired measurements cover common, ambiguous, and rejected inputs. CI requires a valid report and warns when at least five pairs are both 25% and 100 ns slower. Timing warnings are advisory on shared runners; use `--enforce` on a controlled machine. Raw samples are retained with the report.
+
+Dependency review checks new high-severity vulnerabilities in PRs, in addition to the existing dependency policy. CodeQL scans Rust, Python, JavaScript/TypeScript, and workflows. Keep action references pinned to full commit SHAs and grant only necessary permissions. Review scan findings before release.
+
 ## Release candidates
 
 Release builds use Rust 1.97.1, whose standard-library copyright notice is bundled with binary distributions. If redistributing builds made with another toolchain, include the corresponding toolchain notice. Regenerate dependency notices whenever a binding lockfile changes:
@@ -87,6 +99,6 @@ CI builds and tests the Core crate, three native wheels, the Python source distr
 python3 tools/verify_release.py --artifacts dist/release-candidate --verify-only
 ```
 
-A checksum verifies integrity against the supplied manifest, not the identity of its author. Keep the original candidate and checksum manifest together.
+A checksum verifies integrity against the supplied manifest, not the identity of its author. Keep the original candidate and checksum manifest together. An explicit CI dispatch on protected `main` with `attest_candidate` enabled adds GitHub build provenance to the verified files without publishing them to any registry. Verify an attested file with `gh attestation verify FILE --repo baba9811/numresolve`. This records build origin, not an independent security audit.
 
 Publishing is a separate, authorized step. Configure registry trusted publishers and restricted publishing environments before enabling publication.

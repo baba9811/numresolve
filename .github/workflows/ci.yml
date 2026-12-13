@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      attest_candidate:
+        description: Attest the verified candidate from protected main
+        type: boolean
+        default: false
   schedule:
     - cron: "41 4 * * 1"
 
@@ -206,8 +211,8 @@ jobs:
       - run: cargo +stable fmt --manifest-path bindings/python/Cargo.toml -- --check
       - run: cargo +stable clippy --locked --manifest-path bindings/python/Cargo.toml --all-targets -- -D warnings
       - run: cargo +1.85.0 check --locked --manifest-path bindings/python/Cargo.toml
-      - run: ruff check bindings/python tools/generate_notices.py tools/verify_release.py tools/tests
-      - run: ruff format --check bindings/python tools/generate_notices.py tools/verify_release.py tools/tests
+      - run: ruff check bindings/python tools/generate_notices.py tools/verify_release.py tools/compare_benchmarks.py tools/tests
+      - run: ruff format --check bindings/python tools/generate_notices.py tools/verify_release.py tools/compare_benchmarks.py tools/tests
       - run: mypy bindings/python/python/numresolve
       - run: rustup toolchain install "$RELEASE_RUST" --profile minimal
       - run: maturin sdist --out dist
@@ -320,10 +325,55 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  dependency-review:
+    name: Dependency change review
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        if: github.event_name == 'pull_request'
+        with:
+          fail-on-severity: high
+          fail-on-scopes: runtime, development, unknown
+          retry-on-snapshot-warnings: true
+      - name: No pull request to compare
+        if: github.event_name != 'pull_request'
+        run: echo "Full dependency policy is checked separately."
+
+  performance:
+    name: Core performance comparison
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - run: rustup toolchain install "$RELEASE_RUST" --profile minimal
+      - name: Compare paired benchmark samples
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REV: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python tools/compare_benchmarks.py --base "$BASE_REV" --toolchain "$RELEASE_RUST" --output dist/benchmark-report.json
+      - name: Measure current Core
+        if: github.event_name != 'pull_request'
+        run: cargo +"$RELEASE_RUST" bench --locked --bench parse
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name == 'pull_request'
+        with:
+          name: benchmark-report
+          path: dist/benchmark-report.json
+          if-no-files-found: error
+          retention-days: 14
+
   gate:
     name: Quality gate
     if: always()
-    needs: [test, quality, wasm, dependencies, coverage, data, python-wheel, python-source, javascript-wasm, release-artifacts]
+    needs: [test, quality, wasm, dependencies, coverage, data, python-wheel, python-source, javascript-wasm, release-artifacts, dependency-review, performance]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -332,3 +382,36 @@ jobs:
           RESULTS: ${{ toJSON(needs.*.result) }}
         run: |
           python3 -c 'import json, os, sys; sys.exit(0 if all(r == "success" for r in json.loads(os.environ["RESULTS"])) else 1)'
+
+  attest-candidate:
+    name: Candidate build provenance
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.attest_candidate
+    needs: [gate]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-candidate
+          path: dist/release-candidate
+      - run: python tools/verify_release.py --artifacts dist/release-candidate --verify-only
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            dist/release-candidate/**/*.crate
+            dist/release-candidate/**/*.whl
+            dist/release-candidate/**/*.tar.gz
+            dist/release-candidate/**/*.tgz
+            dist/release-candidate/SHA256SUMS
+          push-to-registry: false
+          create-storage-record: false

@@ -15,6 +15,8 @@ NumResolve aims to provide safe, exact numeric interpretation across languages, 
 - [x] Shared exact-value, ambiguity, and error contract fixtures across language adapters.
 - [ ] Independent review of adversarial cases.
 - [x] Complete six-package release candidate verification in remote CI.
+- [x] Paired Core performance comparison and draft release notes.
+- [ ] Qualify GitHub-native security scans and opt-in candidate provenance.
 - [ ] Final independent release review.
 - [ ] Qualify the first crate release.
 
