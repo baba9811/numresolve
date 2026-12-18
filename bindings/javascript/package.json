@@ -49,7 +49,7 @@
     "format:check": "prettier --check src/*.ts tools/*.mjs tests/*.mjs tests/*.ts tests/*.json package.json tsconfig.json"
   },
   "devDependencies": {
-    "@types/node": "22.20.8",
+    "@types/node": "26.6.12",
     "prettier": "3.10.2",
     "typescript": "5.9.3"
   }
